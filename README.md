@@ -4,6 +4,20 @@ Clinical-service-aware cyber intelligence and maintenance decisions for **fictio
 
 The engine combines cached public CVSS, EPSS and KEV observations with a synthetic dependency graph. OR-Tools CP-SAT chooses bundled gateway update times while preserving service capacity, permitted windows and engineering limits. A separate validator reconstructs every returned schedule. No devices are scanned or modified.
 
+## Challenge deliverables
+
+Our submission contains three integrated challenge deliverables within NIGHTSHIFT.
+
+**From Manchester with Love:** A working NCSC AI7-aligned research prototype, mathematical optimisation engine, independent schedule validator, counterfactual analysis, reproducible experiments and technical documentation.
+
+**Intelligence Evolved:** An integrated intelligence application supporting evidence inspection, dependency analysis, operational decision-making and printable intelligence briefings.
+
+**Tinker, Tailor, Analyst, Spy:** A public-data investigation of remote-access VPN vulnerabilities, interactive analytical visualisations, source-backed findings and research limitations.
+
+Research methodology, datasets, experimental results and application startup instructions are included in the repository and supporting submission materials.
+
+The detailed website walkthrough is available as a [Word document](output/website-review/NIGHTSHIFT_WEBSITE_REVIEW.docx) and [PDF](output/website-review/NIGHTSHIFT_WEBSITE_REVIEW.pdf), with the [original screenshots](output/website-review/NIGHTSHIFT_SCREENSHOTS.zip).
+
 ## Run locally
 
 Python 3.11+; Windows PowerShell commands from this directory:
