@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#17384b" />
+    <title>NIGHTSHIFT | Maintenance planning</title>
+    <link rel="stylesheet" href="/demo/styles.css" />
+    <script src="/demo/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#results">Skip to results</a>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="NIGHTSHIFT home"
+        ><span class="mark" aria-hidden="true">✳</span
+        ><strong>NIGHTSHIFT</strong
+        ><span class="brand-description"
+          >Clinical infrastructure engineering</span
+        ></a
+      >
+      <div>
+        <span class="simulation">Fictional hospital simulation</span
+        ><a class="docs-link" href="/docs">API reference ↗</a>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="rail">
+        <div class="rail-title">
+          <span class="rail-icon" aria-hidden="true">◷</span>
+          <h2>Plan the shift</h2>
+          <p>
+            Remediate exposed gateways while essential services stay available.
+          </p>
+        </div>
+        <form id="planner">
+          <label for="case">Operating conditions</label
+          ><select id="case">
+            <option value="demo">Standard shift</option>
+            <option value="missing-intelligence">Missing intelligence</option>
+            <option value="uncertain-inputs">Uncertain intelligence</option>
+            <option value="limited-engineers">Limited engineering</option>
+            <option value="reduced-windows">Short maintenance window</option>
+            <option value="redundancy-loss">One gateway unavailable</option>
+            <option value="high-demand">No spare service capacity</option>
+          </select>
+          <div class="input-pair">
+            <div>
+              <label for="engineers">Engineers</label
+              ><input
+                id="engineers"
+                type="number"
+                min="0"
+                max="20"
+                value="2"
+                required
+              />
+            </div>
+            <div>
+              <label for="horizon">Horizon, slots</label
+              ><input
+                id="horizon"
+                type="number"
+                min="1"
+                max="96"
+                value="16"
+                required
+              />
+            </div>
+          </div>
+          <p class="helper">
+            Each slot is 30 minutes. Windows and update durations use the same
+            slots.
+          </p>
+          <div class="range-label">
+            <label for="aversion">Risk aversion</label
+            ><output id="aversion-value">0.50</output>
+          </div>
+          <input
+            id="aversion"
+            type="range"
+            min="0"
+            max="5"
+            step="0.05"
+            value="0.5"
+          />
+          <p class="helper">
+            Adds weight to worst-case cumulative exposure. Scenario assumptions
+            remain explicit.
+          </p>
+          <button class="primary" id="run" type="submit">
+            Calculate schedule <span aria-hidden="true">↗</span>
+          </button>
+          <p class="small-note">
+            Runs the optimiser and five feasible baselines.
+          </p>
+        </form>
+        <div class="rail-evidence">
+          <h3>Public evidence. Synthetic estate.</h3>
+          <p>
+            CVSS, FIRST EPSS and CISA KEV are real cached observations. The
+            trust, staffing and clinical dependencies are invented.
+          </p>
+          <dl>
+            <div>
+              <dt>Intelligence</dt>
+              <dd id="data-count">Loading…</dd>
+            </div>
+            <div>
+              <dt>EPSS score date</dt>
+              <dd id="score-date">Loading…</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="connection" id="connection">Connecting to local engine</div>
+      </aside>
+      <main id="results">
+        <div class="page-title">
+          <div>
+            <p class="breadcrumb">Main challenge / Resilience engine</p>
+            <h1>A safer window for change.</h1>
+            <p class="subtitle" id="trust-name">
+              Alder Vale Hospital Trust <span>Fictional infrastructure</span>
+            </p>
+          </div>
+          <button id="export" class="secondary" disabled>Export run ↓</button>
+        </div>
+        <p class="notice">
+          Research decision support. Risk is a model index, not a prediction of
+          hospital attacks.
+        </p>
+        <div id="error" role="alert" hidden></div>
+        <div id="live" class="sr-only" aria-live="polite"></div>
+        <div class="run-heading">
+          <span class="status" id="run-status">Preparing first calculation</span
+          ><span id="run-detail">Loading cached public intelligence</span>
+        </div>
+        <section
+          class="metrics"
+          aria-label="Computed schedule results"
+          aria-busy="true"
+          id="metrics"
+        >
+          <div>
+            <span>Cumulative exposure</span><strong id="risk">—</strong
+            ><small id="improvement">Model index-hours</small>
+          </div>
+          <div>
+            <span>Worst-case exposure</span><strong id="worst">—</strong
+            ><small>Maximum whole-scenario total</small>
+          </div>
+          <div>
+            <span>Completed / deferred</span><strong id="jobs">—</strong
+            ><small>One bundled update per gateway</small>
+          </div>
+          <div>
+            <span>Service violations</span><strong id="violations">—</strong
+            ><small id="validated">Independent capacity audit</small>
+          </div>
+        </section>
+        <section class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Exposure through the shift</h2>
+              <p>
+                Remaining unremediated risk, including gateways under
+                maintenance.
+              </p>
+            </div>
+            <label class="inline-label" for="risk-view"
+              >Plot<select id="risk-view">
+                <option value="expected">Expected risk</option>
+                <option value="worst">Worst scenario at each slot</option>
+              </select></label
+            >
+          </div>
+          <div class="legend">
+            <span><i class="teal"></i>NIGHTSHIFT</span
+            ><span
+              ><i class="baseline"></i
+              ><span id="baseline-label">CVSS-first</span></span
+            ><span class="legend-note">Lower is better</span>
+          </div>
+          <div id="chart" class="chart">
+            <p class="empty">Calculating the first risk trajectory…</p>
+          </div>
+          <p class="chart-note" id="chart-note">
+            The optimisation minimises expected cumulative exposure plus
+            weighted worst-case cumulative exposure.
+          </p>
+        </section>
+        <div class="planning-grid">
+          <section class="panel schedule-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Maintenance sequence</h2>
+                <p>Stagger updates around service dependencies.</p>
+              </div>
+              <label class="inline-label" for="baseline"
+                >Compare<select id="baseline" disabled>
+                  <option>CVSS-first</option>
+                </select></label
+              >
+            </div>
+            <div class="legend">
+              <span><i class="blue"></i>NIGHTSHIFT update</span
+              ><span><i class="grey"></i>Baseline update</span
+              ><span><i class="amber"></i>Deferred</span>
+            </div>
+            <div id="timeline" class="timeline">
+              <p class="empty">The actual schedule will appear here.</p>
+            </div>
+            <div class="panel-footer" id="timeline-note">
+              Select a gateway to inspect its evidence.
+            </div>
+          </section>
+          <section class="panel audit-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Continuity audit</h2>
+                <p>Minimum available capacity across the shift.</p>
+              </div>
+              <span id="audit-badge" class="badge">Pending</span>
+            </div>
+            <div id="audit">
+              <p class="empty">Checking service requirements…</p>
+            </div>
+            <div class="objective">
+              <h3>Same constraints. Same evaluation.</h3>
+              <div id="comparison"></div>
+              <p>
+                Objective = expected exposure + λ × worst-case exposure. All
+                methods use the same operational limits.
+              </p>
+            </div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Gateway decisions</h2>
+              <p>
+                Evidence, missing inputs and the constraints behind each
+                recommendation.
+              </p>
+            </div>
+            <label class="search-label"
+              ><span class="sr-only">Find a gateway or CVE</span
+              ><input
+                type="search"
+                id="search"
+                placeholder="Find a gateway or CVE…"
+            /></label>
+          </div>
+          <div id="evidence">
+            <p class="empty">Loading gateway evidence…</p>
+          </div>
+          <p id="no-matches" class="empty" hidden>
+            No gateways match this search.
+          </p>
+        </section>
+        <details class="methodology">
+          <summary>Data provenance & model assumptions</summary>
+          <div class="provenance">
+            <div>
+              <h2>Cached source observations</h2>
+              <ul id="sources"></ul>
+            </div>
+            <div>
+              <h2>Declared assumptions</h2>
+              <ul id="assumptions"></ul>
+            </div>
+          </div>
+        </details>
+        <footer>
+          Human review before any operational decision. No hospital systems were
+          scanned or modified.<a href="/exports/benchmark.csv"
+            >Benchmark CSV ↗</a
+          ><a href="/exports/benchmark.svg">Experimental chart ↗</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "inventory_id": "demo",
+  "horizon_slots": 16,
+  "slot_minutes": 30,
+  "engineers": 2,
+  "risk_aversion": 0.5,
+  "seed": 42,
+  "solver_seconds": 5,
+  "include_baselines": true
+}

@@ -1,0 +1,79 @@
+{
+  "kev.json": {
+    "name": "CISA KEV",
+    "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+    "retrieved_at": "2026-12-12T12:09:15.891098Z",
+    "sha256": "efe803f6ad8c0da7e5989c87c658b3ebc656f59d9b9bbc47e84506ddfc232c22",
+    "snapshot": "kev-20261212T120915Z.json"
+  },
+  "epss.json": {
+    "name": "FIRST EPSS",
+    "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+    "retrieved_at": "2026-12-12T12:09:16.186780Z",
+    "sha256": "8fbcf2b9be6f02c84bce2523ccf3b23b04249cc29b406c1c15c29b26b00b8453",
+    "snapshot": "epss-20261212T120916Z.json"
+  },
+  "CVE-2018-13379.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2018-13379",
+    "retrieved_at": "2026-12-12T12:09:16.558953Z",
+    "sha256": "05b70eb3dd3199ad46df8fb2dba9c05e308b886c5b16279144c98c85a2c8d62d",
+    "snapshot": "CVE-2018-13379-20261212T120916Z.json"
+  },
+  "CVE-2022-42475.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2022-42475",
+    "retrieved_at": "2026-12-12T12:09:23.107877Z",
+    "sha256": "9f1d4b2ed4a02f76409c9e8870163edf0a348d82c559e4e9d68f0c40fedc0ff8",
+    "snapshot": "CVE-2022-42475-20261212T120923Z.json"
+  },
+  "CVE-2023-27997.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-27997",
+    "retrieved_at": "2026-12-12T12:09:29.649137Z",
+    "sha256": "f94bc9fbc59cc63c3d0d1283ecba158618a8fb213c161aaabb09f82e66880791",
+    "snapshot": "CVE-2023-27997-20261212T120929Z.json"
+  },
+  "CVE-2024-21762.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-21762",
+    "retrieved_at": "2026-12-12T12:09:36.230791Z",
+    "sha256": "05631d1c2af2de56991045bb17c8e85d89bb142aeedf6cc72805e826ea4a5073",
+    "snapshot": "CVE-2024-21762-20261212T120936Z.json"
+  },
+  "CVE-2024-3400.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-3400",
+    "retrieved_at": "2026-12-12T12:09:42.816760Z",
+    "sha256": "16fc1bafe0232b30c1c12907c80eb6292afd1a73b2d6276a51de96212e410f6e",
+    "snapshot": "CVE-2024-3400-20261212T120942Z.json"
+  },
+  "CVE-2023-46805.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-46805",
+    "retrieved_at": "2026-12-12T12:09:49.415367Z",
+    "sha256": "e373474aec5976dfcf15e9cafadd5cb4146431857f24e0adde2cb3a83157efbb",
+    "snapshot": "CVE-2023-46805-20261212T120949Z.json"
+  },
+  "CVE-2024-21887.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-21887",
+    "retrieved_at": "2026-12-12T12:09:56.013158Z",
+    "sha256": "b0db5a14e1cebe9380729da63cbf05652595d0703f00b3b3a3cb14432f6ffb6e",
+    "snapshot": "CVE-2024-21887-20261212T120956Z.json"
+  },
+  "CVE-2020-3452.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-3452",
+    "retrieved_at": "2026-12-12T12:10:02.606260Z",
+    "sha256": "80e32ff95b60cfd9ded94c91e43a8ee63b964c4a7ac3e19dd85bc9a95e967fb3",
+    "snapshot": "CVE-2020-3452-20261212T121002Z.json"
+  },
+  "CVE-2023-20269.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-20269",
+    "retrieved_at": "2026-12-12T12:10:09.140438Z",
+    "sha256": "bdf7907328981183ea7b86e765aaf637c303a191e4a154c6c0735a4b556520e2",
+    "snapshot": "CVE-2023-20269-20261212T121009Z.json"
+  }
+}

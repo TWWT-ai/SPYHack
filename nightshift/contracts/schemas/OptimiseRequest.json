@@ -1,0 +1,362 @@
+{
+  "$defs": {
+    "Gateway": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "vulnerability_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vulnerability Ids",
+          "type": "array"
+        },
+        "redundancy_group": {
+          "title": "Redundancy Group",
+          "type": "string"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "patch_duration_slots": {
+          "exclusiveMinimum": 0,
+          "maximum": 336,
+          "title": "Patch Duration Slots",
+          "type": "integer"
+        },
+        "engineers_required": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Engineers Required",
+          "type": "integer"
+        },
+        "maintenance_windows": {
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "title": "Maintenance Windows",
+          "type": "array"
+        },
+        "patch_available_slot": {
+          "default": 0,
+          "maximum": 336,
+          "minimum": 0,
+          "title": "Patch Available Slot",
+          "type": "integer"
+        },
+        "patch_available": {
+          "default": true,
+          "title": "Patch Available",
+          "type": "boolean"
+        },
+        "exposure": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Exposure",
+          "type": "number"
+        },
+        "initially_available": {
+          "default": true,
+          "title": "Initially Available",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "product",
+        "vulnerability_ids",
+        "redundancy_group",
+        "capacity",
+        "patch_duration_slots",
+        "maintenance_windows"
+      ],
+      "title": "Gateway",
+      "type": "object"
+    },
+    "Inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "gateways": {
+          "items": {
+            "$ref": "#/$defs/Gateway"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Gateways",
+          "type": "array"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/Service"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Services",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "gateways",
+        "services"
+      ],
+      "title": "Inventory",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "missing_epss": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Missing Epss",
+          "type": "number"
+        },
+        "missing_cvss": {
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Missing Cvss",
+          "type": "number"
+        },
+        "epss_multiplier": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Epss Multiplier",
+          "type": "number"
+        },
+        "unknown_kev_urgency": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Unknown Kev Urgency",
+          "type": "number"
+        },
+        "cvss_conflict_policy": {
+          "default": "selected",
+          "enum": [
+            "selected",
+            "maximum"
+          ],
+          "title": "Cvss Conflict Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "probability",
+        "missing_epss",
+        "missing_cvss"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "criticality": {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Criticality",
+          "type": "number"
+        },
+        "minimum_capacity": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Minimum Capacity",
+          "type": "integer"
+        },
+        "gateway_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Gateway Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "criticality",
+        "minimum_capacity",
+        "gateway_ids"
+      ],
+      "title": "Service",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 336,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 336,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inventory_id": {
+      "default": "demo",
+      "enum": [
+        "demo",
+        "missing-intelligence",
+        "limited-engineers",
+        "reduced-windows",
+        "redundancy-loss",
+        "high-demand",
+        "uncertain-inputs"
+      ],
+      "title": "Inventory Id",
+      "type": "string"
+    },
+    "inventory": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Inventory"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "horizon_slots": {
+      "default": 16,
+      "maximum": 96,
+      "minimum": 1,
+      "title": "Horizon Slots",
+      "type": "integer"
+    },
+    "slot_minutes": {
+      "default": 30,
+      "maximum": 120,
+      "minimum": 5,
+      "title": "Slot Minutes",
+      "type": "integer"
+    },
+    "engineers": {
+      "default": 2,
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Engineers",
+      "type": "integer"
+    },
+    "risk_aversion": {
+      "default": 0.5,
+      "maximum": 5,
+      "minimum": 0,
+      "title": "Risk Aversion",
+      "type": "number"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "start_time": {
+      "default": "2026-12-12T22:00:00Z",
+      "format": "date-time",
+      "title": "Start Time",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "solver_seconds": {
+      "default": 5,
+      "maximum": 30,
+      "minimum": 0.05,
+      "title": "Solver Seconds",
+      "type": "number"
+    },
+    "include_baselines": {
+      "default": true,
+      "title": "Include Baselines",
+      "type": "boolean"
+    }
+  },
+  "title": "OptimiseRequest",
+  "type": "object"
+}

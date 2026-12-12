@@ -1,0 +1,339 @@
+{
+  "id": "demo",
+  "name": "Alder Vale Hospital Trust",
+  "synthetic": true,
+  "gateways": [
+    {
+      "id": "gw-clinical-01",
+      "name": "Clinical A",
+      "product": "FortiOS SSL VPN",
+      "vulnerability_ids": [
+        "CVE-2023-27997",
+        "CVE-2022-42475"
+      ],
+      "redundancy_group": "clinical",
+      "capacity": 100,
+      "patch_duration_slots": 3,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 0.71,
+      "initially_available": true
+    },
+    {
+      "id": "gw-clinical-02",
+      "name": "Clinical B",
+      "product": "FortiOS SSL VPN",
+      "vulnerability_ids": [
+        "CVE-2022-42475"
+      ],
+      "redundancy_group": "clinical",
+      "capacity": 100,
+      "patch_duration_slots": 3,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 2,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 0.8,
+      "initially_available": true
+    },
+    {
+      "id": "gw-clinical-03",
+      "name": "Clinical C",
+      "product": "FortiOS SSL VPN",
+      "vulnerability_ids": [
+        "CVE-2024-21762"
+      ],
+      "redundancy_group": "clinical",
+      "capacity": 100,
+      "patch_duration_slots": 2,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "patch_available_slot": 3,
+      "patch_available": true,
+      "exposure": 1.06,
+      "initially_available": true
+    },
+    {
+      "id": "gw-staff-01",
+      "name": "Staff A",
+      "product": "PAN-OS GlobalProtect",
+      "vulnerability_ids": [
+        "CVE-2024-3400"
+      ],
+      "redundancy_group": "staff",
+      "capacity": 100,
+      "patch_duration_slots": 3,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 1.06,
+      "initially_available": true
+    },
+    {
+      "id": "gw-staff-02",
+      "name": "Staff B",
+      "product": "PAN-OS GlobalProtect",
+      "vulnerability_ids": [
+        "CVE-2024-3400"
+      ],
+      "redundancy_group": "staff",
+      "capacity": 100,
+      "patch_duration_slots": 3,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 2,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 0.7,
+      "initially_available": true
+    },
+    {
+      "id": "gw-staff-03",
+      "name": "Staff C",
+      "product": "PAN-OS GlobalProtect",
+      "vulnerability_ids": [
+        "CVE-2024-3400"
+      ],
+      "redundancy_group": "staff",
+      "capacity": 100,
+      "patch_duration_slots": 2,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "patch_available_slot": 3,
+      "patch_available": true,
+      "exposure": 0.67,
+      "initially_available": true
+    },
+    {
+      "id": "gw-diagnostics-01",
+      "name": "Diagnostics A",
+      "product": "Ivanti Connect Secure",
+      "vulnerability_ids": [
+        "CVE-2023-46805",
+        "CVE-2024-21887"
+      ],
+      "redundancy_group": "diagnostics",
+      "capacity": 100,
+      "patch_duration_slots": 2,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 0.78,
+      "initially_available": true
+    },
+    {
+      "id": "gw-diagnostics-02",
+      "name": "Diagnostics B",
+      "product": "Ivanti Connect Secure",
+      "vulnerability_ids": [
+        "CVE-2024-21887"
+      ],
+      "redundancy_group": "diagnostics",
+      "capacity": 100,
+      "patch_duration_slots": 3,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 2,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 0.66,
+      "initially_available": true
+    },
+    {
+      "id": "gw-diagnostics-03",
+      "name": "Diagnostics C",
+      "product": "Ivanti Connect Secure",
+      "vulnerability_ids": [
+        "CVE-2023-46805"
+      ],
+      "redundancy_group": "diagnostics",
+      "capacity": 100,
+      "patch_duration_slots": 2,
+      "engineers_required": 2,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "patch_available_slot": 3,
+      "patch_available": true,
+      "exposure": 0.77,
+      "initially_available": true
+    },
+    {
+      "id": "gw-operations-01",
+      "name": "Operations A",
+      "product": "Cisco ASA remote-access VPN",
+      "vulnerability_ids": [
+        "CVE-2020-3452",
+        "CVE-2023-20269"
+      ],
+      "redundancy_group": "operations",
+      "capacity": 100,
+      "patch_duration_slots": 3,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 0.8,
+      "initially_available": true
+    },
+    {
+      "id": "gw-operations-02",
+      "name": "Operations B",
+      "product": "Cisco ASA remote-access VPN",
+      "vulnerability_ids": [
+        "CVE-2023-20269"
+      ],
+      "redundancy_group": "operations",
+      "capacity": 100,
+      "patch_duration_slots": 2,
+      "engineers_required": 1,
+      "maintenance_windows": [
+        {
+          "start": 2,
+          "end": 16
+        }
+      ],
+      "patch_available_slot": 0,
+      "patch_available": true,
+      "exposure": 1.07,
+      "initially_available": true
+    },
+    {
+      "id": "gw-operations-03",
+      "name": "Operations C",
+      "product": "Cisco ASA remote-access VPN",
+      "vulnerability_ids": [
+        "CVE-2020-3452"
+      ],
+      "redundancy_group": "operations",
+      "capacity": 100,
+      "patch_duration_slots": 2,
+      "engineers_required": 2,
+      "maintenance_windows": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "patch_available_slot": 3,
+      "patch_available": true,
+      "exposure": 0.84,
+      "initially_available": true
+    }
+  ],
+  "services": [
+    {
+      "id": "svc-clinical",
+      "name": "Remote electronic patient records",
+      "criticality": 10.0,
+      "minimum_capacity": 200,
+      "gateway_ids": [
+        "gw-clinical-01",
+        "gw-clinical-02",
+        "gw-clinical-03"
+      ]
+    },
+    {
+      "id": "svc-staff",
+      "name": "Clinical staff connectivity",
+      "criticality": 8.0,
+      "minimum_capacity": 200,
+      "gateway_ids": [
+        "gw-staff-01",
+        "gw-staff-02",
+        "gw-staff-03"
+      ]
+    },
+    {
+      "id": "svc-diagnostics",
+      "name": "Diagnostic support",
+      "criticality": 9.0,
+      "minimum_capacity": 200,
+      "gateway_ids": [
+        "gw-diagnostics-01",
+        "gw-diagnostics-02",
+        "gw-diagnostics-03"
+      ]
+    },
+    {
+      "id": "svc-operations",
+      "name": "Hospital IT administration",
+      "criticality": 5.0,
+      "minimum_capacity": 200,
+      "gateway_ids": [
+        "gw-operations-01",
+        "gw-operations-02",
+        "gw-operations-03"
+      ]
+    },
+    {
+      "id": "svc-third-party",
+      "name": "Approved third-party maintenance",
+      "criticality": 4.0,
+      "minimum_capacity": 100,
+      "gateway_ids": [
+        "gw-operations-01",
+        "gw-diagnostics-03",
+        "gw-operations-02"
+      ]
+    }
+  ],
+  "assumptions": [
+    "All hospital topology, capacity, staffing, exposure and criticality are fictional; no real NHS inventory is used.",
+    "A gateway update bundles its listed CVEs; its specific firmware compatibility and patch paths are synthetic assumptions, not deployment advice.",
+    "Capacity is measured in synthetic units and is reserved per service; simultaneous cross-service contention is not modelled.",
+    "Maintenance removes the gateway's full service capacity for its entire half-open interval; failover is instantaneous in this prototype.",
+    "Risk remains until update completion, including during maintenance; deferred jobs retain risk to the horizon.",
+    "Slot durations and maintenance windows are configurable modelling inputs, not observed clinical operating windows."
+  ]
+}

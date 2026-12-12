@@ -1,0 +1,6 @@
+{
+  "name": "nightshift-diagnostic-tests",
+  "private": true,
+  "scripts": { "test:ui": "node --test nightshift/demo/tests/*.test.cjs" },
+  "devDependencies": { "jsdom": "^27.0.1" }
+}

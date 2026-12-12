@@ -1,0 +1,855 @@
+{
+  "$defs": {
+    "AvailabilityCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "title": "Slot",
+          "type": "integer"
+        },
+        "service_id": {
+          "title": "Service Id",
+          "type": "string"
+        },
+        "available_capacity": {
+          "title": "Available Capacity",
+          "type": "integer"
+        },
+        "required_capacity": {
+          "title": "Required Capacity",
+          "type": "integer"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "slot",
+        "service_id",
+        "available_capacity",
+        "required_capacity",
+        "valid"
+      ],
+      "title": "AvailabilityCheck",
+      "type": "object"
+    },
+    "Gateway": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "vulnerability_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vulnerability Ids",
+          "type": "array"
+        },
+        "redundancy_group": {
+          "title": "Redundancy Group",
+          "type": "string"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "patch_duration_slots": {
+          "exclusiveMinimum": 0,
+          "maximum": 336,
+          "title": "Patch Duration Slots",
+          "type": "integer"
+        },
+        "engineers_required": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Engineers Required",
+          "type": "integer"
+        },
+        "maintenance_windows": {
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "title": "Maintenance Windows",
+          "type": "array"
+        },
+        "patch_available_slot": {
+          "default": 0,
+          "maximum": 336,
+          "minimum": 0,
+          "title": "Patch Available Slot",
+          "type": "integer"
+        },
+        "patch_available": {
+          "default": true,
+          "title": "Patch Available",
+          "type": "boolean"
+        },
+        "exposure": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Exposure",
+          "type": "number"
+        },
+        "initially_available": {
+          "default": true,
+          "title": "Initially Available",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "product",
+        "vulnerability_ids",
+        "redundancy_group",
+        "capacity",
+        "patch_duration_slots",
+        "maintenance_windows"
+      ],
+      "title": "Gateway",
+      "type": "object"
+    },
+    "Inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "gateways": {
+          "items": {
+            "$ref": "#/$defs/Gateway"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Gateways",
+          "type": "array"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/Service"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Services",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "gateways",
+        "services"
+      ],
+      "title": "Inventory",
+      "type": "object"
+    },
+    "OptimiseRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "inventory_id": {
+          "default": "demo",
+          "enum": [
+            "demo",
+            "missing-intelligence",
+            "limited-engineers",
+            "reduced-windows",
+            "redundancy-loss",
+            "high-demand",
+            "uncertain-inputs"
+          ],
+          "title": "Inventory Id",
+          "type": "string"
+        },
+        "inventory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inventory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "horizon_slots": {
+          "default": 16,
+          "maximum": 96,
+          "minimum": 1,
+          "title": "Horizon Slots",
+          "type": "integer"
+        },
+        "slot_minutes": {
+          "default": 30,
+          "maximum": 120,
+          "minimum": 5,
+          "title": "Slot Minutes",
+          "type": "integer"
+        },
+        "engineers": {
+          "default": 2,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Engineers",
+          "type": "integer"
+        },
+        "risk_aversion": {
+          "default": 0.5,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Risk Aversion",
+          "type": "number"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/Scenario"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "start_time": {
+          "default": "2026-12-12T22:00:00Z",
+          "format": "date-time",
+          "title": "Start Time",
+          "type": "string"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "solver_seconds": {
+          "default": 5,
+          "maximum": 30,
+          "minimum": 0.05,
+          "title": "Solver Seconds",
+          "type": "number"
+        },
+        "include_baselines": {
+          "default": true,
+          "title": "Include Baselines",
+          "type": "boolean"
+        }
+      },
+      "title": "OptimiseRequest",
+      "type": "object"
+    },
+    "RiskSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "gateway_id": {
+          "title": "Gateway Id",
+          "type": "string"
+        },
+        "scenario_risks": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Scenario Risks",
+          "type": "object"
+        },
+        "expected_risk": {
+          "title": "Expected Risk",
+          "type": "number"
+        },
+        "worst_case_risk": {
+          "title": "Worst Case Risk",
+          "type": "number"
+        },
+        "cvss_priority": {
+          "title": "Cvss Priority",
+          "type": "number"
+        },
+        "epss_priority": {
+          "title": "Epss Priority",
+          "type": "number"
+        },
+        "kev_count": {
+          "title": "Kev Count",
+          "type": "integer"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "explanation": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Explanation",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gateway_id",
+        "scenario_risks",
+        "expected_risk",
+        "worst_case_risk",
+        "cvss_priority",
+        "epss_priority",
+        "kev_count",
+        "missing_fields",
+        "explanation"
+      ],
+      "title": "RiskSummary",
+      "type": "object"
+    },
+    "RiskTrajectoryPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "title": "Slot",
+          "type": "integer"
+        },
+        "scenario_risks": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Scenario Risks",
+          "type": "object"
+        },
+        "expected_risk": {
+          "title": "Expected Risk",
+          "type": "number"
+        },
+        "worst_case_risk": {
+          "title": "Worst Case Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "slot",
+        "scenario_risks",
+        "expected_risk",
+        "worst_case_risk"
+      ],
+      "title": "RiskTrajectoryPoint",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "missing_epss": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Missing Epss",
+          "type": "number"
+        },
+        "missing_cvss": {
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Missing Cvss",
+          "type": "number"
+        },
+        "epss_multiplier": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Epss Multiplier",
+          "type": "number"
+        },
+        "unknown_kev_urgency": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Unknown Kev Urgency",
+          "type": "number"
+        },
+        "cvss_conflict_policy": {
+          "default": "selected",
+          "enum": [
+            "selected",
+            "maximum"
+          ],
+          "title": "Cvss Conflict Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "probability",
+        "missing_epss",
+        "missing_cvss"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "ScheduleMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "cumulative_risk": {
+          "title": "Cumulative Risk",
+          "type": "number"
+        },
+        "worst_case_cumulative_risk": {
+          "title": "Worst Case Cumulative Risk",
+          "type": "number"
+        },
+        "scenario_cumulative_risk": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Scenario Cumulative Risk",
+          "type": "object"
+        },
+        "residual_risk": {
+          "title": "Residual Risk",
+          "type": "number"
+        },
+        "completed_jobs": {
+          "title": "Completed Jobs",
+          "type": "integer"
+        },
+        "deferred_jobs": {
+          "title": "Deferred Jobs",
+          "type": "integer"
+        },
+        "availability_violations": {
+          "title": "Availability Violations",
+          "type": "integer"
+        },
+        "kev_mean_completion_slot": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kev Mean Completion Slot"
+        },
+        "kev_mean_completion_hours_censored": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kev Mean Completion Hours Censored"
+        },
+        "kev_deferred_instances": {
+          "title": "Kev Deferred Instances",
+          "type": "integer"
+        },
+        "objective": {
+          "title": "Objective",
+          "type": "number"
+        },
+        "risk_units": {
+          "title": "Risk Units",
+          "type": "string"
+        },
+        "kev_time_note": {
+          "title": "Kev Time Note",
+          "type": "string"
+        },
+        "solver_objective_note": {
+          "title": "Solver Objective Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cumulative_risk",
+        "worst_case_cumulative_risk",
+        "scenario_cumulative_risk",
+        "residual_risk",
+        "completed_jobs",
+        "deferred_jobs",
+        "availability_violations",
+        "kev_mean_completion_slot",
+        "kev_mean_completion_hours_censored",
+        "kev_deferred_instances",
+        "objective",
+        "risk_units",
+        "kev_time_note"
+      ],
+      "title": "ScheduleMetrics",
+      "type": "object"
+    },
+    "ScheduleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "solver_status": {
+          "title": "Solver Status",
+          "type": "string"
+        },
+        "scheduled_jobs": {
+          "items": {
+            "$ref": "#/$defs/ScheduledJob"
+          },
+          "title": "Scheduled Jobs",
+          "type": "array"
+        },
+        "unscheduled_jobs": {
+          "items": {
+            "$ref": "#/$defs/UnscheduledJob"
+          },
+          "title": "Unscheduled Jobs",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "$ref": "#/$defs/RiskSummary"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "risk_trajectory": {
+          "items": {
+            "$ref": "#/$defs/RiskTrajectoryPoint"
+          },
+          "title": "Risk Trajectory",
+          "type": "array"
+        },
+        "metrics": {
+          "$ref": "#/$defs/ScheduleMetrics"
+        },
+        "validation": {
+          "$ref": "#/$defs/ValidationResult"
+        },
+        "runtime_seconds": {
+          "title": "Runtime Seconds",
+          "type": "number"
+        },
+        "objective_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objective Bound"
+        },
+        "optimality_gap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Optimality Gap"
+        }
+      },
+      "required": [
+        "method",
+        "status",
+        "solver_status",
+        "scheduled_jobs",
+        "unscheduled_jobs",
+        "risks",
+        "risk_trajectory",
+        "metrics",
+        "validation",
+        "runtime_seconds"
+      ],
+      "title": "ScheduleResult",
+      "type": "object"
+    },
+    "ScheduledJob": {
+      "additionalProperties": false,
+      "properties": {
+        "gateway_id": {
+          "title": "Gateway Id",
+          "type": "string"
+        },
+        "start_slot": {
+          "minimum": 0,
+          "title": "Start Slot",
+          "type": "integer"
+        },
+        "end_slot": {
+          "exclusiveMinimum": 0,
+          "title": "End Slot",
+          "type": "integer"
+        },
+        "vulnerability_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vulnerability Ids",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gateway_id",
+        "start_slot",
+        "end_slot",
+        "vulnerability_ids",
+        "explanation"
+      ],
+      "title": "ScheduledJob",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "criticality": {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Criticality",
+          "type": "number"
+        },
+        "minimum_capacity": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Minimum Capacity",
+          "type": "integer"
+        },
+        "gateway_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Gateway Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "criticality",
+        "minimum_capacity",
+        "gateway_ids"
+      ],
+      "title": "Service",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "url",
+        "retrieved_at"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "UnscheduledJob": {
+      "additionalProperties": false,
+      "properties": {
+        "gateway_id": {
+          "title": "Gateway Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gateway_id",
+        "reason"
+      ],
+      "title": "UnscheduledJob",
+      "type": "object"
+    },
+    "ValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "violations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Violations",
+          "type": "array"
+        },
+        "availability": {
+          "items": {
+            "$ref": "#/$defs/AvailabilityCheck"
+          },
+          "title": "Availability",
+          "type": "array"
+        }
+      },
+      "required": [
+        "valid",
+        "violations",
+        "availability"
+      ],
+      "title": "ValidationResult",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 336,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 336,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/OptimiseRequest"
+    },
+    "inventory": {
+      "$ref": "#/$defs/Inventory"
+    },
+    "result": {
+      "$ref": "#/$defs/ScheduleResult"
+    },
+    "baselines": {
+      "items": {
+        "$ref": "#/$defs/ScheduleResult"
+      },
+      "title": "Baselines",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "request",
+    "inventory",
+    "result",
+    "baselines",
+    "sources",
+    "assumptions"
+  ],
+  "title": "OptimiseResponse",
+  "type": "object"
+}
