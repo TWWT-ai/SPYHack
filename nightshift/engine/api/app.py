@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -12,8 +13,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import ortools
 
-from nightshift.engine.ingestion.feeds import load_vulnerabilities
-from nightshift.engine.models import OptimiseRequest, OptimiseResponse
+from nightshift.engine.ingestion.feeds import DATA, load_vulnerabilities
+from nightshift.engine.models import OptimiseRequest, OptimiseResponse, CounterfactualRequest, CounterfactualResponse
 from nightshift.engine.service import run_optimisation
 from nightshift.engine.simulation.inventory import make_inventory, dependency_graph
 
@@ -35,10 +36,30 @@ def health():
 
 
 @app.get("/api/v1/vulnerabilities")
-def vulnerabilities():
-    records = load_vulnerabilities()
+def vulnerabilities(dataset: Literal["original", "expanded"] = "original"):
+    try:
+        records = load_vulnerabilities(DATA / "expanded" if dataset == "expanded" else None)
+    except OSError as exc:
+        raise HTTPException(404, "Selected evidence snapshot is not available") from exc
     sources = {(s.url, s.retrieved_at): s for v in records for s in v.sources}
     return {"schema_version": "1.0", "synthetic": False, "vulnerabilities": records, "sources": list(sources.values())}
+
+
+@app.get("/api/v1/research-demo", response_model=OptimiseResponse)
+def research_demo():
+    path = ROOT / "results" / "phase2" / "demonstration.json"
+    if not path.exists():
+        raise HTTPException(404, "Generate the validation study before loading its disclosed example")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    frozen = data["selection"]["frozen_inputs"]
+    request = OptimiseRequest.model_validate({**frozen["request"], "study_case_id": "disclosed", "baseline_set": "extended"})
+    from nightshift.engine.models import Inventory, Vulnerability
+    records = [Vulnerability.model_validate(v) for v in frozen["observations"]]
+    sources = {(s.url, s.retrieved_at): s for v in records for s in v.sources}
+    return OptimiseResponse(generated_at=datetime.now(timezone.utc),
+                            request=request, inventory=Inventory.model_validate(frozen["inventory"]),
+                            result=data["results"]["nightshift"], baselines=[r for m, r in data["results"].items() if m != "nightshift"],
+                            sources=list(sources.values()), assumptions=[data["selection"]["selection_rule"], "This is a frozen synthetic research example selected for differing decisions, not for held-out improvement. Recalculation uses the frozen decision observations through study_case_id=disclosed."])
 
 
 @app.get("/api/v1/assets")
@@ -70,11 +91,32 @@ def optimise(request: OptimiseRequest):
         SOLVE_LOCK.release()
 
 
+@app.post("/api/v1/counterfactual", response_model=CounterfactualResponse)
+def counterfactual(query: CounterfactualRequest):
+    if not SOLVE_LOCK.acquire(blocking=False):
+        raise HTTPException(429, "An optimisation is already running. Retry after it completes.")
+    try:
+        from nightshift.engine.optimisation.counterfactual import run_counterfactual
+        return run_counterfactual(query)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    finally:
+        SOLVE_LOCK.release()
+
+
 @app.get("/api/v1/benchmark")
 def benchmark():
     path = ROOT / "results" / "benchmark.json"
     if not path.exists():
         raise HTTPException(404, "Run `nightshift benchmark` to generate reproducible benchmark results.")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/v1/validation-study")
+def validation_study():
+    path = ROOT / "results" / "phase2" / "study.json"
+    if not path.exists():
+        raise HTTPException(404, "Run `nightshift validate` to generate the held-out study.")
     return json.loads(path.read_text(encoding="utf-8"))
 
 

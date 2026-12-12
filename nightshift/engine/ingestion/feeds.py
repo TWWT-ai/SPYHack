@@ -49,8 +49,8 @@ def index_unique(rows: list[dict], key: str) -> dict[str, dict]:
     return indexed
 
 
-def cached_fetch(url: str, filename: str, *, force=False, max_age_hours=24) -> tuple[dict, Source]:
-    raw = DATA / "raw"
+def cached_fetch(url: str, filename: str, *, force=False, max_age_hours=24, data_dir=None) -> tuple[dict, Source]:
+    raw = (Path(data_dir) if data_dir else DATA) / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     manifest_path = raw / "manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
@@ -79,7 +79,7 @@ def cached_fetch(url: str, filename: str, *, force=False, max_age_hours=24) -> t
     return document, source
 
 
-def normalise(kev: dict, epss: dict, nvd: dict[str, dict], sources: dict[str, Source]) -> list[Vulnerability]:
+def normalise(kev: dict, epss: dict, nvd: dict[str, dict], sources: dict[str, Source], product_scope=None) -> list[Vulnerability]:
     if not isinstance(kev.get("vulnerabilities"), list) or not isinstance(epss.get("data"), list):
         raise ValueError("Required feed collection missing; cannot infer catalog absence")
     if "count" in kev and kev["count"] != len(kev["vulnerabilities"]):
@@ -89,7 +89,7 @@ def normalise(kev: dict, epss: dict, nvd: dict[str, dict], sources: dict[str, So
     kev_index = index_unique(kev["vulnerabilities"], "cveID")
     epss_index = index_unique(epss["data"], "cve")
     records = []
-    for identifier, (vendor, product, advisory) in PRODUCT_SCOPE.items():
+    for identifier, (vendor, product, advisory) in (product_scope if product_scope is not None else PRODUCT_SCOPE).items():
         k = kev_index.get(identifier)
         e = epss_index.get(identifier)
         nvd_rows = nvd.get(identifier, {}).get("vulnerabilities", [])
@@ -144,8 +144,8 @@ def normalise(kev: dict, epss: dict, nvd: dict[str, dict], sources: dict[str, So
     return records
 
 
-def save_processed(records: list[Vulnerability]) -> None:
-    processed = DATA / "processed"
+def save_processed(records: list[Vulnerability], data_dir=None) -> None:
+    processed = (Path(data_dir) if data_dir else DATA) / "processed"
     processed.mkdir(parents=True, exist_ok=True)
     rows = [v.model_dump(mode="json") for v in records]
     (processed / "vulnerabilities.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
@@ -175,8 +175,8 @@ def refresh_data(force=False) -> list[Vulnerability]:
     return records
 
 
-def load_vulnerabilities() -> list[Vulnerability]:
-    path = DATA / "processed" / "vulnerabilities.json"
+def load_vulnerabilities(data_dir=None) -> list[Vulnerability]:
+    path = (Path(data_dir) if data_dir else DATA) / "processed" / "vulnerabilities.json"
     records = [Vulnerability.model_validate(row) for row in json.loads(path.read_text(encoding="utf-8"))]
     index_unique([{"cve_id": v.cve_id} for v in records], "cve_id")
     return records

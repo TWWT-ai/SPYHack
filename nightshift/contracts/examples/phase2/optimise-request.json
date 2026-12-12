@@ -1,0 +1,15 @@
+{
+  "inventory_id": "missing-intelligence",
+  "baseline_set": "extended",
+  "engineers": 2,
+  "risk_aversion": 0.5,
+  "risk_model": {
+    "base_weight": 0.15,
+    "epss_weight": 0.50,
+    "kev_weight": 0.35,
+    "severity_exponent": 1,
+    "clinical_weight": 1,
+    "exposure_exponent": 1,
+    "aggregation": "max"
+  }
+}

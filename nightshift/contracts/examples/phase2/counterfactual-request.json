@@ -1,0 +1,5 @@
+{
+  "request": {"inventory_id": "demo", "engineers": 2, "include_baselines": false},
+  "action": "force_gateway",
+  "gateway_id": "gw-operations-03"
+}

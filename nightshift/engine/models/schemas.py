@@ -118,6 +118,22 @@ def default_scenarios():
     ]
 
 
+class RiskModelConfig(Model):
+    base_weight: float = Field(default=0.15, ge=0, le=1)
+    epss_weight: float = Field(default=0.50, ge=0, le=1)
+    kev_weight: float = Field(default=0.35, ge=0, le=1)
+    severity_exponent: float = Field(default=1, ge=0.25, le=3)
+    clinical_weight: float = Field(default=1, ge=0, le=1)
+    exposure_exponent: float = Field(default=1, ge=0.25, le=3)
+    aggregation: Literal["max", "capped_sum"] = "max"
+
+    @model_validator(mode="after")
+    def normalised_weights(self):
+        if abs(self.base_weight + self.epss_weight + self.kev_weight - 1) > 1e-8:
+            raise ValueError("Risk base, EPSS and KEV weights must sum to one")
+        return self
+
+
 class OptimiseRequest(Model):
     inventory_id: Literal["demo", "missing-intelligence", "limited-engineers", "reduced-windows", "redundancy-loss", "high-demand", "uncertain-inputs"] = "demo"
     inventory: Inventory | None = None
@@ -130,6 +146,10 @@ class OptimiseRequest(Model):
     seed: int = Field(default=42, ge=0, le=2147483647)
     solver_seconds: float = Field(default=5, ge=0.05, le=30)
     include_baselines: bool = True
+    baseline_set: Literal["legacy", "extended"] = "legacy"
+    risk_model: RiskModelConfig = Field(default_factory=RiskModelConfig)
+    evidence_dataset: Literal["original", "expanded"] = "original"
+    study_case_id: Literal["disclosed"] | None = None
 
     @model_validator(mode="after")
     def probabilities(self):
@@ -139,6 +159,8 @@ class OptimiseRequest(Model):
             raise ValueError("Scenario IDs must be unique")
         if self.start_time.tzinfo is None:
             raise ValueError("start_time requires an ISO 8601 timezone")
+        if self.study_case_id and (self.inventory is not None or self.evidence_dataset != "original"):
+            raise ValueError("The disclosed frozen study case uses its original inventory and evidence snapshot")
         return self
 
 
@@ -205,6 +227,30 @@ class ValidationResult(Model):
     availability: list[AvailabilityCheck]
 
 
+class SolverCertificate(Model):
+    objective_type: Literal["nominal_only", "scenario_expectation", "mean_plus_worst_case"]
+    integer_incumbent: int
+    integer_best_bound: int
+    integer_relative_gap: float
+    primary_integer_incumbent: int
+    primary_integer_best_bound: int
+    primary_relative_gap: float
+    primary_index_hours: float
+    primary_bound_index_hours: float
+    risk_scale: int
+    probability_scale: int
+    aversion_scale: int
+    lexicographic_multiplier: int
+    deferred_tie_break: int
+    effective_risk_aversion: float
+    note: str
+
+
+class ScheduleConstraints(Model):
+    force_gateways: list[str] = Field(default_factory=list)
+    complete_by_slot: dict[str, int] = Field(default_factory=dict)
+
+
 class ScheduleResult(Model):
     method: str
     status: str
@@ -218,6 +264,9 @@ class ScheduleResult(Model):
     runtime_seconds: float
     objective_bound: float | None = None
     optimality_gap: float | None = None
+    certificate: SolverCertificate | None = None
+    planning_risks: list[RiskSummary] | None = None
+    decision_constraints: ScheduleConstraints | None = None
 
 
 class OptimiseResponse(Model):
@@ -230,3 +279,36 @@ class OptimiseResponse(Model):
     baselines: list[ScheduleResult]
     sources: list[Source]
     assumptions: list[str]
+
+
+class CounterfactualRequest(Model):
+    request: OptimiseRequest = Field(default_factory=OptimiseRequest)
+    action: Literal["force_gateway", "complete_earlier", "add_engineers", "extend_windows", "change_aversion"]
+    gateway_id: str | None = None
+    complete_by_slot: int | None = Field(default=None, ge=1, le=96)
+    additional_engineers: int = Field(default=1, ge=1, le=10)
+    additional_window_slots: int = Field(default=2, ge=1, le=48)
+    alternative_risk_aversion: float = Field(default=1, ge=0, le=5)
+
+    @model_validator(mode="after")
+    def action_arguments(self):
+        if self.action in ("force_gateway", "complete_earlier") and not self.gateway_id:
+            raise ValueError("This counterfactual requires gateway_id")
+        if self.action == "complete_earlier" and self.complete_by_slot is None:
+            raise ValueError("complete_earlier requires complete_by_slot")
+        return self
+
+
+class CounterfactualResponse(Model):
+    schema_version: Literal["1.0"] = "1.0"
+    synthetic: Literal[True] = True
+    action: str
+    reference: ScheduleResult
+    alternative: ScheduleResult
+    reference_request: OptimiseRequest
+    alternative_request: OptimiseRequest
+    reference_inventory: Inventory
+    alternative_inventory: Inventory
+    comparison: dict
+    binding_constraints: dict
+    limitations: list[str]

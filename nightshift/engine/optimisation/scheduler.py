@@ -2,15 +2,18 @@
 from __future__ import annotations
 
 import random
+import math
 from time import perf_counter
 
 from ortools.sat.python import cp_model
 
-from nightshift.engine.models import ScheduledJob, ScheduleResult, UnscheduledJob
+from nightshift.engine.models import ScheduledJob, ScheduleResult, UnscheduledJob, SolverCertificate
 from nightshift.engine.risk import build_risks
 from .validation import evaluate_schedule, validate_schedule
 
-METHODS = ("cvss", "epss", "kev", "random", "nominal", "nightshift")
+LEGACY_METHODS = ("cvss", "epss", "kev", "random", "nominal", "nightshift")
+METHODS = LEGACY_METHODS + ("nominal_greedy", "risk_per_duration", "expected", "no_clinical", "no_kev")
+OPTIMISERS = ("nightshift", "nominal", "expected", "no_clinical", "no_kev")
 RISK_SCALE = 10000
 WEIGHT_SCALE = 10000
 LAMBDA_SCALE = 1000
@@ -36,8 +39,13 @@ def greedy(inventory, request, risks, method):
     if method == "random":
         random.Random(request.seed).shuffle(gateways)
     else:
-        field = {"cvss": "cvss_priority", "epss": "epss_priority", "kev": "kev_count", "nightshift": "expected_risk"}.get(method, "expected_risk")
-        gateways.sort(key=lambda g: (-getattr(by_id[g.id], field), g.id))
+        if method in ("nominal_greedy", "risk_per_duration"):
+            gateways.sort(key=lambda g: (-by_id[g.id].scenario_risks[request.scenarios[0].id] / (g.patch_duration_slots if method == "risk_per_duration" else 1), g.id))
+            field = None
+        else:
+            field = {"cvss": "cvss_priority", "epss": "epss_priority", "kev": "kev_count", "nightshift": "expected_risk"}.get(method, "expected_risk")
+        if field:
+            gateways.sort(key=lambda g: (-getattr(by_id[g.id], field), g.id))
     chosen = []
     for g in gateways:
         for start in allowed_starts(g, request):
@@ -48,25 +56,52 @@ def greedy(inventory, request, risks, method):
     return chosen
 
 
-def schedule(inventory, vulnerabilities, request, method="nightshift"):
+def schedule(inventory, vulnerabilities, request, method="nightshift", constraints=None, risk_override=None):
     if method not in METHODS:
         raise ValueError(f"Unknown scheduling method {method}")
     began = perf_counter()
-    risks = build_risks(inventory, vulnerabilities, request)
+    risks = risk_override if risk_override is not None else build_risks(inventory, vulnerabilities, request)
+    planning_risks = risks
+    if method in ("no_clinical", "no_kev"):
+        config = request.risk_model.model_dump()
+        if method == "no_clinical":
+            config["clinical_weight"] = 0
+        else:
+            remaining = config["base_weight"] + config["epss_weight"]
+            config.update(base_weight=config["base_weight"] / remaining if remaining else 1, epss_weight=config["epss_weight"] / remaining if remaining else 0, kev_weight=0)
+        planning_request = type(request).model_validate({**request.model_dump(), "risk_model": config})
+        planning_risks = build_risks(inventory, vulnerabilities, planning_request)
+    if constraints:
+        referenced = set(constraints.force_gateways) | set(constraints.complete_by_slot)
+        if not referenced <= {g.id for g in inventory.gateways}:
+            raise ValueError("Counterfactual references an unknown gateway")
+        if any(not 1 <= v <= request.horizon_slots for v in constraints.complete_by_slot.values()):
+            raise ValueError("Counterfactual deadline must lie inside the planning horizon")
+        if method not in OPTIMISERS:
+            raise ValueError("Forced decisions require an optimisation method")
     initial = validate_schedule(inventory, request, [])
     bound = gap = None
+    certificate = None
     solver_status = "GREEDY_FEASIBLE"
     chosen = []
     if not initial.valid:
         solver_status = "INITIAL_STATE_INFEASIBLE"
-    elif method not in ("nightshift", "nominal"):
-        chosen = greedy(inventory, request, risks, method)
+    elif method not in OPTIMISERS:
+        chosen = greedy(inventory, request, planning_risks, method)
     else:
         model = cp_model.CpModel()
         h = request.horizon_slots
         variables = {g.id: {t: model.new_bool_var(f"{g.id}@{t}") for t in allowed_starts(g, request)} for g in inventory.gateways}
         for choices in variables.values():
             model.add(sum(choices.values()) <= 1)
+        if constraints:
+            for identifier in set(constraints.force_gateways) | set(constraints.complete_by_slot):
+                model.add(sum(variables[identifier].values()) == 1)
+            for identifier, deadline in constraints.complete_by_slot.items():
+                gateway = next(g for g in inventory.gateways if g.id == identifier)
+                for t, x in variables[identifier].items():
+                    if t + gateway.patch_duration_slots > deadline:
+                        model.add(x == 0)
         for slot in range(h):
             model.add(sum(g.engineers_required * x for g in inventory.gateways for t, x in variables[g.id].items() if t <= slot < t + g.patch_duration_slots) <= request.engineers)
             for service in inventory.services:
@@ -74,7 +109,7 @@ def schedule(inventory, vulnerabilities, request, method="nightshift"):
                 spare = sum(g.capacity for g in connected) - service.minimum_capacity
                 model.add(sum(g.capacity * x for g in connected for t, x in variables[g.id].items() if t <= slot < t + g.patch_duration_slots) <= spare)
         exposure = {g.id: h - sum((h - t - g.patch_duration_slots) * x for t, x in variables[g.id].items()) for g in inventory.gateways}
-        risk_index = {r.gateway_id: r for r in risks}
+        risk_index = {r.gateway_id: r for r in planning_risks}
         totals, max_total = [], 0
         for scenario in request.scenarios:
             coefficients = {g.id: round(risk_index[g.id].scenario_risks[scenario.id] * RISK_SCALE) for g in inventory.gateways}
@@ -90,7 +125,7 @@ def schedule(inventory, vulnerabilities, request, method="nightshift"):
         if method == "nominal":
             # Single nominal scenario, no robust penalty: uncertainty ablation.
             weights = [WEIGHT_SCALE] + [0] * (len(weights) - 1)
-        aversion = round(request.risk_aversion * LAMBDA_SCALE) if method == "nightshift" else 0
+        aversion = round(request.risk_aversion * LAMBDA_SCALE) if method not in ("nominal", "expected") else 0
         primary = LAMBDA_SCALE * sum(w * total for w, total in zip(weights, totals)) + aversion * WEIGHT_SCALE * worst
         n = len(inventory.gateways)
         # Lexicographic tie-break only: prefer more completed jobs at identical primary objective.
@@ -98,7 +133,8 @@ def schedule(inventory, vulnerabilities, request, method="nightshift"):
         upper_objective = (LAMBDA_SCALE + aversion) * WEIGHT_SCALE * max_total * (n + 1) + n
         if upper_objective >= 2**62:
             raise ValueError("Objective scaling would exceed safe integer range")
-        model.minimize(primary * (n + 1) + deferred)
+        lexicographic = primary * (n + 1) + deferred
+        model.minimize(lexicographic)
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = request.solver_seconds
         solver.parameters.max_deterministic_time = request.solver_seconds
@@ -110,12 +146,32 @@ def schedule(inventory, vulnerabilities, request, method="nightshift"):
             chosen = [job_record(g, t, inventory) for g in inventory.gateways for t, x in variables[g.id].items() if solver.value(x)]
             unit_scale = RISK_SCALE * WEIGHT_SCALE * LAMBDA_SCALE
             hours = request.slot_minutes / 60
-            bound = max(0, (solver.best_objective_bound - n) / (n + 1) / unit_scale * hours)
-            upper = solver.value(primary) / unit_scale * hours
-            gap = 0.0 if code == cp_model.OPTIMAL else max(0, upper - bound) / max(1, abs(upper))
+            incumbent = solver.value(lexicographic)
+            bound_float = solver.best_objective_bound
+            best_bound = incumbent if code == cp_model.OPTIMAL else min(incumbent, math.floor(bound_float - math.ulp(bound_float)))
+            primary_incumbent = solver.value(primary)
+            primary_bound = primary_incumbent if code == cp_model.OPTIMAL else max(0, best_bound // (n + 1))
+            gap = max(0, primary_incumbent - primary_bound) / max(1, abs(primary_incumbent))
+            bound = primary_bound / unit_scale * hours
+            certificate = SolverCertificate(
+                objective_type="nominal_only" if method == "nominal" else "scenario_expectation" if method == "expected" else "mean_plus_worst_case",
+                integer_incumbent=incumbent, integer_best_bound=best_bound,
+                integer_relative_gap=max(0, incumbent - best_bound) / max(1, abs(incumbent)),
+                primary_integer_incumbent=primary_incumbent, primary_integer_best_bound=primary_bound,
+                primary_relative_gap=gap, primary_index_hours=primary_incumbent / unit_scale * hours,
+                primary_bound_index_hours=bound, risk_scale=RISK_SCALE, probability_scale=WEIGHT_SCALE,
+                aversion_scale=LAMBDA_SCALE, lexicographic_multiplier=n + 1,
+                deferred_tie_break=solver.value(deferred), effective_risk_aversion=aversion / LAMBDA_SCALE,
+                note="Integer incumbent and integer bound refer to the same lexicographic objective. The primary pair removes the completion tie-break. Index-hour pairs use rounded planning risks and weights, not metrics.objective, which uses unrounded common evaluation inputs.",
+            )
         elif code == cp_model.UNKNOWN:
-            chosen = greedy(inventory, request, risks, "nightshift")
-            solver_status = "UNKNOWN_GREEDY_FALLBACK"
+            if constraints:
+                solver_status = "UNKNOWN_NO_CONSTRAINED_INCUMBENT"
+            else:
+                chosen = greedy(inventory, request, planning_risks, "nightshift")
+                solver_status = "UNKNOWN_GREEDY_FALLBACK"
+        elif code == cp_model.INFEASIBLE and constraints:
+            solver_status = "COUNTERFACTUAL_INFEASIBLE"
         else:
             # Optional jobs and valid initial capacity imply feasibility. Do not conceal model errors.
             raise RuntimeError(f"Unexpected solver status for optional maintenance jobs: {solver_status}")
@@ -135,8 +191,15 @@ def schedule(inventory, vulnerabilities, request, method="nightshift"):
     metrics, trajectory, validation = evaluate_schedule(inventory, request, chosen, risks)
     if initial.valid and not validation.valid:
         raise RuntimeError("Independent validation rejected generated schedule: " + "; ".join(validation.violations))
-    metrics["solver_objective_note"] = "Optimality applies to risk rounded to 1e-4, probabilities to 1e-4, and lambda to 1e-3; nominal optimises only the first scenario. All reported metrics use unrounded inputs and the requested common evaluation objective."
-    status = "infeasible" if not initial.valid else "complete" if not unscheduled else "partial"
+    if constraints and solver_status not in ("COUNTERFACTUAL_INFEASIBLE", "UNKNOWN_NO_CONSTRAINED_INCUMBENT", "INITIAL_STATE_INFEASIBLE"):
+        for identifier in set(constraints.force_gateways) | set(constraints.complete_by_slot):
+            j = next((j for j in chosen if j.gateway_id == identifier), None)
+            if j is None or j.end_slot > constraints.complete_by_slot.get(identifier, request.horizon_slots):
+                raise RuntimeError("Independent counterfactual constraint validation failed")
+    metrics["solver_objective_note"] = "Compare certificate incumbent/bound pairs only within their declared rounded planning objective. metrics.objective always uses the requested unrounded common evaluation model, including for nominal, expected-only and feature ablations."
+    status = "infeasible" if not initial.valid or solver_status == "COUNTERFACTUAL_INFEASIBLE" else "unknown" if solver_status == "UNKNOWN_NO_CONSTRAINED_INCUMBENT" else "complete" if not unscheduled else "partial"
     return ScheduleResult(method=method, status=status, solver_status=solver_status, scheduled_jobs=chosen, unscheduled_jobs=unscheduled,
                           risks=risks, risk_trajectory=trajectory, metrics=metrics, validation=validation,
-                          runtime_seconds=perf_counter() - began, objective_bound=bound, optimality_gap=gap)
+                          runtime_seconds=perf_counter() - began, objective_bound=bound, optimality_gap=gap,
+                          certificate=certificate, planning_risks=planning_risks if method in ("no_clinical", "no_kev") else None,
+                          decision_constraints=constraints)

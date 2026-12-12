@@ -43,6 +43,11 @@
             <option value="redundancy-loss">One gateway unavailable</option>
             <option value="high-demand">No spare service capacity</option>
           </select>
+          <label for="dataset" style="margin-top: 18px">Evidence snapshot</label
+          ><select id="dataset">
+            <option value="original">Original 9-CVE snapshot</option>
+            <option value="expanded">Expanded 14-CVE snapshot</option>
+          </select>
           <div class="input-pair">
             <div>
               <label for="engineers">Engineers</label
@@ -91,7 +96,7 @@
             Calculate schedule <span aria-hidden="true">↗</span>
           </button>
           <p class="small-note">
-            Runs the optimiser and five feasible baselines.
+            Runs the optimiser and ten feasible comparison methods.
           </p>
         </form>
         <div class="rail-evidence">
@@ -234,6 +239,91 @@
             </div>
           </section>
         </div>
+        <section
+          class="panel counterfactual-panel"
+          aria-labelledby="counterfactual-title"
+        >
+          <div class="panel-heading">
+            <div>
+              <h2 id="counterfactual-title">Test an alternative decision</h2>
+              <p>
+                Read-only counterfactuals on the same fictional estate. Capacity
+                limits stay hard.
+              </p>
+            </div>
+            <button id="research-demo" class="secondary" type="button">
+              Load disclosed research case
+            </button>
+          </div>
+          <form id="counterfactual-form" class="counterfactual-form">
+            <label
+              >Alternative<select id="cf-action">
+                <option value="force_gateway">
+                  Schedule a deferred gateway
+                </option>
+                <option value="complete_earlier">
+                  Complete a gateway earlier
+                </option>
+                <option value="add_engineers">Add an engineer</option>
+                <option value="extend_windows">
+                  Extend maintenance windows
+                </option>
+                <option value="change_aversion">Change risk aversion</option>
+              </select></label
+            >
+            <label>Gateway<select id="cf-gateway" disabled></select></label>
+            <label
+              >Complete by slot<input
+                id="cf-deadline"
+                type="number"
+                min="1"
+                max="96"
+                value="4"
+            /></label>
+            <label
+              >Additional engineer units<input
+                id="cf-engineers"
+                type="number"
+                min="1"
+                max="10"
+                value="1"
+            /></label>
+            <label
+              >Additional window slots<input
+                id="cf-windows"
+                type="number"
+                min="1"
+                max="48"
+                value="2"
+            /></label>
+            <label
+              >Alternative risk aversion<input
+                id="cf-aversion"
+                type="number"
+                min="0"
+                max="5"
+                step="0.05"
+                value="1"
+            /></label>
+            <button id="cf-run" class="primary" type="submit" disabled>
+              Evaluate alternative
+            </button>
+          </form>
+          <div
+            id="counterfactual-result"
+            class="counterfactual-result"
+            aria-live="polite"
+          >
+            <p>
+              Calculate a schedule first, then test whether an alternative can
+              fit and how other updates move.
+            </p>
+          </div>
+          <details class="certificate-panel">
+            <summary>Inspect the solver certificate</summary>
+            <div id="certificate"></div>
+          </details>
+        </section>
         <section class="panel">
           <div class="panel-heading">
             <div>

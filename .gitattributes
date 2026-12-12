@@ -8,4 +8,6 @@
 *.csv text eol=lf
 nightshift/datasets/raw/*.json -text
 nightshift/datasets/raw/manifest.json text eol=lf
+nightshift/datasets/expanded/raw/*.json -text
+nightshift/datasets/expanded/raw/manifest.json text eol=lf
 *.gz binary

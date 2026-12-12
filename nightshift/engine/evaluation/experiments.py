@@ -12,7 +12,7 @@ import ortools
 
 from nightshift.engine.ingestion.feeds import load_vulnerabilities
 from nightshift.engine.models import OptimiseRequest
-from nightshift.engine.optimisation.scheduler import METHODS, schedule
+from nightshift.engine.optimisation.scheduler import LEGACY_METHODS as METHODS, schedule
 from nightshift.engine.simulation.inventory import make_inventory, scenario_intelligence
 
 ROOT = Path(__file__).resolve().parents[2]

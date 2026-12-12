@@ -266,9 +266,101 @@
           "default": true,
           "title": "Include Baselines",
           "type": "boolean"
+        },
+        "baseline_set": {
+          "default": "legacy",
+          "enum": [
+            "legacy",
+            "extended"
+          ],
+          "title": "Baseline Set",
+          "type": "string"
+        },
+        "risk_model": {
+          "$ref": "#/$defs/RiskModelConfig"
+        },
+        "evidence_dataset": {
+          "default": "original",
+          "enum": [
+            "original",
+            "expanded"
+          ],
+          "title": "Evidence Dataset",
+          "type": "string"
+        },
+        "study_case_id": {
+          "anyOf": [
+            {
+              "const": "disclosed",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Study Case Id"
         }
       },
       "title": "OptimiseRequest",
+      "type": "object"
+    },
+    "RiskModelConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_weight": {
+          "default": 0.15,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Base Weight",
+          "type": "number"
+        },
+        "epss_weight": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Epss Weight",
+          "type": "number"
+        },
+        "kev_weight": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Kev Weight",
+          "type": "number"
+        },
+        "severity_exponent": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0.25,
+          "title": "Severity Exponent",
+          "type": "number"
+        },
+        "clinical_weight": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Clinical Weight",
+          "type": "number"
+        },
+        "exposure_exponent": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0.25,
+          "title": "Exposure Exponent",
+          "type": "number"
+        },
+        "aggregation": {
+          "default": "max",
+          "enum": [
+            "max",
+            "capped_sum"
+          ],
+          "title": "Aggregation",
+          "type": "string"
+        }
+      },
+      "title": "RiskModelConfig",
       "type": "object"
     },
     "RiskSummary": {
@@ -422,6 +514,27 @@
         "missing_cvss"
       ],
       "title": "Scenario",
+      "type": "object"
+    },
+    "ScheduleConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "force_gateways": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Force Gateways",
+          "type": "array"
+        },
+        "complete_by_slot": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Complete By Slot",
+          "type": "object"
+        }
+      },
+      "title": "ScheduleConstraints",
       "type": "object"
     },
     "ScheduleMetrics": {
@@ -595,6 +708,43 @@
           ],
           "default": null,
           "title": "Optimality Gap"
+        },
+        "certificate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SolverCertificate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "planning_risks": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RiskSummary"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Risks"
+        },
+        "decision_constraints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScheduleConstraints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -691,6 +841,100 @@
         "gateway_ids"
       ],
       "title": "Service",
+      "type": "object"
+    },
+    "SolverCertificate": {
+      "additionalProperties": false,
+      "properties": {
+        "objective_type": {
+          "enum": [
+            "nominal_only",
+            "scenario_expectation",
+            "mean_plus_worst_case"
+          ],
+          "title": "Objective Type",
+          "type": "string"
+        },
+        "integer_incumbent": {
+          "title": "Integer Incumbent",
+          "type": "integer"
+        },
+        "integer_best_bound": {
+          "title": "Integer Best Bound",
+          "type": "integer"
+        },
+        "integer_relative_gap": {
+          "title": "Integer Relative Gap",
+          "type": "number"
+        },
+        "primary_integer_incumbent": {
+          "title": "Primary Integer Incumbent",
+          "type": "integer"
+        },
+        "primary_integer_best_bound": {
+          "title": "Primary Integer Best Bound",
+          "type": "integer"
+        },
+        "primary_relative_gap": {
+          "title": "Primary Relative Gap",
+          "type": "number"
+        },
+        "primary_index_hours": {
+          "title": "Primary Index Hours",
+          "type": "number"
+        },
+        "primary_bound_index_hours": {
+          "title": "Primary Bound Index Hours",
+          "type": "number"
+        },
+        "risk_scale": {
+          "title": "Risk Scale",
+          "type": "integer"
+        },
+        "probability_scale": {
+          "title": "Probability Scale",
+          "type": "integer"
+        },
+        "aversion_scale": {
+          "title": "Aversion Scale",
+          "type": "integer"
+        },
+        "lexicographic_multiplier": {
+          "title": "Lexicographic Multiplier",
+          "type": "integer"
+        },
+        "deferred_tie_break": {
+          "title": "Deferred Tie Break",
+          "type": "integer"
+        },
+        "effective_risk_aversion": {
+          "title": "Effective Risk Aversion",
+          "type": "number"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "objective_type",
+        "integer_incumbent",
+        "integer_best_bound",
+        "integer_relative_gap",
+        "primary_integer_incumbent",
+        "primary_integer_best_bound",
+        "primary_relative_gap",
+        "primary_index_hours",
+        "primary_bound_index_hours",
+        "risk_scale",
+        "probability_scale",
+        "aversion_scale",
+        "lexicographic_multiplier",
+        "deferred_tie_break",
+        "effective_risk_aversion",
+        "note"
+      ],
+      "title": "SolverCertificate",
       "type": "object"
     },
     "Source": {

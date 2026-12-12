@@ -48,8 +48,59 @@ async function boot() {
         ok: true,
         json: async () => ({ cached_cves: 9, epss_dates: ["2026-12-11"] }),
       };
-    if (url.endsWith("vulnerabilities"))
-      return { ok: true, json: async () => ({ vulnerabilities }) };
+    if (url.includes("/vulnerabilities")) {
+      const records = url.endsWith("dataset=expanded")
+        ? JSON.parse(
+            fs.readFileSync(
+              path.join(
+                root,
+                "datasets/expanded/processed/vulnerabilities.json",
+              ),
+              "utf8",
+            ),
+          )
+        : vulnerabilities;
+      return { ok: true, json: async () => ({ vulnerabilities: records }) };
+    }
+    if (url.endsWith("research-demo")) {
+      const saved = JSON.parse(
+        fs.readFileSync(
+          path.join(root, "results/phase2/demonstration.json"),
+          "utf8",
+        ),
+      );
+      const inputs = saved.selection.frozen_inputs;
+      return {
+        ok: true,
+        json: async () => ({
+          ...structuredClone(fixture),
+          request: {
+            ...inputs.request,
+            study_case_id: "disclosed",
+            baseline_set: "extended",
+          },
+          inventory: inputs.inventory,
+          result: saved.results.nightshift,
+          baselines: Object.values(saved.results).filter(
+            (result) => result.method !== "nightshift",
+          ),
+        }),
+      };
+    }
+    if (url.endsWith("counterfactual"))
+      return {
+        ok: true,
+        json: async () =>
+          JSON.parse(
+            fs.readFileSync(
+              path.join(
+                root,
+                "contracts/examples/phase2/counterfactual-response.json",
+              ),
+              "utf8",
+            ),
+          ),
+      };
     if (fail)
       return {
         ok: false,
@@ -87,6 +138,77 @@ test("renders computed metrics, all gateways, evidence and capacity audit", asyn
     assert.ok(document.querySelector("#sources a[href^=https]"));
     assert.equal(calls.at(-1).request.engineers, 2);
     assert.equal(calls.at(-1).request.include_baselines, true);
+    assert.equal(calls.at(-1).request.baseline_set, "extended");
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("expanded evidence loads its own catalogue and sends the snapshot choice", async () => {
+  const { dom, document, window, calls } = await boot();
+  try {
+    const dataset = document.querySelector("#dataset");
+    dataset.value = "expanded";
+    dataset.dispatchEvent(new window.Event("change"));
+    document
+      .querySelector("#planner")
+      .dispatchEvent(new window.Event("submit", { cancelable: true }));
+    await until(() => !document.querySelector("#run").disabled);
+    assert.equal(calls.at(-1).request.evidence_dataset, "expanded");
+    assert.equal(calls.at(-1).request.study_case_id, null);
+    assert.equal(
+      document.querySelector("#data-count").textContent,
+      "14 curated CVEs",
+    );
+    assert.equal(document.querySelector("#error").hidden, true);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("disclosed research case keeps frozen observations on recalculation and resets on case change", async () => {
+  const { dom, document, window, calls } = await boot();
+  try {
+    const select = document.querySelector("#case");
+    select.value = "limited-engineers";
+    select.dispatchEvent(new window.Event("change"));
+    document.querySelector("#research-demo").click();
+    await until(() => !document.querySelector("#research-demo").disabled);
+    assert.equal(document.querySelectorAll(".timeline-row").length, 8);
+    assert.equal(document.querySelector("#baseline").value, "nominal");
+    assert.equal(select.value, "demo");
+    document
+      .querySelector("#planner")
+      .dispatchEvent(new window.Event("submit", { cancelable: true }));
+    await until(() => !document.querySelector("#run").disabled);
+    assert.equal(calls.at(-1).request.study_case_id, "disclosed");
+    select.value = "uncertain-inputs";
+    select.dispatchEvent(new window.Event("change"));
+    document
+      .querySelector("#planner")
+      .dispatchEvent(new window.Event("submit", { cancelable: true }));
+    await until(() => !document.querySelector("#run").disabled);
+    assert.equal(calls.at(-1).request.study_case_id, null);
+    assert.equal(calls.at(-1).request.inventory_id, "uncertain-inputs");
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("counterfactual controls show computed alternatives using the API contract", async () => {
+  const { dom, document, window, calls } = await boot();
+  try {
+    document
+      .querySelector("#counterfactual-form")
+      .dispatchEvent(new window.Event("submit", { cancelable: true }));
+    await until(() => !document.querySelector("#cf-run").disabled);
+    assert.match(
+      document.querySelector("#counterfactual-result").textContent,
+      /Alternative is feasible/,
+    );
+    assert.equal(calls.at(-1).request.action, "force_gateway");
+    assert.equal(calls.at(-1).request.request.include_baselines, false);
+    assert.ok(document.querySelector("#counterfactual-result tbody tr"));
   } finally {
     dom.window.close();
   }

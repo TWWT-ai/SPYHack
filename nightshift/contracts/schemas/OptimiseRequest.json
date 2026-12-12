@@ -143,6 +143,64 @@
       "title": "Inventory",
       "type": "object"
     },
+    "RiskModelConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_weight": {
+          "default": 0.15,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Base Weight",
+          "type": "number"
+        },
+        "epss_weight": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Epss Weight",
+          "type": "number"
+        },
+        "kev_weight": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Kev Weight",
+          "type": "number"
+        },
+        "severity_exponent": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0.25,
+          "title": "Severity Exponent",
+          "type": "number"
+        },
+        "clinical_weight": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Clinical Weight",
+          "type": "number"
+        },
+        "exposure_exponent": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0.25,
+          "title": "Exposure Exponent",
+          "type": "number"
+        },
+        "aggregation": {
+          "default": "max",
+          "enum": [
+            "max",
+            "capped_sum"
+          ],
+          "title": "Aggregation",
+          "type": "string"
+        }
+      },
+      "title": "RiskModelConfig",
+      "type": "object"
+    },
     "Scenario": {
       "additionalProperties": false,
       "properties": {
@@ -355,6 +413,40 @@
       "default": true,
       "title": "Include Baselines",
       "type": "boolean"
+    },
+    "baseline_set": {
+      "default": "legacy",
+      "enum": [
+        "legacy",
+        "extended"
+      ],
+      "title": "Baseline Set",
+      "type": "string"
+    },
+    "risk_model": {
+      "$ref": "#/$defs/RiskModelConfig"
+    },
+    "evidence_dataset": {
+      "default": "original",
+      "enum": [
+        "original",
+        "expanded"
+      ],
+      "title": "Evidence Dataset",
+      "type": "string"
+    },
+    "study_case_id": {
+      "anyOf": [
+        {
+          "const": "disclosed",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Study Case Id"
     }
   },
   "title": "OptimiseRequest",

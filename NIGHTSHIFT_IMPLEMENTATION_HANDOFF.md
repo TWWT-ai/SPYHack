@@ -1,5 +1,7 @@
 # NIGHTSHIFT implementation handoff and review brief
 
+> **Phase 2 update, 12 December 2026:** This document retains the original snapshot and 378-row benchmark. Read [NIGHTSHIFT_PHASE2_VALIDATION.md](NIGHTSHIFT_PHASE2_VALIDATION.md) for stronger baselines, frozen held-out studies, expanded evidence, sensitivity, counterfactuals, corrected certificates, integration contracts and current tests. Phase 2 found a small, conditional benefit from worst-case aversion; all losses are retained.
+
 Prepared on 12 December 2026 by inspecting the repository, source code, saved API fixture and experimental results. This document is intended to be uploaded to another ChatGPT session as a self-contained account of what was built and what still needs scrutiny.
 
 **Implementation snapshot:** local branch `main-challenge`, implementation commit `f4fe338` (`Implement NIGHTSHIFT main-track resilience engine and offline demo`). The repository originally contained only a short README. The implementation was committed locally; it was not pushed or deployed to a public service. This documentation pass adds this report and does not change application behaviour.

@@ -16,6 +16,54 @@
   font-size: 14px;
   color-scheme: light;
 }
+
+.counterfactual-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0 22px 20px;
+  align-items: end;
+}
+.counterfactual-form label {
+  margin: 0;
+  line-height: 1.6;
+}
+.counterfactual-form select,
+.counterfactual-form input {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  margin-top: 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+}
+.counterfactual-result,
+.certificate-panel {
+  padding: 0 22px 18px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.certificate-panel summary {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+@media (max-width: 650px) {
+  .counterfactual-form {
+    grid-template-columns: 1fr;
+  }
+  .counterfactual-panel > .panel-heading {
+    display: block;
+  }
+  .counterfactual-panel #research-demo {
+    margin-top: 12px;
+  }
+}
 * {
   box-sizing: border-box;
 }

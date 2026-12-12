@@ -1,0 +1,136 @@
+{
+  "version": "2.0",
+  "synthetic": true,
+  "decision": {
+    "inventory_seeds": [
+      7,
+      42,
+      99
+    ],
+    "sizes": [
+      8,
+      12,
+      20
+    ],
+    "topologies": [
+      "standard",
+      "cross_linked",
+      "heterogeneous"
+    ],
+    "observation_modes": [
+      "complete",
+      "random_missing"
+    ],
+    "methods": [
+      "cvss",
+      "epss",
+      "kev",
+      "random",
+      "nominal",
+      "nightshift",
+      "nominal_greedy",
+      "risk_per_duration",
+      "expected",
+      "no_clinical",
+      "no_kev"
+    ],
+    "lambda_sensitivity": [
+      0.25,
+      1,
+      2
+    ],
+    "risk_sensitivity": {
+      "exploitation_heavy": {
+        "base_weight": 0.1,
+        "epss_weight": 0.7,
+        "kev_weight": 0.2
+      },
+      "kev_heavy": {
+        "base_weight": 0.1,
+        "epss_weight": 0.3,
+        "kev_weight": 0.6
+      },
+      "severity_flat": {
+        "severity_exponent": 0.5
+      },
+      "severity_steep": {
+        "severity_exponent": 2
+      },
+      "clinical_half": {
+        "clinical_weight": 0.5
+      },
+      "clinical_none": {
+        "clinical_weight": 0
+      },
+      "exposure_flat": {
+        "exposure_exponent": 0.5
+      },
+      "exposure_steep": {
+        "exposure_exponent": 2
+      },
+      "capped_sum": {
+        "aggregation": "capped_sum"
+      }
+    },
+    "solver_seconds": 1,
+    "mask_probabilities": {
+      "epss": 0.3,
+      "cvss": 0.15,
+      "kev": 0.1
+    }
+  },
+  "evaluation": {
+    "world_recipes": [
+      "independent_signals",
+      "family_correlated",
+      "alternative_cvss",
+      "concentrated_risk"
+    ],
+    "worlds_per_recipe": 8,
+    "seed_namespace": "heldout-v2",
+    "quantile": "NumPy linear empirical 0.95 quantile",
+    "latent_signal_noise_sd": 0.05,
+    "family_multiplier_sd": 0.1,
+    "concentration_log_sd_cycle": [
+      0,
+      0.15,
+      0.3
+    ],
+    "risk_aversion": 0.5,
+    "oracle": "Per-world single-realisation expected-only CP-SAT, identical operational constraints",
+    "oracle_rounding_error": "H * hours_per_slot * gateway_count / (2 * risk_scale)",
+    "note": "Synthetic stress mixture with equal recipe counts, not observed event frequencies. Missing observations never erase latent vulnerability risk."
+  },
+  "freeze_rule": "Generate all schedules using decision inputs only; persist and hash them before generating any held-out risk realisation. No policy selection or tuning from test outcomes.",
+  "source_sha256": {
+    "engine\\__init__.py": "08f999a9f60ebfa534d89311a5bfb182656a37bd3aacc83a2e4594a57c620581",
+    "engine\\api\\__init__.py": "c6f75d9627f550c11d8a40346c177d8d2ef22c526495dbdd5273fe044e8577b2",
+    "engine\\api\\app.py": "ba3d16b0ad0632202bcf55539132d14c43a27ffbeea855c88054a2838aeb99e4",
+    "engine\\cli.py": "4987436bd89018ff730543b459c82de4085be352b1529cfce3f21c586fdfc7f5",
+    "engine\\evaluation\\__init__.py": "a7a9134b0a18468c74e3276f6248d6a1a84a21ecaea777230e8c58068e768bef",
+    "engine\\evaluation\\experiments.py": "f39bcf4505bced0099dd45e51d0550a47862fcdbe65f183bf8f96d27793be29f",
+    "engine\\evaluation\\heldout.py": "6bdef67c461f654a905bb7c9b74e77d7504227374916e940b08020391fe24273",
+    "engine\\evaluation\\study_report.py": "a22fb61cf785569b16556ffc7f139e119b0b659d18b1032a8065038b6523b85a",
+    "engine\\ingestion\\__init__.py": "822ff2e9b43e3ec5c1aae7b99892be80ddd4c67ebb3b579a48d8d2676f811de2",
+    "engine\\ingestion\\feeds.py": "42aa5097d21c75738a6a9865cdcd099d0ba9371b7e830dc016085f7ef8c2923d",
+    "engine\\models\\__init__.py": "e1911d0628a5b9b42c05ae0c594fd2df1cd53e2ab8ffef55cfba101a24b4b029",
+    "engine\\models\\schemas.py": "21f53aeec4bcd1c948a6ea9907b13c0cfa08c37f6635ad8d2827e6fb9e6c0880",
+    "engine\\optimisation\\__init__.py": "09f55857157b13adb59e7514b60d1d551a7da7f890af0b9ed843f2531f53b929",
+    "engine\\optimisation\\counterfactual.py": "92147f9645931911e3cbb5edb82bbcf7c6c660339d0ea83a672f7d6b36221221",
+    "engine\\optimisation\\scheduler.py": "1a4fa60529bbe5836cd02fc058e5d7c78133a0ae6316e506b7bf885b1db86e0a",
+    "engine\\optimisation\\validation.py": "4a3278c48b3c79cd520b974a3e406768600e7184dcdf8f19a250edc152d7bf04",
+    "engine\\risk\\__init__.py": "19799c7e18a209ce37bf4f2cbf2114f38f3b21f4fe1f28f0040877e374481f16",
+    "engine\\risk\\model.py": "82edc0fc3f075d76191c12a93d8a60cae5534a65f3b997870df2134b9fbd3455",
+    "engine\\service.py": "1b2f0956b00c89cdc77624dff12f84bcfb3a23405181826ed0bbc43991ded217",
+    "engine\\simulation\\__init__.py": "82d3494457c945b5a08814009d203c06552d2bbf95003fd466472a1dfbc249b0",
+    "engine\\simulation\\inventory.py": "762023ea996451a76ea67f0c197c31ad443cbabf5b64f19bacd7aec5ad218010",
+    "engine\\tests\\conftest.py": "73c4e4a638eb0769d0de38db13db6c8ce00fe594a6c338bdf4d545b850da870c",
+    "engine\\tests\\test_api.py": "25596301e8a4055684e03fda6e0e661a9fd7c61181dbad19b29ec26d2566b1f3",
+    "engine\\tests\\test_heldout.py": "8dfe8adf3d72ef8b3e2a3a02bf3e5d70fb5648e08f05a628a3016fd2c7d81e3c",
+    "engine\\tests\\test_ingestion.py": "c0af8e83a8f931975a2fea5e91ced396743e918c8524052dbdd390313e0a69b3",
+    "engine\\tests\\test_phase2.py": "f8c6fc212e587bd8f6ea8c12a08f1f445453ffd3a3384395ea179b0d0b2c6f43",
+    "engine\\tests\\test_risk.py": "7432461da9c2e31c2ddc3926c23d4d634b8f06e41cf13e2fef06ddd6d4290554",
+    "engine\\tests\\test_scheduler.py": "7c733ccf349a481360e6e5f8f2c46da9b5013c8b0b906134d97f84b1a74c90ed"
+  },
+  "git_revision": "cad52981aea5e874ad806664ed9f006c74a064da"
+}

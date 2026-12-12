@@ -6,6 +6,8 @@
     vulnerabilities: [],
     baseline: "cvss",
     view: "expected",
+    evidenceDataset: "original",
+    studyCaseId: null,
   };
   const labels = {
     cvss: "CVSS-first",
@@ -13,6 +15,11 @@
     kev: "KEV-first",
     random: "Seeded random",
     nominal: "Nominal optimiser",
+    nominal_greedy: "Nominal-risk greedy",
+    risk_per_duration: "Risk per duration",
+    expected: "Scenario expectation only",
+    no_clinical: "Without clinical weighting",
+    no_kev: "Without KEV weighting",
   };
   const number = (v, digits = 2) =>
     v == null
@@ -270,6 +277,8 @@
   }
   function render() {
     const response = state.response;
+    if (!response.baselines.some((b) => b.method === state.baseline))
+      state.baseline = response.baselines[0].method;
     $("baseline").innerHTML = response.baselines
       .map((b) => `<option value="${b.method}">${labels[b.method]}</option>`)
       .join("");
@@ -298,6 +307,18 @@
       .join("");
     $("trust-name").innerHTML =
       `${esc(response.inventory.name)} <span>Fictional infrastructure</span>`;
+    $("cf-gateway").innerHTML = response.inventory.gateways
+      .map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`)
+      .join("");
+    $("cf-gateway").value =
+      response.result.unscheduled_jobs[0]?.gateway_id ||
+      response.inventory.gateways[0].id;
+    $("cf-gateway").disabled = false;
+    $("cf-run").disabled = false;
+    const certificate = response.result.certificate;
+    $("certificate").innerHTML = certificate
+      ? `<p>Planning objective: ${esc(certificate.objective_type)}. Integer-model incumbent and bound below use the same objective and units.</p><div class="table-wrap"><table><thead><tr><th>Certificate quantity</th><th>Value</th></tr></thead><tbody><tr><td>Integer incumbent</td><td>${esc(certificate.integer_incumbent)}</td></tr><tr><td>Integer best bound</td><td>${esc(certificate.integer_best_bound)}</td></tr><tr><td>Integer relative gap</td><td>${number(certificate.integer_relative_gap * 100)}%</td></tr><tr><td>Rounded primary objective / bound (index-hours)</td><td>${number(certificate.primary_index_hours, 6)} / ${number(certificate.primary_bound_index_hours, 6)}</td></tr><tr><td>Unrounded common evaluation objective</td><td>${number(response.result.metrics.objective, 6)}</td></tr></tbody></table></div><p>${esc(certificate.note)}</p>`
+      : "<p>This older fixture has no explicit integer certificate. Its metrics remain inspectable.</p>";
   }
   async function run(event) {
     event?.preventDefault();
@@ -311,12 +332,25 @@
       "Evaluating uncertainty and clinical capacity constraints";
     try {
       const request = {
+        ...(state.response?.request || {}),
         inventory_id: $("case").value,
         engineers: Number($("engineers").value),
         horizon_slots: Number($("horizon").value),
         risk_aversion: Number($("aversion").value),
         include_baselines: true,
+        baseline_set: "extended",
+        evidence_dataset: $("dataset").value,
+        study_case_id: state.studyCaseId,
       };
+      if (state.evidenceDataset !== request.evidence_dataset) {
+        const records = await api(
+          `vulnerabilities?dataset=${request.evidence_dataset}`,
+        );
+        state.vulnerabilities = records.vulnerabilities;
+        state.evidenceDataset = request.evidence_dataset;
+        $("data-count").textContent =
+          `${records.vulnerabilities.length} curated CVEs`;
+      }
       state.response = await api("optimise", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -329,7 +363,7 @@
       $("run-status").className =
         `status${result.status === "partial" ? " warning" : result.status === "infeasible" ? " error" : ""}`;
       $("run-detail").textContent =
-        `${request.engineers} engineers · ${request.horizon_slots / 2} hours · ${number(result.runtime_seconds, 3)}s solver · gap ${result.optimality_gap == null ? "unavailable" : number(result.optimality_gap * 100) + "%"}`;
+        `${request.engineers} engineers · ${request.horizon_slots / 2} hours · ${number(result.runtime_seconds, 3)}s solver · integer-model gap ${result.optimality_gap == null ? "unavailable" : number(result.optimality_gap * 100) + "%"}`;
       $("export").disabled = false;
       $("connection").textContent = "Offline intelligence cache ready";
       $("live").textContent =
@@ -354,7 +388,77 @@
     $("aversion-value").textContent = Number($("aversion").value).toFixed(2);
   });
   $("case").addEventListener("change", () => {
+    state.studyCaseId = null;
     $("engineers").value = $("case").value === "limited-engineers" ? 1 : 2;
+  });
+  $("dataset").addEventListener("change", () => {
+    state.studyCaseId = null;
+  });
+  $("counterfactual-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!state.response || !$("counterfactual-form").reportValidity()) return;
+    $("cf-run").disabled = true;
+    $("counterfactual-result").textContent =
+      "Solving the alternative under hard capacity constraints…";
+    try {
+      const query = {
+        request: { ...state.response.request, include_baselines: false },
+        action: $("cf-action").value,
+        gateway_id: $("cf-gateway").value,
+        complete_by_slot: Number($("cf-deadline").value),
+        additional_engineers: Number($("cf-engineers").value),
+        additional_window_slots: Number($("cf-windows").value),
+        alternative_risk_aversion: Number($("cf-aversion").value),
+      };
+      const result = await api("counterfactual", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(query),
+      });
+      if (!result.comparison.alternative_feasible) {
+        $("counterfactual-result").textContent =
+          `Alternative status: ${result.alternative.status} (${result.alternative.solver_status}). No exposure improvement is claimed for an infeasible or unknown alternative.`;
+      } else {
+        const change = result.comparison.deltas;
+        $("counterfactual-result").innerHTML =
+          `<p><strong>Alternative is feasible.</strong> Common-objective change: ${number(change.objective, 4)} index-hours; expected exposure change: ${number(change.cumulative_risk, 4)}. Negative means lower exposure. ${result.comparison.changed_jobs.length} gateway intervals changed.</p><div class="table-wrap"><table><thead><tr><th>Gateway</th><th>Before slots</th><th>After slots</th></tr></thead><tbody>${result.comparison.changed_jobs.map((j) => `<tr><td>${esc(j.gateway_id)}</td><td>${j.before ? esc(j.before.join("–")) : "Deferred"}</td><td>${j.after ? esc(j.after.join("–")) : "Deferred"}</td></tr>`).join("")}</tbody></table></div><p>Solver: ${esc(result.alternative.solver_status)}. ${result.binding_constraints.alternative.engineering.length} tight engineering slots and ${result.binding_constraints.alternative.services.length} tight service-capacity rows. Tightness does not establish a unique cause. Both outcomes are evaluated using original risk aversion ${number(result.comparison.common_evaluation_risk_aversion)}.</p>`;
+      }
+    } catch (error) {
+      $("counterfactual-result").textContent = error.message;
+    } finally {
+      $("cf-run").disabled = false;
+    }
+  });
+  $("research-demo").addEventListener("click", async () => {
+    $("research-demo").disabled = true;
+    try {
+      const records = await api("vulnerabilities");
+      state.vulnerabilities = records.vulnerabilities;
+      state.evidenceDataset = "original";
+      $("dataset").value = "original";
+      state.response = await api("research-demo");
+      state.baseline = "nominal";
+      state.studyCaseId = "disclosed";
+      $("case").value = state.response.request.inventory_id;
+      $("engineers").value = state.response.request.engineers;
+      $("horizon").value = state.response.request.horizon_slots;
+      $("aversion").value = state.response.request.risk_aversion;
+      $("aversion-value").textContent = Number(
+        state.response.request.risk_aversion,
+      ).toFixed(2);
+      $("error").hidden = true;
+      render();
+      $("run-status").textContent = "Disclosed frozen research case";
+      $("run-detail").textContent =
+        "Selected for different nominal and robust decisions, without a held-out improvement criterion.";
+      $("data-count").textContent = "9 curated CVEs";
+      $("export").disabled = false;
+    } catch (error) {
+      $("error").textContent = error.message;
+      $("error").hidden = false;
+    } finally {
+      $("research-demo").disabled = false;
+    }
   });
   $("baseline").addEventListener("change", () => {
     state.baseline = $("baseline").value;

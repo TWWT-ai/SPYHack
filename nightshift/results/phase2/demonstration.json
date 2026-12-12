@@ -1,0 +1,3964 @@
+{
+  "selection": {
+    "selection_rule": "First configuration in the predeclared iteration order where robust and nominal schedules differ; no held-out improvement criterion.",
+    "configuration_id": "7-8-standard-random_missing",
+    "differing_configuration_count": 21,
+    "frozen_inputs": {
+      "request": {
+        "inventory_id": "demo",
+        "inventory": null,
+        "horizon_slots": 16,
+        "slot_minutes": 30,
+        "engineers": 2,
+        "risk_aversion": 0.5,
+        "scenarios": [
+          {
+            "id": "nominal",
+            "probability": 0.5,
+            "missing_epss": 0.1,
+            "missing_cvss": 7.0,
+            "epss_multiplier": 1.0,
+            "unknown_kev_urgency": 0.0,
+            "cvss_conflict_policy": "selected"
+          },
+          {
+            "id": "higher-risk",
+            "probability": 0.3,
+            "missing_epss": 0.35,
+            "missing_cvss": 8.5,
+            "epss_multiplier": 1.25,
+            "unknown_kev_urgency": 0.0,
+            "cvss_conflict_policy": "maximum"
+          },
+          {
+            "id": "missing-data-stress",
+            "probability": 0.2,
+            "missing_epss": 0.8,
+            "missing_cvss": 9.5,
+            "epss_multiplier": 1.0,
+            "unknown_kev_urgency": 0.25,
+            "cvss_conflict_policy": "maximum"
+          }
+        ],
+        "start_time": "2026-12-12T22:00:00Z",
+        "seed": 1403699422,
+        "solver_seconds": 1.0,
+        "include_baselines": false,
+        "baseline_set": "legacy",
+        "risk_model": {
+          "base_weight": 0.15,
+          "epss_weight": 0.5,
+          "kev_weight": 0.35,
+          "severity_exponent": 1.0,
+          "clinical_weight": 1.0,
+          "exposure_exponent": 1.0,
+          "aggregation": "max"
+        }
+      },
+      "inventory": {
+        "id": "standard-8-7",
+        "name": "Alder Vale Hospital Trust",
+        "synthetic": true,
+        "gateways": [
+          {
+            "id": "gw-clinical-01",
+            "name": "Clinical A",
+            "product": "FortiOS SSL VPN",
+            "vulnerability_ids": [
+              "CVE-2023-27997",
+              "CVE-2022-42475"
+            ],
+            "redundancy_group": "clinical",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 0,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 1.17,
+            "initially_available": true
+          },
+          {
+            "id": "gw-clinical-02",
+            "name": "Clinical B",
+            "product": "FortiOS SSL VPN",
+            "vulnerability_ids": [
+              "CVE-2022-42475"
+            ],
+            "redundancy_group": "clinical",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 2,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 1.01,
+            "initially_available": true
+          },
+          {
+            "id": "gw-staff-01",
+            "name": "Staff A",
+            "product": "PAN-OS GlobalProtect",
+            "vulnerability_ids": [
+              "CVE-2024-3400"
+            ],
+            "redundancy_group": "staff",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 0,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 1.1,
+            "initially_available": true
+          },
+          {
+            "id": "gw-staff-02",
+            "name": "Staff B",
+            "product": "PAN-OS GlobalProtect",
+            "vulnerability_ids": [
+              "CVE-2024-3400"
+            ],
+            "redundancy_group": "staff",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 2,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 0.85,
+            "initially_available": true
+          },
+          {
+            "id": "gw-diagnostics-01",
+            "name": "Diagnostics A",
+            "product": "Ivanti Connect Secure",
+            "vulnerability_ids": [
+              "CVE-2023-46805",
+              "CVE-2024-21887"
+            ],
+            "redundancy_group": "diagnostics",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 0,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 1.15,
+            "initially_available": true
+          },
+          {
+            "id": "gw-diagnostics-02",
+            "name": "Diagnostics B",
+            "product": "Ivanti Connect Secure",
+            "vulnerability_ids": [
+              "CVE-2024-21887"
+            ],
+            "redundancy_group": "diagnostics",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 2,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 0.67,
+            "initially_available": true
+          },
+          {
+            "id": "gw-operations-01",
+            "name": "Operations A",
+            "product": "Cisco ASA remote-access VPN",
+            "vulnerability_ids": [
+              "CVE-2020-3452",
+              "CVE-2023-20269"
+            ],
+            "redundancy_group": "operations",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 0,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 0.88,
+            "initially_available": true
+          },
+          {
+            "id": "gw-operations-02",
+            "name": "Operations B",
+            "product": "Cisco ASA remote-access VPN",
+            "vulnerability_ids": [
+              "CVE-2023-20269"
+            ],
+            "redundancy_group": "operations",
+            "capacity": 100,
+            "patch_duration_slots": 2,
+            "engineers_required": 1,
+            "maintenance_windows": [
+              {
+                "start": 2,
+                "end": 16
+              }
+            ],
+            "patch_available_slot": 0,
+            "patch_available": true,
+            "exposure": 0.7,
+            "initially_available": true
+          }
+        ],
+        "services": [
+          {
+            "id": "svc-clinical",
+            "name": "Remote electronic patient records",
+            "criticality": 10.0,
+            "minimum_capacity": 100,
+            "gateway_ids": [
+              "gw-clinical-01",
+              "gw-clinical-02"
+            ]
+          },
+          {
+            "id": "svc-staff",
+            "name": "Clinical staff connectivity",
+            "criticality": 8.0,
+            "minimum_capacity": 100,
+            "gateway_ids": [
+              "gw-staff-01",
+              "gw-staff-02"
+            ]
+          },
+          {
+            "id": "svc-diagnostics",
+            "name": "Diagnostic support",
+            "criticality": 9.0,
+            "minimum_capacity": 100,
+            "gateway_ids": [
+              "gw-diagnostics-01",
+              "gw-diagnostics-02"
+            ]
+          },
+          {
+            "id": "svc-operations",
+            "name": "Hospital IT administration",
+            "criticality": 5.0,
+            "minimum_capacity": 100,
+            "gateway_ids": [
+              "gw-operations-01",
+              "gw-operations-02"
+            ]
+          },
+          {
+            "id": "svc-third-party",
+            "name": "Approved third-party maintenance",
+            "criticality": 4.0,
+            "minimum_capacity": 100,
+            "gateway_ids": [
+              "gw-operations-01",
+              "gw-diagnostics-02",
+              "gw-operations-02"
+            ]
+          }
+        ],
+        "assumptions": [
+          "All hospital topology, capacity, staffing, exposure and criticality are fictional; no real NHS inventory is used.",
+          "A gateway update bundles its listed CVEs; its specific firmware compatibility and patch paths are synthetic assumptions, not deployment advice.",
+          "Capacity is measured in synthetic units and is reserved per service; simultaneous cross-service contention is not modelled.",
+          "Maintenance removes the gateway's full service capacity for its entire half-open interval; failover is instantaneous in this prototype.",
+          "Risk remains until update completion, including during maintenance; deferred jobs retain risk to the horizon.",
+          "Slot durations and maintenance windows are configurable modelling inputs, not observed clinical operating windows."
+        ]
+      },
+      "observations": [
+        {
+          "cve_id": "CVE-2018-13379",
+          "vendor": "Fortinet",
+          "product": "FortiOS SSL VPN",
+          "description": "An Improper Limitation of a Pathname to a Restricted Directory (\"Path Traversal\") in Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4.6 to 5.4.12 and FortiProxy 2.0.0, 1.2.0 to 1.2.8, 1.1.0 to 1.1.6, 1.0.0 to 1.0.7 under SSL VPN web portal allows an unauthenticated attacker to download system files via special crafted HTTP resource requests.",
+          "published_at": "2019-06-04T21:29:00.233000Z",
+          "cvss_score": null,
+          "cvss_version": null,
+          "cvss_source": null,
+          "cvss_vector": null,
+          "cvss_alternatives": [],
+          "epss_probability": null,
+          "epss_percentile": null,
+          "epss_date": null,
+          "kev": true,
+          "kev_added_date": "2021-11-03",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2018-13379",
+              "retrieved_at": "2026-12-12T12:09:16.558953Z"
+            }
+          ],
+          "missing_fields": [
+            "conflicting_cvss_scores",
+            "cvss_score",
+            "cvss_version",
+            "epss_date",
+            "epss_percentile",
+            "epss_probability"
+          ],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://www.fortiguard.com/psirt/FG-IR-18-384"
+        },
+        {
+          "cve_id": "CVE-2022-42475",
+          "vendor": "Fortinet",
+          "product": "FortiOS SSL VPN",
+          "description": "A heap-based buffer overflow vulnerability [CWE-122]\u00c2\u00a0in FortiOS SSL-VPN 7.2.0 through 7.2.2, 7.0.0 through 7.0.8, 6.4.0 through 6.4.10, 6.2.0 through 6.2.11, 6.0.15 and earlier  and FortiProxy SSL-VPN 7.2.0 through 7.2.1, 7.0.7 and earlier may allow a remote unauthenticated attacker to execute arbitrary code or commands via specifically crafted requests.",
+          "published_at": "2023-01-02T09:15:09.490000Z",
+          "cvss_score": null,
+          "cvss_version": null,
+          "cvss_source": null,
+          "cvss_vector": null,
+          "cvss_alternatives": [],
+          "epss_probability": 0.9754,
+          "epss_percentile": 0.99911,
+          "epss_date": "2026-12-11",
+          "kev": true,
+          "kev_added_date": "2022-12-13",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2022-42475",
+              "retrieved_at": "2026-12-12T12:09:23.107877Z"
+            }
+          ],
+          "missing_fields": [
+            "cvss_score",
+            "cvss_version"
+          ],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://www.fortiguard.com/psirt/FG-IR-22-398"
+        },
+        {
+          "cve_id": "CVE-2023-27997",
+          "vendor": "Fortinet",
+          "product": "FortiOS SSL VPN",
+          "description": "A heap-based buffer overflow vulnerability [CWE-122] in FortiOS version 7.2.4 and below, version 7.0.11 and below, version 6.4.12 and below, version 6.0.16 and below and FortiProxy version 7.2.3 and below, version 7.0.9 and below, version 2.0.12 and below, version 1.2 all versions, version 1.1 all versions SSL-VPN may allow a remote attacker to execute arbitrary code or commands via specifically crafted requests.",
+          "published_at": "2023-06-13T09:15:16.613000Z",
+          "cvss_score": 9.8,
+          "cvss_version": "3.1",
+          "cvss_source": "nvd@nist.gov",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "cvss_alternatives": [
+            {
+              "score": 9.8,
+              "version": "3.1",
+              "source": "psirt@fortinet.com",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            },
+            {
+              "score": 9.8,
+              "version": "3.1",
+              "source": "nvd@nist.gov",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            }
+          ],
+          "epss_probability": 0.83143,
+          "epss_percentile": 0.997,
+          "epss_date": "2026-12-11",
+          "kev": true,
+          "kev_added_date": "2023-06-13",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-27997",
+              "retrieved_at": "2026-12-12T12:09:29.649137Z"
+            }
+          ],
+          "missing_fields": [],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://www.fortiguard.com/psirt/FG-IR-23-097"
+        },
+        {
+          "cve_id": "CVE-2024-21762",
+          "vendor": "Fortinet",
+          "product": "FortiOS SSL VPN",
+          "description": "A out-of-bounds write vulnerability in Fortinet FortiOS 7.4.0 through 7.4.2, FortiOS 7.2.0 through 7.2.6, FortiOS 7.0.0 through 7.0.13, FortiOS 6.4.0 through 6.4.14, FortiOS 6.2.0 through 6.2.15, FortiOS 6.0 all versions, FortiProxy 7.4.0 through 7.4.2, FortiProxy 7.2.0 through 7.2.8, FortiProxy 7.0.0 through 7.0.14, FortiProxy 2.0.0 through 2.0.13, FortiProxy 01.02 all versions, FortiProxy 1.2 all versions, FortiProxy 01.01 all versions, FortiProxy 1.1 all versions, FortiProxy 01.00 all versions allows attacker to execute unauthorized code or commands via specifically crafted requests",
+          "published_at": "2024-02-09T09:15:08.087000Z",
+          "cvss_score": 9.8,
+          "cvss_version": "3.1",
+          "cvss_source": "nvd@nist.gov",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "cvss_alternatives": [
+            {
+              "score": 9.8,
+              "version": "3.1",
+              "source": "psirt@fortinet.com",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            },
+            {
+              "score": 9.8,
+              "version": "3.1",
+              "source": "nvd@nist.gov",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            }
+          ],
+          "epss_probability": 0.84251,
+          "epss_percentile": 0.99719,
+          "epss_date": "2026-12-11",
+          "kev": true,
+          "kev_added_date": "2024-02-09",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-21762",
+              "retrieved_at": "2026-12-12T12:09:36.230791Z"
+            }
+          ],
+          "missing_fields": [],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://www.fortiguard.com/psirt/FG-IR-24-015"
+        },
+        {
+          "cve_id": "CVE-2024-3400",
+          "vendor": "Palo Alto Networks",
+          "product": "PAN-OS GlobalProtect",
+          "description": "A command injection as a result of arbitrary file creation vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.\n\nCloud NGFW, Panorama appliances, and Prisma Access are not impacted by this vulnerability.",
+          "published_at": "2024-04-12T08:15:06.230000Z",
+          "cvss_score": 10.0,
+          "cvss_version": "3.1",
+          "cvss_source": "nvd@nist.gov",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+          "cvss_alternatives": [
+            {
+              "score": 10.0,
+              "version": "3.1",
+              "source": "psirt@paloaltonetworks.com",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+            },
+            {
+              "score": 10.0,
+              "version": "3.1",
+              "source": "nvd@nist.gov",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+            }
+          ],
+          "epss_probability": 0.99999,
+          "epss_percentile": 0.99999,
+          "epss_date": "2026-12-11",
+          "kev": true,
+          "kev_added_date": "2024-04-12",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-3400",
+              "retrieved_at": "2026-12-12T12:09:42.816760Z"
+            }
+          ],
+          "missing_fields": [],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://security.paloaltonetworks.com/CVE-2024-3400"
+        },
+        {
+          "cve_id": "CVE-2023-46805",
+          "vendor": "Ivanti",
+          "product": "Ivanti Connect Secure",
+          "description": "An authentication bypass vulnerability in the web component of Ivanti ICS 9.x, 22.x and Ivanti Policy Secure allows a remote attacker to access restricted resources by bypassing control checks.",
+          "published_at": "2024-01-12T17:15:09.530000Z",
+          "cvss_score": 8.2,
+          "cvss_version": "3.1",
+          "cvss_source": "nvd@nist.gov",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+          "cvss_alternatives": [
+            {
+              "score": 8.2,
+              "version": "3.1",
+              "source": "nvd@nist.gov",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N"
+            },
+            {
+              "score": 8.2,
+              "version": "3.0",
+              "source": "support@hackerone.com",
+              "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N"
+            }
+          ],
+          "epss_probability": 0.99991,
+          "epss_percentile": 0.99987,
+          "epss_date": "2026-12-11",
+          "kev": true,
+          "kev_added_date": "2024-01-10",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-46805",
+              "retrieved_at": "2026-12-12T12:09:49.415367Z"
+            }
+          ],
+          "missing_fields": [],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-060b"
+        },
+        {
+          "cve_id": "CVE-2024-21887",
+          "vendor": "Ivanti",
+          "product": "Ivanti Connect Secure",
+          "description": "A command injection vulnerability in web components of Ivanti Connect Secure (9.x, 22.x) and Ivanti Policy Secure (9.x, 22.x)  allows an authenticated administrator to send specially crafted requests and execute arbitrary commands on the appliance.",
+          "published_at": "2024-01-12T17:15:10.017000Z",
+          "cvss_score": null,
+          "cvss_version": null,
+          "cvss_source": null,
+          "cvss_vector": null,
+          "cvss_alternatives": [],
+          "epss_probability": 0.99999,
+          "epss_percentile": 1.0,
+          "epss_date": "2026-12-11",
+          "kev": true,
+          "kev_added_date": "2024-01-10",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-21887",
+              "retrieved_at": "2026-12-12T12:09:56.013158Z"
+            }
+          ],
+          "missing_fields": [
+            "cvss_score",
+            "cvss_version"
+          ],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-060b"
+        },
+        {
+          "cve_id": "CVE-2020-3452",
+          "vendor": "Cisco",
+          "product": "Cisco ASA remote-access VPN",
+          "description": "A vulnerability in the web services interface of Cisco Adaptive Security Appliance (ASA) Software and Cisco Firepower Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to conduct directory traversal attacks and read sensitive files on a targeted system. The vulnerability is due to a lack of proper input validation of URLs in HTTP requests processed by an affected device. An attacker could exploit this vulnerability by sending a crafted HTTP request containing directory traversal character sequences to an affected device. A successful exploit could allow the attacker to view arbitrary files within the web services file system on the targeted device. The web services file system is enabled when the affected device is configured with either WebVPN or AnyConnect features. This vulnerability cannot be used to obtain access to ASA or FTD system files or underlying operating system (OS) files.",
+          "published_at": "2020-07-22T20:15:11.970000Z",
+          "cvss_score": 7.5,
+          "cvss_version": "3.1",
+          "cvss_source": "nvd@nist.gov",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "cvss_alternatives": [
+            {
+              "score": 7.5,
+              "version": "3.1",
+              "source": "psirt@cisco.com",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+            },
+            {
+              "score": 7.5,
+              "version": "3.1",
+              "source": "nvd@nist.gov",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+            },
+            {
+              "score": 5.0,
+              "version": "2.0",
+              "source": "nvd@nist.gov",
+              "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+            }
+          ],
+          "epss_probability": null,
+          "epss_percentile": null,
+          "epss_date": null,
+          "kev": true,
+          "kev_added_date": "2021-11-03",
+          "ransomware": "Unknown",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-3452",
+              "retrieved_at": "2026-12-12T12:10:02.606260Z"
+            }
+          ],
+          "missing_fields": [
+            "epss_date",
+            "epss_percentile",
+            "epss_probability",
+            "ransomware_association_unknown"
+          ],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ro-path-KJuQhB86"
+        },
+        {
+          "cve_id": "CVE-2023-20269",
+          "vendor": "Cisco",
+          "product": "Cisco ASA remote-access VPN",
+          "description": "A vulnerability in the remote access VPN feature of Cisco Adaptive Security Appliance (ASA) Software and Cisco Firepower Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to conduct a brute force attack in an attempt to identify valid username and password combinations or an authenticated, remote attacker to establish a clientless SSL VPN session with an unauthorized user.\r\n\r This vulnerability is due to improper separation of authentication, authorization, and accounting (AAA) between the remote access VPN feature and the HTTPS management and site-to-site VPN features. An attacker could exploit this vulnerability by specifying a default connection profile/tunnel group while conducting a brute force attack or while establishing a clientless SSL VPN session using valid credentials. A successful exploit could allow the attacker to achieve one or both of the following:\r\n\r \r Identify valid credentials that could then be used to establish an unauthorized remote access VPN session.\r Establish a clientless SSL VPN session (only when running Cisco ASA Software Release 9.16 or earlier).\r \r Notes:\r\n\r \r Establishing a client-based remote access VPN tunnel is not possible as these default connection profiles/tunnel groups do not and cannot have an IP address pool configured.\r This vulnerability does not allow an attacker to bypass authentication. To successfully establish a remote access VPN session, valid credentials are required, including a valid second factor if multi-factor authentication (MFA) is configured.\r \r Cisco will release software updates that address this vulnerability. There are workarounds that address this vulnerability.",
+          "published_at": "2023-09-06T18:15:08.303000Z",
+          "cvss_score": 9.1,
+          "cvss_version": "3.1",
+          "cvss_source": "nvd@nist.gov",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+          "cvss_alternatives": [
+            {
+              "score": 5.0,
+              "version": "3.1",
+              "source": "psirt@cisco.com",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:L/A:N"
+            },
+            {
+              "score": 9.1,
+              "version": "3.1",
+              "source": "nvd@nist.gov",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+            }
+          ],
+          "epss_probability": null,
+          "epss_percentile": null,
+          "epss_date": null,
+          "kev": true,
+          "kev_added_date": "2023-09-13",
+          "ransomware": "Known",
+          "sources": [
+            {
+              "name": "CISA KEV",
+              "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+              "retrieved_at": "2026-12-12T12:09:15.891098Z"
+            },
+            {
+              "name": "FIRST EPSS",
+              "url": "https://api.first.org/data/v1/epss?cve=CVE-2018-13379,CVE-2022-42475,CVE-2023-27997,CVE-2024-21762,CVE-2024-3400,CVE-2023-46805,CVE-2024-21887,CVE-2020-3452,CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:09:16.186780Z"
+            },
+            {
+              "name": "NIST NVD",
+              "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-20269",
+              "retrieved_at": "2026-12-12T12:10:09.140438Z"
+            }
+          ],
+          "missing_fields": [
+            "conflicting_cvss_scores",
+            "epss_date",
+            "epss_percentile",
+            "epss_probability"
+          ],
+          "inclusion_reason": "Individually curated remote-access gateway vulnerability; deployability depends on affected release and feature configuration. Scope evidence: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ravpn-auth-8LyfCkeC"
+        }
+      ]
+    }
+  },
+  "results": {
+    "nightshift": {
+      "method": "nightshift",
+      "status": "complete",
+      "solver_status": "OPTIMAL",
+      "scheduled_jobs": [
+        {
+          "gateway_id": "gw-clinical-01",
+          "start_slot": 0,
+          "end_slot": 2,
+          "vulnerability_ids": [
+            "CVE-2023-27997",
+            "CVE-2022-42475"
+          ],
+          "explanation": "One bundled update completes at slot 2; risk remains until completion. Start slot 0 satisfies patch release, window, and engineering constraints. Remote electronic patient records retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-diagnostics-01",
+          "start_slot": 0,
+          "end_slot": 2,
+          "vulnerability_ids": [
+            "CVE-2023-46805",
+            "CVE-2024-21887"
+          ],
+          "explanation": "One bundled update completes at slot 2; risk remains until completion. Start slot 0 satisfies patch release, window, and engineering constraints. Diagnostic support retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-clinical-02",
+          "start_slot": 2,
+          "end_slot": 4,
+          "vulnerability_ids": [
+            "CVE-2022-42475"
+          ],
+          "explanation": "One bundled update completes at slot 4; risk remains until completion. Start slot 2 satisfies patch release, window, and engineering constraints. Remote electronic patient records retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-staff-01",
+          "start_slot": 2,
+          "end_slot": 4,
+          "vulnerability_ids": [
+            "CVE-2024-3400"
+          ],
+          "explanation": "One bundled update completes at slot 4; risk remains until completion. Start slot 2 satisfies patch release, window, and engineering constraints. Clinical staff connectivity retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-operations-01",
+          "start_slot": 4,
+          "end_slot": 6,
+          "vulnerability_ids": [
+            "CVE-2020-3452",
+            "CVE-2023-20269"
+          ],
+          "explanation": "One bundled update completes at slot 6; risk remains until completion. Start slot 4 satisfies patch release, window, and engineering constraints. Hospital IT administration retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-staff-02",
+          "start_slot": 4,
+          "end_slot": 6,
+          "vulnerability_ids": [
+            "CVE-2024-3400"
+          ],
+          "explanation": "One bundled update completes at slot 6; risk remains until completion. Start slot 4 satisfies patch release, window, and engineering constraints. Clinical staff connectivity retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-diagnostics-02",
+          "start_slot": 6,
+          "end_slot": 8,
+          "vulnerability_ids": [
+            "CVE-2024-21887"
+          ],
+          "explanation": "One bundled update completes at slot 8; risk remains until completion. Start slot 6 satisfies patch release, window, and engineering constraints. Diagnostic support retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-operations-02",
+          "start_slot": 6,
+          "end_slot": 8,
+          "vulnerability_ids": [
+            "CVE-2023-20269"
+          ],
+          "explanation": "One bundled update completes at slot 8; risk remains until completion. Start slot 6 satisfies patch release, window, and engineering constraints. Hospital IT administration retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        }
+      ],
+      "unscheduled_jobs": [],
+      "risks": [
+        {
+          "gateway_id": "gw-clinical-01",
+          "scenario_risks": {
+            "nominal": 5.249794095,
+            "higher-risk": 5.7330000000000005,
+            "missing-data-stress": 5.48914275
+          },
+          "expected_risk": 5.4426255975,
+          "worst_case_risk": 5.7330000000000005,
+          "cvss_priority": 9.8,
+          "epss_priority": 0.9754,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2022-42475:cvss_score",
+            "CVE-2022-42475:cvss_version"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.000; synthetic exposure factor 1.17.",
+            "Service dependencies: Remote electronic patient records",
+            "CVE-2023-27997: CVSS 9.8 (3.1); EPSS 0.83143 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "CVE-2022-42475: CVSS missing (unknown version); EPSS 0.9754 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-clinical-02",
+          "scenario_risks": {
+            "nominal": 3.4915194999999994,
+            "higher-risk": 4.2924999999999995,
+            "missing-data-stress": 4.7384907499999995
+          },
+          "expected_risk": 3.9812078999999994,
+          "worst_case_risk": 4.7384907499999995,
+          "cvss_priority": 7.0,
+          "epss_priority": 0.9754,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2022-42475:cvss_score",
+            "CVE-2022-42475:cvss_version"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.000; synthetic exposure factor 1.01.",
+            "Service dependencies: Remote electronic patient records",
+            "CVE-2022-42475: CVSS missing (unknown version); EPSS 0.9754 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-staff-01",
+          "scenario_risks": {
+            "nominal": 4.399978,
+            "higher-risk": 4.4,
+            "missing-data-stress": 4.399978
+          },
+          "expected_risk": 4.3999846,
+          "worst_case_risk": 4.4,
+          "cvss_priority": 10.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.000; synthetic exposure factor 1.10.",
+            "Service dependencies: Clinical staff connectivity",
+            "CVE-2024-3400: CVSS 10.0 (3.1); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-staff-02",
+          "scenario_risks": {
+            "nominal": 3.3999829999999998,
+            "higher-risk": 3.4,
+            "missing-data-stress": 3.3999829999999998
+          },
+          "expected_risk": 3.3999881,
+          "worst_case_risk": 3.4,
+          "cvss_priority": 10.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.000; synthetic exposure factor 0.85.",
+            "Service dependencies: Clinical staff connectivity",
+            "CVE-2024-3400: CVSS 10.0 (3.1); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-diagnostics-01",
+          "scenario_risks": {
+            "nominal": 4.2433090425,
+            "higher-risk": 4.39875,
+            "missing-data-stress": 4.91622541875
+          },
+          "expected_risk": 4.424524605,
+          "worst_case_risk": 4.91622541875,
+          "cvss_priority": 8.2,
+          "epss_priority": 0.99999,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2024-21887:cvss_score",
+            "CVE-2024-21887:cvss_version"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.500; synthetic exposure factor 1.15.",
+            "Service dependencies: Diagnostic support",
+            "CVE-2023-46805: CVSS 8.2 (3.1); EPSS 0.99991 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "CVE-2024-21887: CVSS missing (unknown version); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-diagnostics-02",
+          "scenario_risks": {
+            "nominal": 2.7358196541666664,
+            "higher-risk": 3.322083333333333,
+            "missing-data-stress": 3.712898102083333
+          },
+          "expected_risk": 3.1071144475,
+          "worst_case_risk": 3.712898102083333,
+          "cvss_priority": 7.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2024-21887:cvss_score",
+            "CVE-2024-21887:cvss_version"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.833; synthetic exposure factor 0.67.",
+            "Service dependencies: Diagnostic support, Approved third-party maintenance",
+            "CVE-2024-21887: CVSS missing (unknown version); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-operations-01",
+          "scenario_risks": {
+            "nominal": 1.688353333333333,
+            "higher-risk": 2.206370833333333,
+            "missing-data-stress": 2.7627599999999997
+          },
+          "expected_risk": 2.0586399166666665,
+          "worst_case_risk": 2.7627599999999997,
+          "cvss_priority": 9.1,
+          "epss_priority": 0.1,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2020-3452:epss_date",
+            "CVE-2020-3452:epss_percentile",
+            "CVE-2020-3452:epss_probability",
+            "CVE-2020-3452:ransomware_association_unknown",
+            "CVE-2023-20269:conflicting_cvss_scores",
+            "CVE-2023-20269:epss_date",
+            "CVE-2023-20269:epss_percentile",
+            "CVE-2023-20269:epss_probability"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 3.833; synthetic exposure factor 0.88.",
+            "Service dependencies: Hospital IT administration, Approved third-party maintenance",
+            "CVE-2020-3452: CVSS 7.5 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Unknown.",
+            "CVE-2023-20269: CVSS 9.1 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-operations-02",
+          "scenario_risks": {
+            "nominal": 1.3430083333333331,
+            "higher-risk": 1.7550677083333333,
+            "missing-data-stress": 2.19765
+          },
+          "expected_risk": 1.6375544791666665,
+          "worst_case_risk": 2.19765,
+          "cvss_priority": 9.1,
+          "epss_priority": 0.1,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2023-20269:conflicting_cvss_scores",
+            "CVE-2023-20269:epss_date",
+            "CVE-2023-20269:epss_percentile",
+            "CVE-2023-20269:epss_probability"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 3.833; synthetic exposure factor 0.70.",
+            "Service dependencies: Hospital IT administration, Approved third-party maintenance",
+            "CVE-2023-20269: CVSS 9.1 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        }
+      ],
+      "risk_trajectory": [
+        {
+          "slot": 0,
+          "scenario_risks": {
+            "nominal": 26.55176495833333,
+            "higher-risk": 29.507771875,
+            "missing-data-stress": 31.61712802083333
+          },
+          "expected_risk": 28.451639645833332,
+          "worst_case_risk": 31.61712802083333
+        },
+        {
+          "slot": 1,
+          "scenario_risks": {
+            "nominal": 26.55176495833333,
+            "higher-risk": 29.507771875,
+            "missing-data-stress": 31.61712802083333
+          },
+          "expected_risk": 28.451639645833332,
+          "worst_case_risk": 31.61712802083333
+        },
+        {
+          "slot": 2,
+          "scenario_risks": {
+            "nominal": 17.058661820833333,
+            "higher-risk": 19.376021875,
+            "missing-data-stress": 21.211759852083333
+          },
+          "expected_risk": 18.584489443333332,
+          "worst_case_risk": 21.211759852083333
+        },
+        {
+          "slot": 3,
+          "scenario_risks": {
+            "nominal": 17.058661820833333,
+            "higher-risk": 19.376021875,
+            "missing-data-stress": 21.211759852083333
+          },
+          "expected_risk": 18.584489443333332,
+          "worst_case_risk": 21.211759852083333
+        },
+        {
+          "slot": 4,
+          "scenario_risks": {
+            "nominal": 9.167164320833331,
+            "higher-risk": 10.683521875,
+            "missing-data-stress": 12.073291102083331
+          },
+          "expected_risk": 10.203296943333331,
+          "worst_case_risk": 12.073291102083331
+        },
+        {
+          "slot": 5,
+          "scenario_risks": {
+            "nominal": 9.167164320833331,
+            "higher-risk": 10.683521875,
+            "missing-data-stress": 12.073291102083331
+          },
+          "expected_risk": 10.203296943333331,
+          "worst_case_risk": 12.073291102083331
+        },
+        {
+          "slot": 6,
+          "scenario_risks": {
+            "nominal": 4.0788279874999995,
+            "higher-risk": 5.077151041666666,
+            "missing-data-stress": 5.910548102083332
+          },
+          "expected_risk": 4.744668926666666,
+          "worst_case_risk": 5.910548102083332
+        },
+        {
+          "slot": 7,
+          "scenario_risks": {
+            "nominal": 4.0788279874999995,
+            "higher-risk": 5.077151041666666,
+            "missing-data-stress": 5.910548102083332
+          },
+          "expected_risk": 4.744668926666666,
+          "worst_case_risk": 5.910548102083332
+        },
+        {
+          "slot": 8,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 9,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 10,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 11,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 12,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 13,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 14,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 15,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 16,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        }
+      ],
+      "metrics": {
+        "cumulative_risk": 61.98409495916667,
+        "worst_case_cumulative_risk": 70.81272707708334,
+        "scenario_cumulative_risk": {
+          "nominal": 56.85641908750001,
+          "higher-risk": 64.64446666666666,
+          "missing-data-stress": 70.81272707708334
+        },
+        "residual_risk": 0.0,
+        "completed_jobs": 8,
+        "deferred_jobs": 0,
+        "availability_violations": 0,
+        "kev_mean_completion_slot": 4.545454545454546,
+        "kev_mean_completion_hours_censored": 2.272727272727273,
+        "kev_deferred_instances": 0,
+        "objective": 97.39045849770834,
+        "risk_units": "model index-hours",
+        "kev_time_note": "Deferred KEV instances are right-censored at the horizon; repeated CVEs on separate gateways are separate exposures.",
+        "solver_objective_note": "Compare certificate incumbent/bound pairs only within their declared rounded planning objective. metrics.objective always uses the requested unrounded common evaluation model, including for nominal, expected-only and feature ablations."
+      },
+      "validation": {
+        "valid": true,
+        "violations": [],
+        "availability": [
+          {
+            "slot": 0,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-third-party",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-third-party",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-third-party",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-third-party",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          }
+        ]
+      },
+      "runtime_seconds": 0.024878199998056516,
+      "objective_bound": 97.39058,
+      "optimality_gap": 0.0,
+      "certificate": {
+        "objective_type": "mean_plus_worst_case",
+        "integer_incumbent": 175303044000000,
+        "integer_best_bound": 175303044000000,
+        "integer_relative_gap": 0.0,
+        "primary_integer_incumbent": 19478116000000,
+        "primary_integer_best_bound": 19478116000000,
+        "primary_relative_gap": 0.0,
+        "primary_index_hours": 97.39058,
+        "primary_bound_index_hours": 97.39058,
+        "risk_scale": 10000,
+        "probability_scale": 10000,
+        "aversion_scale": 1000,
+        "lexicographic_multiplier": 9,
+        "deferred_tie_break": 0,
+        "effective_risk_aversion": 0.5,
+        "note": "Integer incumbent and integer bound refer to the same lexicographic objective. The primary pair removes the completion tie-break. Index-hour pairs use rounded planning risks and weights, not metrics.objective, which uses unrounded common evaluation inputs."
+      },
+      "planning_risks": null,
+      "decision_constraints": null
+    },
+    "nominal": {
+      "method": "nominal",
+      "status": "complete",
+      "solver_status": "OPTIMAL",
+      "scheduled_jobs": [
+        {
+          "gateway_id": "gw-clinical-01",
+          "start_slot": 0,
+          "end_slot": 2,
+          "vulnerability_ids": [
+            "CVE-2023-27997",
+            "CVE-2022-42475"
+          ],
+          "explanation": "One bundled update completes at slot 2; risk remains until completion. Start slot 0 satisfies patch release, window, and engineering constraints. Remote electronic patient records retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-staff-01",
+          "start_slot": 0,
+          "end_slot": 2,
+          "vulnerability_ids": [
+            "CVE-2024-3400"
+          ],
+          "explanation": "One bundled update completes at slot 2; risk remains until completion. Start slot 0 satisfies patch release, window, and engineering constraints. Clinical staff connectivity retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-clinical-02",
+          "start_slot": 2,
+          "end_slot": 4,
+          "vulnerability_ids": [
+            "CVE-2022-42475"
+          ],
+          "explanation": "One bundled update completes at slot 4; risk remains until completion. Start slot 2 satisfies patch release, window, and engineering constraints. Remote electronic patient records retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-diagnostics-01",
+          "start_slot": 2,
+          "end_slot": 4,
+          "vulnerability_ids": [
+            "CVE-2023-46805",
+            "CVE-2024-21887"
+          ],
+          "explanation": "One bundled update completes at slot 4; risk remains until completion. Start slot 2 satisfies patch release, window, and engineering constraints. Diagnostic support retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-operations-01",
+          "start_slot": 4,
+          "end_slot": 6,
+          "vulnerability_ids": [
+            "CVE-2020-3452",
+            "CVE-2023-20269"
+          ],
+          "explanation": "One bundled update completes at slot 6; risk remains until completion. Start slot 4 satisfies patch release, window, and engineering constraints. Hospital IT administration retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-staff-02",
+          "start_slot": 4,
+          "end_slot": 6,
+          "vulnerability_ids": [
+            "CVE-2024-3400"
+          ],
+          "explanation": "One bundled update completes at slot 6; risk remains until completion. Start slot 4 satisfies patch release, window, and engineering constraints. Clinical staff connectivity retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-diagnostics-02",
+          "start_slot": 6,
+          "end_slot": 8,
+          "vulnerability_ids": [
+            "CVE-2024-21887"
+          ],
+          "explanation": "One bundled update completes at slot 8; risk remains until completion. Start slot 6 satisfies patch release, window, and engineering constraints. Diagnostic support retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-operations-02",
+          "start_slot": 6,
+          "end_slot": 8,
+          "vulnerability_ids": [
+            "CVE-2023-20269"
+          ],
+          "explanation": "One bundled update completes at slot 8; risk remains until completion. Start slot 6 satisfies patch release, window, and engineering constraints. Hospital IT administration retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        }
+      ],
+      "unscheduled_jobs": [],
+      "risks": [
+        {
+          "gateway_id": "gw-clinical-01",
+          "scenario_risks": {
+            "nominal": 5.249794095,
+            "higher-risk": 5.7330000000000005,
+            "missing-data-stress": 5.48914275
+          },
+          "expected_risk": 5.4426255975,
+          "worst_case_risk": 5.7330000000000005,
+          "cvss_priority": 9.8,
+          "epss_priority": 0.9754,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2022-42475:cvss_score",
+            "CVE-2022-42475:cvss_version"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.000; synthetic exposure factor 1.17.",
+            "Service dependencies: Remote electronic patient records",
+            "CVE-2023-27997: CVSS 9.8 (3.1); EPSS 0.83143 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "CVE-2022-42475: CVSS missing (unknown version); EPSS 0.9754 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-clinical-02",
+          "scenario_risks": {
+            "nominal": 3.4915194999999994,
+            "higher-risk": 4.2924999999999995,
+            "missing-data-stress": 4.7384907499999995
+          },
+          "expected_risk": 3.9812078999999994,
+          "worst_case_risk": 4.7384907499999995,
+          "cvss_priority": 7.0,
+          "epss_priority": 0.9754,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2022-42475:cvss_score",
+            "CVE-2022-42475:cvss_version"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.000; synthetic exposure factor 1.01.",
+            "Service dependencies: Remote electronic patient records",
+            "CVE-2022-42475: CVSS missing (unknown version); EPSS 0.9754 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-staff-01",
+          "scenario_risks": {
+            "nominal": 4.399978,
+            "higher-risk": 4.4,
+            "missing-data-stress": 4.399978
+          },
+          "expected_risk": 4.3999846,
+          "worst_case_risk": 4.4,
+          "cvss_priority": 10.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.000; synthetic exposure factor 1.10.",
+            "Service dependencies: Clinical staff connectivity",
+            "CVE-2024-3400: CVSS 10.0 (3.1); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-staff-02",
+          "scenario_risks": {
+            "nominal": 3.3999829999999998,
+            "higher-risk": 3.4,
+            "missing-data-stress": 3.3999829999999998
+          },
+          "expected_risk": 3.3999881,
+          "worst_case_risk": 3.4,
+          "cvss_priority": 10.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.000; synthetic exposure factor 0.85.",
+            "Service dependencies: Clinical staff connectivity",
+            "CVE-2024-3400: CVSS 10.0 (3.1); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-diagnostics-01",
+          "scenario_risks": {
+            "nominal": 4.2433090425,
+            "higher-risk": 4.39875,
+            "missing-data-stress": 4.91622541875
+          },
+          "expected_risk": 4.424524605,
+          "worst_case_risk": 4.91622541875,
+          "cvss_priority": 8.2,
+          "epss_priority": 0.99999,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2024-21887:cvss_score",
+            "CVE-2024-21887:cvss_version"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.500; synthetic exposure factor 1.15.",
+            "Service dependencies: Diagnostic support",
+            "CVE-2023-46805: CVSS 8.2 (3.1); EPSS 0.99991 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "CVE-2024-21887: CVSS missing (unknown version); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-diagnostics-02",
+          "scenario_risks": {
+            "nominal": 2.7358196541666664,
+            "higher-risk": 3.322083333333333,
+            "missing-data-stress": 3.712898102083333
+          },
+          "expected_risk": 3.1071144475,
+          "worst_case_risk": 3.712898102083333,
+          "cvss_priority": 7.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2024-21887:cvss_score",
+            "CVE-2024-21887:cvss_version"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.833; synthetic exposure factor 0.67.",
+            "Service dependencies: Diagnostic support, Approved third-party maintenance",
+            "CVE-2024-21887: CVSS missing (unknown version); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-operations-01",
+          "scenario_risks": {
+            "nominal": 1.688353333333333,
+            "higher-risk": 2.206370833333333,
+            "missing-data-stress": 2.7627599999999997
+          },
+          "expected_risk": 2.0586399166666665,
+          "worst_case_risk": 2.7627599999999997,
+          "cvss_priority": 9.1,
+          "epss_priority": 0.1,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2020-3452:epss_date",
+            "CVE-2020-3452:epss_percentile",
+            "CVE-2020-3452:epss_probability",
+            "CVE-2020-3452:ransomware_association_unknown",
+            "CVE-2023-20269:conflicting_cvss_scores",
+            "CVE-2023-20269:epss_date",
+            "CVE-2023-20269:epss_percentile",
+            "CVE-2023-20269:epss_probability"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 3.833; synthetic exposure factor 0.88.",
+            "Service dependencies: Hospital IT administration, Approved third-party maintenance",
+            "CVE-2020-3452: CVSS 7.5 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Unknown.",
+            "CVE-2023-20269: CVSS 9.1 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-operations-02",
+          "scenario_risks": {
+            "nominal": 1.3430083333333331,
+            "higher-risk": 1.7550677083333333,
+            "missing-data-stress": 2.19765
+          },
+          "expected_risk": 1.6375544791666665,
+          "worst_case_risk": 2.19765,
+          "cvss_priority": 9.1,
+          "epss_priority": 0.1,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2023-20269:conflicting_cvss_scores",
+            "CVE-2023-20269:epss_date",
+            "CVE-2023-20269:epss_percentile",
+            "CVE-2023-20269:epss_probability"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 3.833; synthetic exposure factor 0.70.",
+            "Service dependencies: Hospital IT administration, Approved third-party maintenance",
+            "CVE-2023-20269: CVSS 9.1 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        }
+      ],
+      "risk_trajectory": [
+        {
+          "slot": 0,
+          "scenario_risks": {
+            "nominal": 26.55176495833333,
+            "higher-risk": 29.507771875,
+            "missing-data-stress": 31.61712802083333
+          },
+          "expected_risk": 28.451639645833332,
+          "worst_case_risk": 31.61712802083333
+        },
+        {
+          "slot": 1,
+          "scenario_risks": {
+            "nominal": 26.55176495833333,
+            "higher-risk": 29.507771875,
+            "missing-data-stress": 31.61712802083333
+          },
+          "expected_risk": 28.451639645833332,
+          "worst_case_risk": 31.61712802083333
+        },
+        {
+          "slot": 2,
+          "scenario_risks": {
+            "nominal": 16.901992863333334,
+            "higher-risk": 19.374771874999997,
+            "missing-data-stress": 21.72800727083333
+          },
+          "expected_risk": 18.60902944833333,
+          "worst_case_risk": 21.72800727083333
+        },
+        {
+          "slot": 3,
+          "scenario_risks": {
+            "nominal": 16.901992863333334,
+            "higher-risk": 19.374771874999997,
+            "missing-data-stress": 21.72800727083333
+          },
+          "expected_risk": 18.60902944833333,
+          "worst_case_risk": 21.72800727083333
+        },
+        {
+          "slot": 4,
+          "scenario_risks": {
+            "nominal": 9.167164320833331,
+            "higher-risk": 10.683521875,
+            "missing-data-stress": 12.073291102083331
+          },
+          "expected_risk": 10.203296943333331,
+          "worst_case_risk": 12.073291102083331
+        },
+        {
+          "slot": 5,
+          "scenario_risks": {
+            "nominal": 9.167164320833331,
+            "higher-risk": 10.683521875,
+            "missing-data-stress": 12.073291102083331
+          },
+          "expected_risk": 10.203296943333331,
+          "worst_case_risk": 12.073291102083331
+        },
+        {
+          "slot": 6,
+          "scenario_risks": {
+            "nominal": 4.0788279874999995,
+            "higher-risk": 5.077151041666666,
+            "missing-data-stress": 5.910548102083332
+          },
+          "expected_risk": 4.744668926666666,
+          "worst_case_risk": 5.910548102083332
+        },
+        {
+          "slot": 7,
+          "scenario_risks": {
+            "nominal": 4.0788279874999995,
+            "higher-risk": 5.077151041666666,
+            "missing-data-stress": 5.910548102083332
+          },
+          "expected_risk": 4.744668926666666,
+          "worst_case_risk": 5.910548102083332
+        },
+        {
+          "slot": 8,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 9,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 10,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 11,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 12,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 13,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 14,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 15,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 16,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        }
+      ],
+      "metrics": {
+        "cumulative_risk": 62.00863496416666,
+        "worst_case_cumulative_risk": 71.32897449583334,
+        "scenario_cumulative_risk": {
+          "nominal": 56.699750130000005,
+          "higher-risk": 64.64321666666666,
+          "missing-data-stress": 71.32897449583334
+        },
+        "residual_risk": 0.0,
+        "completed_jobs": 8,
+        "deferred_jobs": 0,
+        "availability_violations": 0,
+        "kev_mean_completion_slot": 4.7272727272727275,
+        "kev_mean_completion_hours_censored": 2.3636363636363638,
+        "kev_deferred_instances": 0,
+        "objective": 97.67312221208333,
+        "risk_units": "model index-hours",
+        "kev_time_note": "Deferred KEV instances are right-censored at the horizon; repeated CVEs on separate gateways are separate exposures.",
+        "solver_objective_note": "Compare certificate incumbent/bound pairs only within their declared rounded planning objective. metrics.objective always uses the requested unrounded common evaluation model, including for nominal, expected-only and feature ablations."
+      },
+      "validation": {
+        "valid": true,
+        "violations": [],
+        "availability": [
+          {
+            "slot": 0,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-third-party",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-third-party",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-third-party",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-third-party",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          }
+        ]
+      },
+      "runtime_seconds": 0.015947500010952353,
+      "objective_bound": 56.6998,
+      "optimality_gap": 0.0,
+      "certificate": {
+        "objective_type": "nominal_only",
+        "integer_incumbent": 102059640000000,
+        "integer_best_bound": 102059640000000,
+        "integer_relative_gap": 0.0,
+        "primary_integer_incumbent": 11339960000000,
+        "primary_integer_best_bound": 11339960000000,
+        "primary_relative_gap": 0.0,
+        "primary_index_hours": 56.6998,
+        "primary_bound_index_hours": 56.6998,
+        "risk_scale": 10000,
+        "probability_scale": 10000,
+        "aversion_scale": 1000,
+        "lexicographic_multiplier": 9,
+        "deferred_tie_break": 0,
+        "effective_risk_aversion": 0.0,
+        "note": "Integer incumbent and integer bound refer to the same lexicographic objective. The primary pair removes the completion tie-break. Index-hour pairs use rounded planning risks and weights, not metrics.objective, which uses unrounded common evaluation inputs."
+      },
+      "planning_risks": null,
+      "decision_constraints": null
+    },
+    "expected": {
+      "method": "expected",
+      "status": "complete",
+      "solver_status": "OPTIMAL",
+      "scheduled_jobs": [
+        {
+          "gateway_id": "gw-clinical-01",
+          "start_slot": 0,
+          "end_slot": 2,
+          "vulnerability_ids": [
+            "CVE-2023-27997",
+            "CVE-2022-42475"
+          ],
+          "explanation": "One bundled update completes at slot 2; risk remains until completion. Start slot 0 satisfies patch release, window, and engineering constraints. Remote electronic patient records retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-diagnostics-01",
+          "start_slot": 0,
+          "end_slot": 2,
+          "vulnerability_ids": [
+            "CVE-2023-46805",
+            "CVE-2024-21887"
+          ],
+          "explanation": "One bundled update completes at slot 2; risk remains until completion. Start slot 0 satisfies patch release, window, and engineering constraints. Diagnostic support retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-clinical-02",
+          "start_slot": 2,
+          "end_slot": 4,
+          "vulnerability_ids": [
+            "CVE-2022-42475"
+          ],
+          "explanation": "One bundled update completes at slot 4; risk remains until completion. Start slot 2 satisfies patch release, window, and engineering constraints. Remote electronic patient records retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-staff-01",
+          "start_slot": 2,
+          "end_slot": 4,
+          "vulnerability_ids": [
+            "CVE-2024-3400"
+          ],
+          "explanation": "One bundled update completes at slot 4; risk remains until completion. Start slot 2 satisfies patch release, window, and engineering constraints. Clinical staff connectivity retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-operations-01",
+          "start_slot": 4,
+          "end_slot": 6,
+          "vulnerability_ids": [
+            "CVE-2020-3452",
+            "CVE-2023-20269"
+          ],
+          "explanation": "One bundled update completes at slot 6; risk remains until completion. Start slot 4 satisfies patch release, window, and engineering constraints. Hospital IT administration retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-staff-02",
+          "start_slot": 4,
+          "end_slot": 6,
+          "vulnerability_ids": [
+            "CVE-2024-3400"
+          ],
+          "explanation": "One bundled update completes at slot 6; risk remains until completion. Start slot 4 satisfies patch release, window, and engineering constraints. Clinical staff connectivity retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-diagnostics-02",
+          "start_slot": 6,
+          "end_slot": 8,
+          "vulnerability_ids": [
+            "CVE-2024-21887"
+          ],
+          "explanation": "One bundled update completes at slot 8; risk remains until completion. Start slot 6 satisfies patch release, window, and engineering constraints. Diagnostic support retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        },
+        {
+          "gateway_id": "gw-operations-02",
+          "start_slot": 6,
+          "end_slot": 8,
+          "vulnerability_ids": [
+            "CVE-2023-20269"
+          ],
+          "explanation": "One bundled update completes at slot 8; risk remains until completion. Start slot 6 satisfies patch release, window, and engineering constraints. Hospital IT administration retains at least 100 capacity units; Approved third-party maintenance retains at least 100 capacity units. This is a globally selected feasible schedule, not a unique causal ordering; later jobs can reflect shared capacity, duration or objective trade-offs."
+        }
+      ],
+      "unscheduled_jobs": [],
+      "risks": [
+        {
+          "gateway_id": "gw-clinical-01",
+          "scenario_risks": {
+            "nominal": 5.249794095,
+            "higher-risk": 5.7330000000000005,
+            "missing-data-stress": 5.48914275
+          },
+          "expected_risk": 5.4426255975,
+          "worst_case_risk": 5.7330000000000005,
+          "cvss_priority": 9.8,
+          "epss_priority": 0.9754,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2022-42475:cvss_score",
+            "CVE-2022-42475:cvss_version"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.000; synthetic exposure factor 1.17.",
+            "Service dependencies: Remote electronic patient records",
+            "CVE-2023-27997: CVSS 9.8 (3.1); EPSS 0.83143 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "CVE-2022-42475: CVSS missing (unknown version); EPSS 0.9754 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-clinical-02",
+          "scenario_risks": {
+            "nominal": 3.4915194999999994,
+            "higher-risk": 4.2924999999999995,
+            "missing-data-stress": 4.7384907499999995
+          },
+          "expected_risk": 3.9812078999999994,
+          "worst_case_risk": 4.7384907499999995,
+          "cvss_priority": 7.0,
+          "epss_priority": 0.9754,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2022-42475:cvss_score",
+            "CVE-2022-42475:cvss_version"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.000; synthetic exposure factor 1.01.",
+            "Service dependencies: Remote electronic patient records",
+            "CVE-2022-42475: CVSS missing (unknown version); EPSS 0.9754 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-staff-01",
+          "scenario_risks": {
+            "nominal": 4.399978,
+            "higher-risk": 4.4,
+            "missing-data-stress": 4.399978
+          },
+          "expected_risk": 4.3999846,
+          "worst_case_risk": 4.4,
+          "cvss_priority": 10.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.000; synthetic exposure factor 1.10.",
+            "Service dependencies: Clinical staff connectivity",
+            "CVE-2024-3400: CVSS 10.0 (3.1); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-staff-02",
+          "scenario_risks": {
+            "nominal": 3.3999829999999998,
+            "higher-risk": 3.4,
+            "missing-data-stress": 3.3999829999999998
+          },
+          "expected_risk": 3.3999881,
+          "worst_case_risk": 3.4,
+          "cvss_priority": 10.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.000; synthetic exposure factor 0.85.",
+            "Service dependencies: Clinical staff connectivity",
+            "CVE-2024-3400: CVSS 10.0 (3.1); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-diagnostics-01",
+          "scenario_risks": {
+            "nominal": 4.2433090425,
+            "higher-risk": 4.39875,
+            "missing-data-stress": 4.91622541875
+          },
+          "expected_risk": 4.424524605,
+          "worst_case_risk": 4.91622541875,
+          "cvss_priority": 8.2,
+          "epss_priority": 0.99999,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2024-21887:cvss_score",
+            "CVE-2024-21887:cvss_version"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 4.500; synthetic exposure factor 1.15.",
+            "Service dependencies: Diagnostic support",
+            "CVE-2023-46805: CVSS 8.2 (3.1); EPSS 0.99991 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "CVE-2024-21887: CVSS missing (unknown version); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-diagnostics-02",
+          "scenario_risks": {
+            "nominal": 2.7358196541666664,
+            "higher-risk": 3.322083333333333,
+            "missing-data-stress": 3.712898102083333
+          },
+          "expected_risk": 3.1071144475,
+          "worst_case_risk": 3.712898102083333,
+          "cvss_priority": 7.0,
+          "epss_priority": 0.99999,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2024-21887:cvss_score",
+            "CVE-2024-21887:cvss_version"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 5.833; synthetic exposure factor 0.67.",
+            "Service dependencies: Diagnostic support, Approved third-party maintenance",
+            "CVE-2024-21887: CVSS missing (unknown version); EPSS 0.99999 as of 2026-12-11; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-operations-01",
+          "scenario_risks": {
+            "nominal": 1.688353333333333,
+            "higher-risk": 2.206370833333333,
+            "missing-data-stress": 2.7627599999999997
+          },
+          "expected_risk": 2.0586399166666665,
+          "worst_case_risk": 2.7627599999999997,
+          "cvss_priority": 9.1,
+          "epss_priority": 0.1,
+          "kev_count": 2,
+          "missing_fields": [
+            "CVE-2020-3452:epss_date",
+            "CVE-2020-3452:epss_percentile",
+            "CVE-2020-3452:epss_probability",
+            "CVE-2020-3452:ransomware_association_unknown",
+            "CVE-2023-20269:conflicting_cvss_scores",
+            "CVE-2023-20269:epss_date",
+            "CVE-2023-20269:epss_percentile",
+            "CVE-2023-20269:epss_probability"
+          ],
+          "explanation": [
+            "2 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 3.833; synthetic exposure factor 0.88.",
+            "Service dependencies: Hospital IT administration, Approved third-party maintenance",
+            "CVE-2020-3452: CVSS 7.5 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Unknown.",
+            "CVE-2023-20269: CVSS 9.1 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        },
+        {
+          "gateway_id": "gw-operations-02",
+          "scenario_risks": {
+            "nominal": 1.3430083333333331,
+            "higher-risk": 1.7550677083333333,
+            "missing-data-stress": 2.19765
+          },
+          "expected_risk": 1.6375544791666665,
+          "worst_case_risk": 2.19765,
+          "cvss_priority": 9.1,
+          "epss_priority": 0.1,
+          "kev_count": 1,
+          "missing_fields": [
+            "CVE-2023-20269:conflicting_cvss_scores",
+            "CVE-2023-20269:epss_date",
+            "CVE-2023-20269:epss_percentile",
+            "CVE-2023-20269:epss_probability"
+          ],
+          "explanation": [
+            "1 CVE(s) bundled into one update; CVE aggregation=max (a model index, not a probabilistic independence claim).",
+            "Allocated clinical criticality 3.833; synthetic exposure factor 0.70.",
+            "Service dependencies: Hospital IT administration, Approved third-party maintenance",
+            "CVE-2023-20269: CVSS 9.1 (3.1); EPSS missing as of unknown date; KEV listed; ransomware association Known.",
+            "Missing values use scenario-specific assumptions: nominal: EPSS=0.1, CVSS=7.0, unknown KEV=0, higher-risk: EPSS=0.35, CVSS=8.5, unknown KEV=0, missing-data-stress: EPSS=0.8, CVSS=9.5, unknown KEV=0.25",
+            "Risk configuration: {\"base_weight\":0.15,\"epss_weight\":0.5,\"kev_weight\":0.35,\"severity_exponent\":1.0,\"clinical_weight\":1.0,\"exposure_exponent\":1.0,\"aggregation\":\"max\"}"
+          ]
+        }
+      ],
+      "risk_trajectory": [
+        {
+          "slot": 0,
+          "scenario_risks": {
+            "nominal": 26.55176495833333,
+            "higher-risk": 29.507771875,
+            "missing-data-stress": 31.61712802083333
+          },
+          "expected_risk": 28.451639645833332,
+          "worst_case_risk": 31.61712802083333
+        },
+        {
+          "slot": 1,
+          "scenario_risks": {
+            "nominal": 26.55176495833333,
+            "higher-risk": 29.507771875,
+            "missing-data-stress": 31.61712802083333
+          },
+          "expected_risk": 28.451639645833332,
+          "worst_case_risk": 31.61712802083333
+        },
+        {
+          "slot": 2,
+          "scenario_risks": {
+            "nominal": 17.058661820833333,
+            "higher-risk": 19.376021875,
+            "missing-data-stress": 21.211759852083333
+          },
+          "expected_risk": 18.584489443333332,
+          "worst_case_risk": 21.211759852083333
+        },
+        {
+          "slot": 3,
+          "scenario_risks": {
+            "nominal": 17.058661820833333,
+            "higher-risk": 19.376021875,
+            "missing-data-stress": 21.211759852083333
+          },
+          "expected_risk": 18.584489443333332,
+          "worst_case_risk": 21.211759852083333
+        },
+        {
+          "slot": 4,
+          "scenario_risks": {
+            "nominal": 9.167164320833331,
+            "higher-risk": 10.683521875,
+            "missing-data-stress": 12.073291102083331
+          },
+          "expected_risk": 10.203296943333331,
+          "worst_case_risk": 12.073291102083331
+        },
+        {
+          "slot": 5,
+          "scenario_risks": {
+            "nominal": 9.167164320833331,
+            "higher-risk": 10.683521875,
+            "missing-data-stress": 12.073291102083331
+          },
+          "expected_risk": 10.203296943333331,
+          "worst_case_risk": 12.073291102083331
+        },
+        {
+          "slot": 6,
+          "scenario_risks": {
+            "nominal": 4.0788279874999995,
+            "higher-risk": 5.077151041666666,
+            "missing-data-stress": 5.910548102083332
+          },
+          "expected_risk": 4.744668926666666,
+          "worst_case_risk": 5.910548102083332
+        },
+        {
+          "slot": 7,
+          "scenario_risks": {
+            "nominal": 4.0788279874999995,
+            "higher-risk": 5.077151041666666,
+            "missing-data-stress": 5.910548102083332
+          },
+          "expected_risk": 4.744668926666666,
+          "worst_case_risk": 5.910548102083332
+        },
+        {
+          "slot": 8,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 9,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 10,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 11,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 12,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 13,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 14,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 15,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        },
+        {
+          "slot": 16,
+          "scenario_risks": {
+            "nominal": 0.0,
+            "higher-risk": 0.0,
+            "missing-data-stress": 0.0
+          },
+          "expected_risk": 0.0,
+          "worst_case_risk": 0.0
+        }
+      ],
+      "metrics": {
+        "cumulative_risk": 61.98409495916667,
+        "worst_case_cumulative_risk": 70.81272707708334,
+        "scenario_cumulative_risk": {
+          "nominal": 56.85641908750001,
+          "higher-risk": 64.64446666666666,
+          "missing-data-stress": 70.81272707708334
+        },
+        "residual_risk": 0.0,
+        "completed_jobs": 8,
+        "deferred_jobs": 0,
+        "availability_violations": 0,
+        "kev_mean_completion_slot": 4.545454545454546,
+        "kev_mean_completion_hours_censored": 2.272727272727273,
+        "kev_deferred_instances": 0,
+        "objective": 97.39045849770834,
+        "risk_units": "model index-hours",
+        "kev_time_note": "Deferred KEV instances are right-censored at the horizon; repeated CVEs on separate gateways are separate exposures.",
+        "solver_objective_note": "Compare certificate incumbent/bound pairs only within their declared rounded planning objective. metrics.objective always uses the requested unrounded common evaluation model, including for nominal, expected-only and feature ablations."
+      },
+      "validation": {
+        "valid": true,
+        "violations": [],
+        "availability": [
+          {
+            "slot": 0,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 0,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 1,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 2,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-clinical",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 3,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 4,
+            "service_id": "svc-third-party",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-staff",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 5,
+            "service_id": "svc-third-party",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 6,
+            "service_id": "svc-third-party",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-operations",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 7,
+            "service_id": "svc-third-party",
+            "available_capacity": 100,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 8,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 9,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 10,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 11,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 12,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 13,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 14,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-clinical",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-staff",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-diagnostics",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-operations",
+            "available_capacity": 200,
+            "required_capacity": 100,
+            "valid": true
+          },
+          {
+            "slot": 15,
+            "service_id": "svc-third-party",
+            "available_capacity": 300,
+            "required_capacity": 100,
+            "valid": true
+          }
+        ]
+      },
+      "runtime_seconds": 0.025370699993800372,
+      "objective_bound": 61.98423,
+      "optimality_gap": 0.0,
+      "certificate": {
+        "objective_type": "scenario_expectation",
+        "integer_incumbent": 111571614000000,
+        "integer_best_bound": 111571614000000,
+        "integer_relative_gap": 0.0,
+        "primary_integer_incumbent": 12396846000000,
+        "primary_integer_best_bound": 12396846000000,
+        "primary_relative_gap": 0.0,
+        "primary_index_hours": 61.98423,
+        "primary_bound_index_hours": 61.98423,
+        "risk_scale": 10000,
+        "probability_scale": 10000,
+        "aversion_scale": 1000,
+        "lexicographic_multiplier": 9,
+        "deferred_tie_break": 0,
+        "effective_risk_aversion": 0.0,
+        "note": "Integer incumbent and integer bound refer to the same lexicographic objective. The primary pair removes the completion tie-break. Index-hour pairs use rounded planning risks and weights, not metrics.objective, which uses unrounded common evaluation inputs."
+      },
+      "planning_risks": null,
+      "decision_constraints": null
+    }
+  }
+}

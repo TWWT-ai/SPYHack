@@ -26,12 +26,56 @@
       "get": {
         "summary": "Vulnerabilities",
         "operationId": "vulnerabilities_api_v1_vulnerabilities_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "original",
+                "expanded"
+              ],
+              "type": "string",
+              "default": "original",
+              "title": "Dataset"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research-demo": {
+      "get": {
+        "summary": "Research Demo",
+        "operationId": "research_demo_api_v1_research_demo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimiseResponse"
+                }
               }
             }
           }
@@ -217,10 +261,64 @@
         }
       }
     },
+    "/api/v1/counterfactual": {
+      "post": {
+        "summary": "Counterfactual",
+        "operationId": "counterfactual_api_v1_counterfactual_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CounterfactualRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CounterfactualResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/benchmark": {
       "get": {
         "summary": "Benchmark",
         "operationId": "benchmark_api_v1_benchmark_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/validation-study": {
+      "get": {
+        "summary": "Validation Study",
+        "operationId": "validation_study_api_v1_validation_study_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -285,6 +383,145 @@
           "valid"
         ],
         "title": "AvailabilityCheck"
+      },
+      "CounterfactualRequest": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/OptimiseRequest"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "force_gateway",
+              "complete_earlier",
+              "add_engineers",
+              "extend_windows",
+              "change_aversion"
+            ],
+            "title": "Action"
+          },
+          "gateway_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway Id"
+          },
+          "complete_by_slot": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 96.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Complete By Slot"
+          },
+          "additional_engineers": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Additional Engineers",
+            "default": 1
+          },
+          "additional_window_slots": {
+            "type": "integer",
+            "maximum": 48.0,
+            "minimum": 1.0,
+            "title": "Additional Window Slots",
+            "default": 2
+          },
+          "alternative_risk_aversion": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Alternative Risk Aversion",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "CounterfactualRequest"
+      },
+      "CounterfactualResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic",
+            "default": true
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/ScheduleResult"
+          },
+          "alternative": {
+            "$ref": "#/components/schemas/ScheduleResult"
+          },
+          "reference_request": {
+            "$ref": "#/components/schemas/OptimiseRequest"
+          },
+          "alternative_request": {
+            "$ref": "#/components/schemas/OptimiseRequest"
+          },
+          "reference_inventory": {
+            "$ref": "#/components/schemas/Inventory"
+          },
+          "alternative_inventory": {
+            "$ref": "#/components/schemas/Inventory"
+          },
+          "comparison": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Comparison"
+          },
+          "binding_constraints": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Binding Constraints"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "reference",
+          "alternative",
+          "reference_request",
+          "alternative_request",
+          "reference_inventory",
+          "alternative_inventory",
+          "comparison",
+          "binding_constraints",
+          "limitations"
+        ],
+        "title": "CounterfactualResponse"
       },
       "Gateway": {
         "properties": {
@@ -529,6 +766,39 @@
             "type": "boolean",
             "title": "Include Baselines",
             "default": true
+          },
+          "baseline_set": {
+            "type": "string",
+            "enum": [
+              "legacy",
+              "extended"
+            ],
+            "title": "Baseline Set",
+            "default": "legacy"
+          },
+          "risk_model": {
+            "$ref": "#/components/schemas/RiskModelConfig"
+          },
+          "evidence_dataset": {
+            "type": "string",
+            "enum": [
+              "original",
+              "expanded"
+            ],
+            "title": "Evidence Dataset",
+            "default": "original"
+          },
+          "study_case_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "disclosed"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Study Case Id"
           }
         },
         "additionalProperties": false,
@@ -597,6 +867,64 @@
           "assumptions"
         ],
         "title": "OptimiseResponse"
+      },
+      "RiskModelConfig": {
+        "properties": {
+          "base_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Base Weight",
+            "default": 0.15
+          },
+          "epss_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Epss Weight",
+            "default": 0.5
+          },
+          "kev_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Kev Weight",
+            "default": 0.35
+          },
+          "severity_exponent": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.25,
+            "title": "Severity Exponent",
+            "default": 1
+          },
+          "clinical_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Clinical Weight",
+            "default": 1
+          },
+          "exposure_exponent": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.25,
+            "title": "Exposure Exponent",
+            "default": 1
+          },
+          "aggregation": {
+            "type": "string",
+            "enum": [
+              "max",
+              "capped_sum"
+            ],
+            "title": "Aggregation",
+            "default": "max"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RiskModelConfig"
       },
       "RiskSummary": {
         "properties": {
@@ -750,6 +1078,27 @@
           "missing_cvss"
         ],
         "title": "Scenario"
+      },
+      "ScheduleConstraints": {
+        "properties": {
+          "force_gateways": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Force Gateways"
+          },
+          "complete_by_slot": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Complete By Slot"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ScheduleConstraints"
       },
       "ScheduleMetrics": {
         "properties": {
@@ -919,6 +1268,40 @@
               }
             ],
             "title": "Optimality Gap"
+          },
+          "certificate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SolverCertificate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "planning_risks": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RiskSummary"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planning Risks"
+          },
+          "decision_constraints": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleConstraints"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -1017,6 +1400,100 @@
           "gateway_ids"
         ],
         "title": "Service"
+      },
+      "SolverCertificate": {
+        "properties": {
+          "objective_type": {
+            "type": "string",
+            "enum": [
+              "nominal_only",
+              "scenario_expectation",
+              "mean_plus_worst_case"
+            ],
+            "title": "Objective Type"
+          },
+          "integer_incumbent": {
+            "type": "integer",
+            "title": "Integer Incumbent"
+          },
+          "integer_best_bound": {
+            "type": "integer",
+            "title": "Integer Best Bound"
+          },
+          "integer_relative_gap": {
+            "type": "number",
+            "title": "Integer Relative Gap"
+          },
+          "primary_integer_incumbent": {
+            "type": "integer",
+            "title": "Primary Integer Incumbent"
+          },
+          "primary_integer_best_bound": {
+            "type": "integer",
+            "title": "Primary Integer Best Bound"
+          },
+          "primary_relative_gap": {
+            "type": "number",
+            "title": "Primary Relative Gap"
+          },
+          "primary_index_hours": {
+            "type": "number",
+            "title": "Primary Index Hours"
+          },
+          "primary_bound_index_hours": {
+            "type": "number",
+            "title": "Primary Bound Index Hours"
+          },
+          "risk_scale": {
+            "type": "integer",
+            "title": "Risk Scale"
+          },
+          "probability_scale": {
+            "type": "integer",
+            "title": "Probability Scale"
+          },
+          "aversion_scale": {
+            "type": "integer",
+            "title": "Aversion Scale"
+          },
+          "lexicographic_multiplier": {
+            "type": "integer",
+            "title": "Lexicographic Multiplier"
+          },
+          "deferred_tie_break": {
+            "type": "integer",
+            "title": "Deferred Tie Break"
+          },
+          "effective_risk_aversion": {
+            "type": "number",
+            "title": "Effective Risk Aversion"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "objective_type",
+          "integer_incumbent",
+          "integer_best_bound",
+          "integer_relative_gap",
+          "primary_integer_incumbent",
+          "primary_integer_best_bound",
+          "primary_relative_gap",
+          "primary_index_hours",
+          "primary_bound_index_hours",
+          "risk_scale",
+          "probability_scale",
+          "aversion_scale",
+          "lexicographic_multiplier",
+          "deferred_tie_break",
+          "effective_risk_aversion",
+          "note"
+        ],
+        "title": "SolverCertificate"
       },
       "Source": {
         "properties": {

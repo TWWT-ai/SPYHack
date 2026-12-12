@@ -1,0 +1,51 @@
+{
+  "kev.json": {
+    "name": "CISA KEV",
+    "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+    "retrieved_at": "2026-12-12T13:47:07.632428Z",
+    "sha256": "efe803f6ad8c0da7e5989c87c658b3ebc656f59d9b9bbc47e84506ddfc232c22",
+    "snapshot": "kev-20261212T134707Z.json"
+  },
+  "epss.json": {
+    "name": "FIRST EPSS",
+    "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-26006,CVE-2025-25253,CVE-2024-50562,CVE-2024-0010,CVE-2024-21888",
+    "retrieved_at": "2026-12-12T13:47:07.951527Z",
+    "sha256": "e1bf940138df1503d0edec4ee29ca0423a8a5d0994015657ede8b739189faed1",
+    "snapshot": "epss-20261212T134707Z.json"
+  },
+  "CVE-2024-26006.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-26006",
+    "retrieved_at": "2026-12-12T13:47:08.195645Z",
+    "sha256": "a368df0242d5ef576647ec63b221217a88c4cf2afd97cca702ae2737da774ee2",
+    "snapshot": "CVE-2024-26006-20261212T134708Z.json"
+  },
+  "CVE-2025-25253.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-25253",
+    "retrieved_at": "2026-12-12T13:47:14.814841Z",
+    "sha256": "d098aa562799b75f81383bb48883451a3d1bb20541ae323fcc2913ac73d62e95",
+    "snapshot": "CVE-2025-25253-20261212T134714Z.json"
+  },
+  "CVE-2024-50562.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-50562",
+    "retrieved_at": "2026-12-12T13:47:21.347947Z",
+    "sha256": "db5fc5c27c12cff9a05ff7b5d9e9eb77a1cdbef09e355b566152cf48296ca4f8",
+    "snapshot": "CVE-2024-50562-20261212T134721Z.json"
+  },
+  "CVE-2024-0010.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-0010",
+    "retrieved_at": "2026-12-12T13:47:27.875853Z",
+    "sha256": "5ba2e3b5f59ae687eb964b024ec79f40d8dfacd6e7cb6b47f82a3f9831f12207",
+    "snapshot": "CVE-2024-0010-20261212T134727Z.json"
+  },
+  "CVE-2024-21888.json": {
+    "name": "NIST NVD",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-21888",
+    "retrieved_at": "2026-12-12T13:47:34.444059Z",
+    "sha256": "7baa1d67d9ef6efff2c6ff772444db5fcd23a33f957729a2529e4e02c7a01c4c",
+    "snapshot": "CVE-2024-21888-20261212T134734Z.json"
+  }
+}

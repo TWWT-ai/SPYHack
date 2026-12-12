@@ -26,12 +26,15 @@ For a fresh dependency resolution instead of the verified lock: `python -m pip i
 3. Inspect actual maintenance intervals, remaining risk and independently checked service capacity.
 4. Change engineers, risk aversion or operating conditions and calculate again. Missing-intelligence cases expose the uncertainty assumptions.
 5. Select a gateway for its evidence, missing fields and deferral reason. Export the complete run as JSON.
+6. Choose the separate 14-CVE evidence snapshot to inspect a broader score distribution. The original nine-CVE snapshot remains the default.
+7. Click **Load disclosed research case** for a frozen example where nominal and robust decisions differ. Use the counterfactual panel to force a gateway, change staffing/windows, or change risk aversion and inspect the recomputed consequences.
 
 Risk is an **uncalibrated model index**, not a hospital attack probability. An optimal result can be partial; deferred work never permits a service-capacity violation. Existing service deficits produce an explicit infeasible result.
 
 ## Teammate integration
 
 - [API contract](nightshift/contracts/API.md), [request fixture](nightshift/contracts/examples/optimise-request.json), [computed response fixture](nightshift/contracts/examples/optimise-response.json).
+- [Phase 2 integration guide](nightshift/contracts/PHASE2.md) and [new computed fixtures](nightshift/contracts/examples/phase2/), including counterfactual responses.
 - [JSON schemas and OpenAPI](nightshift/contracts/schemas/).
 - [Processed public intelligence CSV](nightshift/datasets/processed/vulnerabilities.csv) for the research teammate.
 - [Synthetic inventory](nightshift/datasets/synthetic/demo.json); topology and CVE applicability are fictional assumptions.
@@ -51,6 +54,16 @@ The main-track work lives in `nightshift/engine`, `contracts`, `datasets`, `resu
 Optional frontend interaction tests use Node.js 20.19+ or 22.12+: `npm.cmd ci --ignore-scripts`, then `npm.cmd run test:ui` (use `npm` on macOS/Linux). These run in an in-memory DOM and do not verify browser layout. Browser visual inspection was unavailable in the implementation environment.
 
 The saved experiment ran **378 schedules across 63 configurations**, with **zero service-availability violations**. Mean paired improvement in the declared objective versus CVSS-first was **6.28%**; 54 configurations improved and nine tied. The uncertainty method improved over nominal-only optimisation in 17 cases and tied in 46. All 126 optimiser runs proved optimality for their rounded integer models. See [actual results and limitations](nightshift/results/RESULTS.md), [technical report](nightshift/docs/RESEARCH.md), [data methodology](nightshift/docs/DATA.md) and [frontend design notes](nightshift/docs/DESIGN.md).
+
+The separate **phase 2 held-out studies** each froze 1,242 schedules before generating 1,728 synthetic evaluation worlds. Mean paired held-out exposure reduction versus CVSS was **13.37%** on the original evidence and **14.93%** on expanded evidence. The incremental reduction versus expected-risk optimisation was **0.24%** and **0.13%**, with losses retained. These are different metrics/configurations from the original 6.28% result. Read the [phase 2 handoff and conclusions](NIGHTSHIFT_PHASE2_VALIDATION.md), [original-evidence report](nightshift/results/phase2/REPORT.md) and [expanded-evidence report](nightshift/results/phase2-expanded/REPORT.md).
+
+Reproduce phase 2 separately; each study overwrites its own saved outputs and takes several minutes:
+
+```powershell
+.\.venv\Scripts\python.exe -m nightshift.engine.cli validate --dataset original
+.\.venv\Scripts\python.exe -m nightshift.engine.cli validate --dataset expanded
+.\.venv\Scripts\python.exe -m nightshift.engine.cli phase2-contracts
+```
 
 Refresh public feeds explicitly, with network access:
 

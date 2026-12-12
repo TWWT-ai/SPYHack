@@ -1,0 +1,12 @@
+{
+  "original_count": 9,
+  "additional_count": 5,
+  "total_count": 14,
+  "kev_listed": 9,
+  "not_listed_in_snapshot": 5,
+  "minimum_epss": 0.00114,
+  "maximum_epss": 0.99999,
+  "minimum_cvss": 4.8,
+  "maximum_cvss": 10.0,
+  "note": "Original nine processed records retained exactly. Supplemental records have their own new public source provenance. Not listed in KEV does not mean unexploited. Purposive sample, not representative."
+}
