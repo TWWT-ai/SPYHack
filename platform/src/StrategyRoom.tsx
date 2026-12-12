@@ -61,7 +61,7 @@ export function StrategyRoom() {
   const pending = engineers !== applied.engineers || aversion !== applied.risk_aversion;
   const end = new Date(Date.parse(applied.start) + applied.horizon_minutes * 60000).toISOString();
   const v = plan.validation;
-  const scenarios = (Object.keys(SCENARIO_NAME) as Scenario[]).filter((s) => plan.trajectory[s]);
+  const scenarios = applied.scenarios.filter((s) => plan.trajectory[s]);
 
   return (
     <div className="strategy-view">
@@ -82,15 +82,16 @@ export function StrategyRoom() {
           <div>
             <h3>{METHOD_NAME[method]} plan</h3>
             <p>{dateTime(applied.start)} to {dateTime(end)}, all times UTC. {crew(applied.engineers)}.</p>
+            {plan.solver_status && <p className="fine">Backend status: {plan.solver_status}. Capacity checks apply to declared synthetic constraints.</p>}
           </div>
           <dl className="verdicts">
             <div>
               <dt>Plan completion</dt>
-              <dd><Stamp tone={plan.status === "complete" ? "good" : plan.status === "partial" ? "wait" : "bad"}>{plan.status === "infeasible" ? "Infeasible" : `${plan.jobs.length} of ${total} scheduled`}</Stamp></dd>
+              <dd><Stamp tone={plan.status === "complete" ? "good" : plan.status === "partial" || plan.status === "unknown" ? "wait" : "bad"}>{plan.status === "unknown" ? "Unknown" : plan.status === "infeasible" ? "Infeasible" : `${plan.jobs.length} of ${total} scheduled`}</Stamp></dd>
             </div>
             <div>
               <dt>Service availability</dt>
-              <dd><Stamp tone={!v ? "wait" : v.passed ? "good" : "bad"}>{!v ? "Not checked" : v.passed ? "Check passed" : "Check failed"}</Stamp></dd>
+              <dd><Stamp tone={!v || plan.status === "unknown" || plan.status === "infeasible" ? "wait" : v.passed ? "good" : "bad"}>{plan.status === "unknown" || plan.status === "infeasible" ? "No actionable schedule" : !v ? "Not checked" : v.passed ? "Check passed" : "Check failed"}</Stamp></dd>
             </div>
           </dl>
         </div>
@@ -138,7 +139,7 @@ export function StrategyRoom() {
             <p>Choose a job on the board to read its record. Until then, this is how the {METHOD_NAME[method]} plan treats each service.</p>
             {v ? (
               <table>
-                <thead><tr><th scope="col">Service</th><th scope="col">Needs</th><th scope="col">Lowest</th><th scope="col">At</th></tr></thead>
+                <thead><tr><th scope="col">Service</th><th scope="col">Needs (capacity units)</th><th scope="col">Lowest</th><th scope="col">At</th></tr></thead>
                 <tbody>{v.services.map((s) => (
                   <tr key={s.service_id}><th scope="row">{s.service_id}</th><td>{s.required_capacity}</td>
                     <td className={s.lowest_available < s.required_capacity ? "mark" : ""}>{s.lowest_available}</td>
@@ -153,14 +154,14 @@ export function StrategyRoom() {
 
       <Panel seed={17} className="plot" label="Risk over the shift">
         <h3>How much risk is left</h3>
-        <Plates name="scenario" legend="Inspect uncertainty" value={scenario} onChange={(s) => set({ scenario: s })} options={scenarios.map((s) => [s, SCENARIO_NAME[s]])} />
+        <Plates name="scenario" legend="Inspect uncertainty" value={scenario} onChange={(s: Scenario) => set({ scenario: s })} options={scenarios.map((s) => [s, SCENARIO_NAME[s] ?? s])} />
         <p className="fine">This shows the same schedule under different assumptions. It doesn't recalculate the plan.</p>
         <RiskChart plan={plan} other={other} scenario={scenario} />
       </Panel>
 
       <Panel seed={21} className="ledger" label="Method comparison">
         <h3>Same night, different methods</h3>
-        <p>Every method gets the same gateways, {crew(applied.engineers)}, windows and evidence. Scenario: {SCENARIO_NAME[scenario]}.</p>
+        <p>Every method gets the same gateways, {crew(applied.engineers)}, windows and evidence. Scenario: {SCENARIO_NAME[scenario] ?? scenario}.</p>
         <div className="scroll">
           <table>
             <thead><tr><th scope="col">Method</th><th scope="col">Exposure over the shift (index-hours)</th><th scope="col">Risk left at the end</th><th scope="col">Done</th><th scope="col">Deferred</th><th scope="col">Services</th></tr></thead>

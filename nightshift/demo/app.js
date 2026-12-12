@@ -8,7 +8,10 @@
     view: "expected",
     evidenceDataset: "original",
     studyCaseId: null,
+    mode: "live",
   };
+  if (new URLSearchParams(location.search).has("embed"))
+    document.body.classList.add("embedded");
   const labels = {
     cvss: "CVSS-first",
     epss: "EPSS-first",
@@ -68,6 +71,94 @@
           : body.detail || `Request failed (${response.status})`,
       );
     return body;
+  }
+  function publishSelection() {
+    if (window.parent === window || !state.response) return;
+    window.parent.postMessage(
+      {
+        type: "nightshift:engine-selection",
+        response: state.response,
+        vulnerabilities: state.vulnerabilities,
+        method: "nightshift",
+        scenario: "nominal",
+        source: state.mode,
+      },
+      location.origin,
+    );
+  }
+  function showSource() {
+    const saved = state.mode === "saved";
+    $("result-source").className = `result-source${saved ? " saved" : ""}`;
+    $("result-source").textContent = saved
+      ? `Saved computed replay · ${state.response.generated_at}. These are genuine engine outputs. Live recalculation needs the local Python engine.`
+      : `Engine-computed schedule · ${state.response.generated_at}. Cached public evidence; synthetic hospital, capacity and staffing assumptions.`;
+    $("run").disabled = saved;
+    $("cf-run").disabled = saved;
+  }
+  function syncControls() {
+    const request = state.response.request;
+    $("case").value = request.inventory_id;
+    $("dataset").value = request.evidence_dataset || "original";
+    $("engineers").value = request.engineers;
+    $("horizon").value = request.horizon_slots;
+    $("aversion").value = request.risk_aversion;
+    $("aversion-value").textContent = Number(request.risk_aversion).toFixed(2);
+    state.evidenceDataset = request.evidence_dataset || "original";
+    state.studyCaseId = request.study_case_id || null;
+  }
+  function renderEstate() {
+    const inventory = state.response.inventory;
+    const height = Math.max(320, inventory.gateways.length * 43 + 45);
+    const y = new Map(inventory.gateways.map((g, i) => [g.id, 35 + i * 43]));
+    const sy = new Map(
+      inventory.services.map((s, i) => [
+        s.id,
+        40 + (i * (height - 90)) / Math.max(1, inventory.services.length - 1),
+      ]),
+    );
+    const edges = inventory.services
+      .flatMap((s) =>
+        s.gateway_ids.map(
+          (id) =>
+            `<path class="graph-edge" d="M310 ${y.get(id)} C430 ${y.get(id)},430 ${sy.get(s.id)},550 ${sy.get(s.id)}"/>`,
+        ),
+      )
+      .join("");
+    $("dependency-graph").innerHTML =
+      `<div class="graph-scroll"><svg viewBox="0 0 900 ${height}" role="img" aria-labelledby="estate-title estate-note"><title>Actual gateway-to-service dependencies in the fictional inventory</title>${edges}${inventory.gateways.map((g) => `<g class="graph-gateway" tabindex="0" role="button" data-gateway="${esc(g.id)}" aria-label="Inspect ${esc(g.name)}"><rect class="graph-node" x="5" y="${y.get(g.id) - 17}" width="305" height="34" rx="3"/><text x="16" y="${y.get(g.id) + 4}">${esc(g.name)} · ${g.capacity} capacity</text></g>`).join("")}${inventory.services.map((s) => `<g><rect class="graph-service" x="550" y="${sy.get(s.id) - 20}" width="345" height="40" rx="3"/><text x="561" y="${sy.get(s.id) - 2}">${esc(s.name)}</text><text x="561" y="${sy.get(s.id) + 13}">Requires ${s.minimum_capacity} synthetic capacity units</text></g>`).join("")}</svg></div><details><summary>Read the exact dependency list</summary><table><thead><tr><th>Service</th><th>Supporting gateways</th><th>Minimum capacity</th></tr></thead><tbody>${inventory.services.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.gateway_ids.map(esc).join(", ")}</td><td>${s.minimum_capacity}</td></tr>`).join("")}</tbody></table></details>`;
+    $("dependency-graph")
+      .querySelectorAll("[data-gateway]")
+      .forEach((node) => {
+        const select = () => selectEvidence(node.dataset.gateway);
+        node.addEventListener("click", select);
+        node.addEventListener("keydown", (event) => {
+          if (["Enter", " "].includes(event.key)) {
+            event.preventDefault();
+            select();
+          }
+        });
+      });
+  }
+  async function loadStudies() {
+    try {
+      const studies = await Promise.all(
+        ["phase2", "phase2-expanded"].map(async (name) => {
+          const response = await fetch(`/exports/${name}/study.json`);
+          if (!response.ok) throw new Error("Saved study exports unavailable");
+          const data = await response.json();
+          if (!data.summary?.paired_effects)
+            throw new Error("Saved study has an unexpected format");
+          return data;
+        }),
+      );
+      const original = studies[0].summary,
+        expanded = studies[1].summary;
+      $("research-results").innerHTML =
+        `<div class="research-summary"><p><strong>Dependency-aware scheduling is the main contribution.</strong> Worst-case risk aversion added a small, conditional benefit over expected-risk optimisation. All losses remain in the exported results.</p><div class="research-counts"><span><strong>${number(original.frozen_schedule_count + expanded.frozen_schedule_count, 0)}</strong>frozen schedules</span><span><strong>${number(original.heldout_world_count + expanded.heldout_world_count, 0)}</strong>synthetic held-out worlds</span><span><strong>${number(original.evaluation_row_count + expanded.evaluation_row_count, 0)}</strong>correlated policy/world evaluations</span></div><div class="table-wrap"><table><caption>Expanded evidence study: 54 configurations, lower exposure favours NIGHTSHIFT</caption><thead><tr><th>Comparator</th><th>Mean paired exposure reduction</th><th>Wins / ties / losses</th></tr></thead><tbody>${expanded.paired_effects.map((row) => `<tr><td>${esc(labels[row.comparator])}</td><td>${number(row.mean_paired_exposure_reduction_pct, 4)}%</td><td>${row.wins} / ${row.ties} / ${row.losses}</td></tr>`).join("")}</tbody></table></div><p>${number(original.availability_violations + expanded.availability_violations)} violations of the specified capacity constraints across both studies. These correlated synthetic evaluations are not independent population samples and do not measure actual NHS risk reduction. The 95th percentile and maximum describe finite simulated worlds.</p><figure><img src="/exports/phase2-expanded/paired-baselines.svg" alt="Distribution of paired exposure reductions across all 54 expanded-study configurations. Exact means and win/tie/loss counts appear in the table above." loading="lazy"/><figcaption>All configurations, including losses. Positive reduction favours NIGHTSHIFT.</figcaption></figure><p><a href="/exports/phase2-expanded/REPORT.md">Expanded study report</a> · <a href="/exports/phase2-expanded/heldout.csv">Full per-world CSV</a> · <a href="/exports/phase2/REPORT.md">Original evidence study</a> · <a href="/#/research" target="_top">Explore the separate 25-CVE Research Centre</a></p></div>`;
+    } catch (error) {
+      $("research-results").innerHTML =
+        `<p class="empty">${esc(error.message)}. The current maintenance result remains available.</p>`;
+    }
   }
   function selectEvidence(id) {
     $("search").value = "";
@@ -295,6 +386,7 @@
     renderTimeline();
     renderAudit();
     renderEvidence();
+    renderEstate();
     const unique = new Map(response.sources.map((s) => [s.url, s]));
     $("sources").innerHTML = [...unique.values()]
       .map(
@@ -315,6 +407,8 @@
       response.inventory.gateways[0].id;
     $("cf-gateway").disabled = false;
     $("cf-run").disabled = false;
+    $("counterfactual-result").textContent =
+      "Test an alternative to this schedule. Results will show feasibility, exposure changes and moved updates.";
     const certificate = response.result.certificate;
     $("certificate").innerHTML = certificate
       ? `<p>Planning objective: ${esc(certificate.objective_type)}. Integer-model incumbent and bound below use the same objective and units.</p><div class="table-wrap"><table><thead><tr><th>Certificate quantity</th><th>Value</th></tr></thead><tbody><tr><td>Integer incumbent</td><td>${esc(certificate.integer_incumbent)}</td></tr><tr><td>Integer best bound</td><td>${esc(certificate.integer_best_bound)}</td></tr><tr><td>Integer relative gap</td><td>${number(certificate.integer_relative_gap * 100)}%</td></tr><tr><td>Rounded primary objective / bound (index-hours)</td><td>${number(certificate.primary_index_hours, 6)} / ${number(certificate.primary_bound_index_hours, 6)}</td></tr><tr><td>Unrounded common evaluation objective</td><td>${number(response.result.metrics.objective, 6)}</td></tr></tbody></table></div><p>${esc(certificate.note)}</p>`
@@ -342,28 +436,33 @@
         evidence_dataset: $("dataset").value,
         study_case_id: state.studyCaseId,
       };
+      let nextVulnerabilities = state.vulnerabilities;
       if (state.evidenceDataset !== request.evidence_dataset) {
         const records = await api(
           `vulnerabilities?dataset=${request.evidence_dataset}`,
         );
-        state.vulnerabilities = records.vulnerabilities;
-        state.evidenceDataset = request.evidence_dataset;
-        $("data-count").textContent =
-          `${records.vulnerabilities.length} curated CVEs`;
+        nextVulnerabilities = records.vulnerabilities;
       }
       state.response = await api("optimise", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(request),
       });
+      state.vulnerabilities = nextVulnerabilities;
+      state.evidenceDataset = request.evidence_dataset;
+      state.mode = "live";
+      $("data-count").textContent =
+        `${state.vulnerabilities.length} curated CVEs`;
       render();
+      showSource();
+      publishSelection();
       const result = state.response.result;
       $("run-status").textContent =
         `${result.status === "complete" ? "Complete schedule" : result.status === "partial" ? "Partial schedule" : "Initial state infeasible"} / ${result.solver_status}`;
       $("run-status").className =
         `status${result.status === "partial" ? " warning" : result.status === "infeasible" ? " error" : ""}`;
       $("run-detail").textContent =
-        `${request.engineers} engineers · ${request.horizon_slots / 2} hours · ${number(result.runtime_seconds, 3)}s solver · integer-model gap ${result.optimality_gap == null ? "unavailable" : number(result.optimality_gap * 100) + "%"}`;
+        `${request.engineers} engineers · ${(request.horizon_slots * request.slot_minutes) / 60} hours · ${number(result.runtime_seconds, 3)}s solver · integer-model gap ${result.optimality_gap == null ? "unavailable" : number(result.optimality_gap * 100) + "%"}`;
       $("export").disabled = false;
       $("connection").textContent = "Offline intelligence cache ready";
       $("live").textContent =
@@ -418,10 +517,13 @@
       if (!result.comparison.alternative_feasible) {
         $("counterfactual-result").textContent =
           `Alternative status: ${result.alternative.status} (${result.alternative.solver_status}). No exposure improvement is claimed for an infeasible or unknown alternative.`;
+      } else if (!result.comparison.deltas) {
+        $("counterfactual-result").textContent =
+          "The alternative is feasible, but the reference has no feasible result for an exposure comparison. Inspect both solver statuses through the API.";
       } else {
         const change = result.comparison.deltas;
         $("counterfactual-result").innerHTML =
-          `<p><strong>Alternative is feasible.</strong> Common-objective change: ${number(change.objective, 4)} index-hours; expected exposure change: ${number(change.cumulative_risk, 4)}. Negative means lower exposure. ${result.comparison.changed_jobs.length} gateway intervals changed.</p><div class="table-wrap"><table><thead><tr><th>Gateway</th><th>Before slots</th><th>After slots</th></tr></thead><tbody>${result.comparison.changed_jobs.map((j) => `<tr><td>${esc(j.gateway_id)}</td><td>${j.before ? esc(j.before.join("–")) : "Deferred"}</td><td>${j.after ? esc(j.after.join("–")) : "Deferred"}</td></tr>`).join("")}</tbody></table></div><p>Solver: ${esc(result.alternative.solver_status)}. ${result.binding_constraints.alternative.engineering.length} tight engineering slots and ${result.binding_constraints.alternative.services.length} tight service-capacity rows. Tightness does not establish a unique cause. Both outcomes are evaluated using original risk aversion ${number(result.comparison.common_evaluation_risk_aversion)}.</p>`;
+          `<p><strong>Alternative is feasible.</strong> Common-objective change: ${number(change.objective, 4)} index-hours; expected exposure change: ${number(change.cumulative_risk, 4)}. Negative means lower exposure. ${result.comparison.changed_jobs.length} gateway intervals changed.</p><dl class="counterfactual-metrics"><div><dt>Expected exposure</dt><dd>${number(result.reference.metrics.cumulative_risk, 4)} → ${number(result.comparison.common_alternative_metrics.cumulative_risk, 4)} index-hours</dd></div><div><dt>Completed updates</dt><dd>${result.reference.metrics.completed_jobs} → ${result.alternative.metrics.completed_jobs}</dd></div><div><dt>Capacity violations</dt><dd>${result.reference.metrics.availability_violations} → ${result.alternative.metrics.availability_violations}</dd></div></dl><div class="table-wrap"><table><thead><tr><th>Gateway</th><th>Before slots</th><th>After slots</th></tr></thead><tbody>${result.comparison.changed_jobs.map((j) => `<tr><td>${esc(j.gateway_id)}</td><td>${j.before ? esc(j.before.join("–")) : "Deferred"}</td><td>${j.after ? esc(j.after.join("–")) : "Deferred"}</td></tr>`).join("")}</tbody></table></div><p>Solver: ${esc(result.alternative.solver_status)}. ${result.binding_constraints.alternative.engineering.length} tight engineering slots and ${result.binding_constraints.alternative.services.length} tight service-capacity rows. Tightness does not establish a unique cause. Both outcomes are evaluated using original risk aversion ${number(result.comparison.common_evaluation_risk_aversion)}.</p>`;
       }
     } catch (error) {
       $("counterfactual-result").textContent = error.message;
@@ -453,6 +555,9 @@
         "Selected for different nominal and robust decisions, without a held-out improvement criterion.";
       $("data-count").textContent = "9 curated CVEs";
       $("export").disabled = false;
+      state.mode = "live";
+      showSource();
+      publishSelection();
     } catch (error) {
       $("error").textContent = error.message;
       $("error").hidden = false;
@@ -483,18 +588,82 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   async function boot() {
-    const [summary, records] = await Promise.all([
-      api("summary"),
-      api("vulnerabilities"),
-    ]);
-    state.vulnerabilities = records.vulnerabilities;
-    $("data-count").textContent = `${summary.cached_cves} curated CVEs`;
-    $("score-date").textContent = summary.epss_dates.join(", ");
-    await run();
+    let inherited;
+    try {
+      if (window.parent !== window)
+        inherited = window.parent.NIGHTSHIFT?.getSelection?.();
+    } catch {
+      /* different origin */
+    }
+    if (inherited?.response?.result && inherited?.vulnerabilities?.length) {
+      state.response = inherited.response;
+      state.vulnerabilities = inherited.vulnerabilities;
+      state.mode = inherited.source;
+      syncControls();
+      render();
+      showSource();
+      publishSelection();
+      $("data-count").textContent =
+        `${state.vulnerabilities.length} curated CVEs`;
+      $("score-date").textContent = [
+        ...new Set(
+          state.vulnerabilities.map((v) => v.epss_date).filter(Boolean),
+        ),
+      ].join(", ");
+      $("run-status").textContent =
+        `Shared engine result / ${state.response.result.solver_status}`;
+      $("run-detail").textContent =
+        "NIGHTSHIFT recommendation; comparison selection is an overlay only.";
+      $("export").disabled = false;
+      $("metrics").setAttribute("aria-busy", "false");
+      return;
+    }
+    try {
+      const [summary, records] = await Promise.all([
+        api("summary"),
+        api("vulnerabilities"),
+      ]);
+      state.vulnerabilities = records.vulnerabilities;
+      $("data-count").textContent = `${summary.cached_cves} curated CVEs`;
+      $("score-date").textContent = summary.epss_dates.join(", ");
+      await run();
+      if (!state.response) throw new Error("The initial calculation failed");
+    } catch {
+      const response = await fetch("/integration/offline-default.json");
+      if (!response.ok)
+        throw new Error(
+          "Both the local engine and saved computed replay are unavailable",
+        );
+      const saved = await response.json();
+      if (!saved.response?.result || !saved.vulnerabilities?.length)
+        throw new Error("Saved replay has an unexpected format");
+      state.response = saved.response;
+      state.vulnerabilities = saved.vulnerabilities;
+      state.mode = "saved";
+      syncControls();
+      render();
+      showSource();
+      publishSelection();
+      $("data-count").textContent =
+        `${state.vulnerabilities.length} curated CVEs`;
+      $("score-date").textContent = [
+        ...new Set(
+          state.vulnerabilities.map((v) => v.epss_date).filter(Boolean),
+        ),
+      ].join(", ");
+      $("run-status").textContent = "Saved computed replay";
+      $("run-detail").textContent =
+        "Live optimisation and counterfactual controls require the Python engine.";
+      $("research-demo").disabled = true;
+      $("error").hidden = true;
+      $("export").disabled = false;
+      $("metrics").setAttribute("aria-busy", "false");
+    }
   }
   boot().catch((error) => {
     $("error").textContent =
       `Unable to load cached intelligence: ${error.message}. Start the local NIGHTSHIFT server and reload.`;
     $("error").hidden = false;
   });
+  loadStudies();
 })();

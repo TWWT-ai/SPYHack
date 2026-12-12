@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#17384b" />
-    <title>NIGHTSHIFT | Maintenance planning</title>
+    <title>NIGHTSHIFT | Operations Centre</title>
     <link rel="stylesheet" href="/demo/styles.css" />
     <script src="/demo/app.js" defer></script>
   </head>
@@ -121,8 +121,8 @@
       <main id="results">
         <div class="page-title">
           <div>
-            <p class="breadcrumb">Main challenge / Resilience engine</p>
-            <h1>A safer window for change.</h1>
+            <p class="breadcrumb">Main challenge / Hospital VPN maintenance</p>
+            <h1>Operations Centre</h1>
             <p class="subtitle" id="trust-name">
               Alder Vale Hospital Trust <span>Fictional infrastructure</span>
             </p>
@@ -130,8 +130,19 @@
           <button id="export" class="secondary" disabled>Export run ↓</button>
         </div>
         <p class="notice">
-          Research decision support. Risk is a model index, not a prediction of
-          hospital attacks.
+          Turn vulnerability intelligence into service-aware maintenance
+          decisions. The hospital is fictional. Exposure is a model index, not
+          an attack probability.
+        </p>
+        <nav class="section-nav" aria-label="Operations sections">
+          <a href="#estate">Hospital dependencies</a
+          ><a href="#schedule">Schedule</a>
+          <a href="#counterfactual">Test a decision</a
+          ><a href="#evidence">Gateway evidence</a>
+          <a href="#research">Experimental evidence</a>
+        </nav>
+        <p id="result-source" class="result-source">
+          Waiting for an engine result.
         </p>
         <div id="error" role="alert" hidden></div>
         <div id="live" class="sr-only" aria-live="polite"></div>
@@ -161,6 +172,22 @@
             <span>Service violations</span><strong id="violations">—</strong
             ><small id="validated">Independent capacity audit</small>
           </div>
+        </section>
+        <section
+          id="estate"
+          class="panel estate-panel"
+          aria-labelledby="estate-title"
+        >
+          <div class="panel-heading">
+            <div>
+              <h2 id="estate-title">The hospital behind the schedule</h2>
+              <p id="estate-note">
+                Gateways support shared services. An update removes gateway
+                capacity until completion.
+              </p>
+            </div>
+          </div>
+          <div id="dependency-graph" class="dependency-graph"></div>
         </section>
         <section class="panel chart-panel">
           <div class="panel-heading">
@@ -194,7 +221,7 @@
           </p>
         </section>
         <div class="planning-grid">
-          <section class="panel schedule-panel">
+          <section id="schedule" class="panel schedule-panel">
             <div class="panel-heading">
               <div>
                 <h2>Maintenance sequence</h2>
@@ -241,6 +268,7 @@
         </div>
         <section
           class="panel counterfactual-panel"
+          id="counterfactual"
           aria-labelledby="counterfactual-title"
         >
           <div class="panel-heading">
@@ -258,9 +286,7 @@
           <form id="counterfactual-form" class="counterfactual-form">
             <label
               >Alternative<select id="cf-action">
-                <option value="force_gateway">
-                  Schedule a deferred gateway
-                </option>
+                <option value="force_gateway">Require a gateway update</option>
                 <option value="complete_earlier">
                   Complete a gateway earlier
                 </option>
@@ -324,6 +350,24 @@
             <div id="certificate"></div>
           </details>
         </section>
+        <section
+          id="research"
+          class="panel research-panel"
+          aria-labelledby="research-title"
+        >
+          <div class="panel-heading">
+            <div>
+              <h2 id="research-title">Evidence behind the method</h2>
+              <p>
+                Saved held-out experiments, separate from the current
+                maintenance calculation.
+              </p>
+            </div>
+          </div>
+          <div id="research-results">
+            <p class="empty">Loading saved experimental results…</p>
+          </div>
+        </section>
         <section class="panel">
           <div class="panel-heading">
             <div>
@@ -365,7 +409,7 @@
           Human review before any operational decision. No hospital systems were
           scanned or modified.<a href="/exports/benchmark.csv"
             >Benchmark CSV ↗</a
-          ><a href="/exports/benchmark.svg">Experimental chart ↗</a>
+          ><a href="/exports/phase2-expanded/REPORT.md">Held-out report ↗</a>
         </footer>
       </main>
     </div>

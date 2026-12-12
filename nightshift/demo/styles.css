@@ -70,6 +70,114 @@
 body {
   margin: 0;
 }
+.embedded .masthead {
+  display: none;
+}
+.section-nav {
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.section-nav a {
+  font-size: 12px;
+  text-underline-offset: 4px;
+}
+.result-source {
+  padding: 10px 14px;
+  border-left: 3px solid var(--teal);
+  background: #e7f2f0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.result-source.saved {
+  border-color: var(--amber);
+  background: #faf1df;
+}
+.dependency-graph {
+  padding: 0 22px 20px;
+}
+.dependency-graph svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+}
+.dependency-graph .graph-scroll {
+  overflow-x: auto;
+}
+.dependency-graph .graph-edge {
+  fill: none;
+  stroke: #c1d1d9;
+  stroke-width: 1.5;
+}
+.dependency-graph .graph-node {
+  fill: #eef5f8;
+  stroke: #9db8c8;
+}
+.dependency-graph .graph-service {
+  fill: #e9f4ef;
+  stroke: #91b5a5;
+}
+.dependency-graph text {
+  fill: var(--ink);
+  font:
+    12px "Segoe UI",
+    sans-serif;
+}
+.dependency-graph .graph-gateway {
+  cursor: pointer;
+}
+.dependency-graph .graph-gateway:focus .graph-node {
+  stroke: var(--teal);
+  stroke-width: 3;
+}
+.dependency-graph summary {
+  margin-top: 14px;
+  cursor: pointer;
+}
+.research-summary {
+  padding: 0 22px 22px;
+  line-height: 1.8;
+}
+.research-summary .research-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 10px 0 20px;
+}
+.research-counts strong {
+  display: block;
+  font-size: 23px;
+  color: var(--ink);
+}
+.research-summary figure {
+  margin: 20px 0;
+}
+.research-summary img {
+  width: 100%;
+  height: auto;
+}
+.research-summary figcaption {
+  font-size: 12px;
+  color: var(--muted);
+}
+.counterfactual-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.counterfactual-metrics dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+.counterfactual-metrics dd {
+  margin: 5px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+section[id] {
+  scroll-margin-top: 20px;
+}
 button,
 input,
 select {

@@ -1,6 +1,6 @@
 # NIGHTSHIFT
 
-Uncertainty-aware maintenance scheduling for **fictional hospital VPN gateways**. Main-track SpyHack prototype targeting [NCSC AI7](https://www.ncsc.gov.uk/collection/problem-book/ai-cyber/ai7-data-driven-methods-improve-national-resilience).
+Clinical-service-aware cyber intelligence and maintenance decisions for **fictional hospital VPN gateways**. Main-track SpyHack prototype targeting [NCSC AI7](https://www.ncsc.gov.uk/collection/problem-book/ai-cyber/ai7-data-driven-methods-improve-national-resilience), with integrated intelligence, research and operations views.
 
 The engine combines cached public CVSS, EPSS and KEV observations with a synthetic dependency graph. OR-Tools CP-SAT chooses bundled gateway update times while preserving service capacity, permitted windows and engineering limits. A separate validator reconstructs every returned schedule. No devices are scanned or modified.
 
@@ -15,14 +15,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m nightshift.engine.cli serve
 ```
 
-Open **http://127.0.0.1:8000** for the diagnostic demo and **http://127.0.0.1:8000/docs** for the integration API. No network connection or API keys are needed after dependency installation. On macOS/Linux replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
+Open **http://127.0.0.1:8000** for the integrated application and **http://127.0.0.1:8000/docs** for the integration API. No network connection or API keys are needed after dependency installation. On macOS/Linux replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
+
+The root now opens the integrated NIGHTSHIFT application: bunker, Command Room, Intelligence Archive, Tactical Map, Strategy Room, Research Centre, Operations and Briefing Office. **http://127.0.0.1:8000/operations** opens the standalone Operations Centre directly. Built frontend assets are included; Node is needed only to edit/rebuild them. For a backend-free saved replay, run `node server.cjs` and open **http://127.0.0.1:4173**. Replay mode is explicitly labelled and cannot calculate arbitrary alternatives.
 
 For a fresh dependency resolution instead of the verified lock: `python -m pip install -e ".[test]"`.
 
 ## Demonstrate
 
-1. Load the fictional Alder Vale Hospital Trust. The first calculation starts automatically.
-2. Compare NIGHTSHIFT with CVSS-first, EPSS-first, KEV-first, seeded random and nominal-only optimisation.
+1. Open Command Room for the fictional Alder Vale Hospital Trust. Its initial expanded-evidence calculation starts automatically.
+2. Open Operations to compare NIGHTSHIFT with CVSS-first, EPSS-first, KEV-first, seeded random and the stronger optimisation baselines.
 3. Inspect actual maintenance intervals, remaining risk and independently checked service capacity.
 4. Change engineers, risk aversion or operating conditions and calculate again. Missing-intelligence cases expose the uncertainty assumptions.
 5. Select a gateway for its evidence, missing fields and deferral reason. Export the complete run as JSON.
@@ -40,7 +42,11 @@ Risk is an **uncalibrated model index**, not a hospital attack probability. An o
 - [Synthetic inventory](nightshift/datasets/synthetic/demo.json); topology and CVE applicability are fictional assumptions.
 - [Benchmark CSV](nightshift/results/benchmark.csv), [JSON](nightshift/results/benchmark.json), and full schedules in `nightshift/results/benchmark-schedules.json.gz` (gzip-compressed JSON).
 
-The main-track work lives in `nightshift/engine`, `contracts`, `datasets`, `results`, and `docs`. `nightshift/demo` is a small standalone diagnostic view. Teammate `platform/` and `research/` areas have not been created or overwritten. CORS allows common local frontend origins; set `NIGHTSHIFT_CORS_ORIGINS` to a comma-separated allowlist for others.
+The main-track work lives in `nightshift/engine`, `contracts`, `datasets`, `results`, and `docs`. `nightshift/demo` is the standalone Operations view. The teammate React components live in `platform/`, the shell in root frontend files, and the new catalogue investigation in `nightshift/research/`. CORS allows common local frontend origins; set `NIGHTSHIFT_CORS_ORIGINS` to a comma-separated allowlist for others.
+
+**Final integration:** Developer A (`origin/codex/dev-a`) and Developer B (`origin/side1`) are merged locally with engine adapters and a shared selected-plan bridge. The Research Centre analyses the teammate's separate 25-CVE catalogue; it does not replace the scheduler's 9/14-CVE snapshots. Read [final integration and running instructions](NIGHTSHIFT_COMPETITION_READINESS.md), [main submission](nightshift/docs/MAIN_CHALLENGE_SUBMISSION.md), [side-challenge drafts](nightshift/docs/SIDE_CHALLENGE_SUBMISSIONS.md), and [three-minute demo](nightshift/docs/THREE_MINUTE_DEMO.md).
+
+To rebuild after frontend edits, run `npm.cmd ci --ignore-scripts`, `npm.cmd --prefix platform ci --ignore-scripts`, then `npm.cmd run build:app`. To refresh only genuine offline engine replays: `.\.venv\Scripts\python.exe scripts/capture_integration.py`, then rebuild. These commands do not refresh public feeds or rerun the research studies.
 
 ## Verify and reproduce
 

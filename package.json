@@ -1,6 +1,14 @@
 {
   "name": "nightshift-diagnostic-tests",
   "private": true,
-  "scripts": { "test:ui": "node --test nightshift/demo/tests/*.test.cjs" },
-  "devDependencies": { "jsdom": "^27.0.1" }
+  "type": "module",
+  "scripts": {
+    "test:ui": "node --test nightshift/demo/tests/*.test.cjs",
+    "test:command": "node --test test/*.test.js",
+    "test:research": "node --test nightshift/research/tests/*.test.cjs",
+    "build:app": "node scripts/build-app.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.1"
+  }
 }

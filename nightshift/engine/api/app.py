@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -133,8 +133,34 @@ def summary():
 
 @app.get("/", include_in_schema=False)
 def index():
+    integrated = ROOT / "web" / "command" / "index.html"
+    if integrated.exists():
+        return FileResponse(integrated)
     return FileResponse(ROOT / "demo" / "index.html")
+
+
+@app.get("/operations", include_in_schema=False)
+def operations():
+    return FileResponse(ROOT / "demo" / "index.html")
+
+
+@app.get("/research-centre", include_in_schema=False)
+def research_centre():
+    return FileResponse(ROOT / "research" / "index.html")
+
+
+@app.get("/app.js", include_in_schema=False)
+@app.get("/styles.css", include_in_schema=False)
+@app.get("/command-adapter.js", include_in_schema=False)
+def command_asset(request: Request):
+    path = ROOT / "web" / "command" / Path(request.url.path).name
+    if not path.exists():
+        raise HTTPException(404, "Build the integrated interface with npm run build:app")
+    return FileResponse(path)
 
 
 app.mount("/demo", StaticFiles(directory=ROOT / "demo", check_dir=False), name="demo")
 app.mount("/exports", StaticFiles(directory=ROOT / "results", check_dir=False), name="exports")
+app.mount("/platform", StaticFiles(directory=ROOT / "web" / "platform", html=True, check_dir=False), name="platform")
+app.mount("/integration", StaticFiles(directory=ROOT / "web" / "integration", check_dir=False), name="integration")
+app.mount("/research-assets", StaticFiles(directory=ROOT / "research", check_dir=False), name="research-assets")

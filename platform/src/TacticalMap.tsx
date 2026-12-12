@@ -16,9 +16,9 @@ function onFence(angle: number, rx: number, ry: number) {
 
 // Display bands only. The team has not agreed what counts as "high", so they carry numbers, not names.
 export const BANDS = [
-  { max: 25, fill: "#E6BFA3", ink: "#23231C" },
-  { max: 50, fill: "#D18A6C", ink: "#23231C" },
-  { max: 75, fill: "#A9472F", ink: "#F3EBD3" },
+  { max: 2, fill: "#E6BFA3", ink: "#23231C" },
+  { max: 4, fill: "#D18A6C", ink: "#23231C" },
+  { max: 6, fill: "#A9472F", ink: "#F3EBD3" },
   { max: Infinity, fill: "#6E1F13", ink: "#F3EBD3" },
 ];
 const band = (n: number) => BANDS.find((b) => n < b.max)!;
@@ -81,7 +81,7 @@ export function TacticalMap() {
             <path d="M430 318h14v12h-14z M456 318h14v12h-14z M530 318h14v12h-14z M556 318h14v12h-14z M430 360h14v12h-14z M456 360h14v12h-14z M530 360h14v12h-14z M556 360h14v12h-14z M488 372h24v23h-24z" />
             <path className="cross" d="M494 314h12v11h11v12h-11v11h-12v-11h-11v-12h11z" />
           </g>
-          <text className="block-name" x="500" y="421" textAnchor="middle">NORTHMOOR HOSPITAL (FICTIONAL)</text>
+          <text className="block-name" x="500" y="421" textAnchor="middle">{inv.name ?? "Fictional hospital"}</text>
 
           <g>
             {inv.dependencies.map((e) => {
@@ -99,7 +99,7 @@ export function TacticalMap() {
             return (
               <g key={s.id} transform={`translate(${p.x} ${p.y})`} className={`service ${dim(s.id)} ${lit.has(s.id) ? "on" : ""}`}
                 {...press(() => set({ service: service === s.id ? null : s.id, gateway: null }))} aria-pressed={service === s.id}
-                aria-label={`${s.name}. Needs ${s.required_capacity} sessions. ${c ? `Lowest in this plan is ${c.lowest_available}.` : "Not checked."}`}>
+                aria-label={`${s.name}. Needs ${s.required_capacity} synthetic capacity units. ${c ? `Lowest in this plan is ${c.lowest_available}.` : "Not checked."}`}>
                 <rect className="hit" x="-62" y="-42" width="124" height="92" />
                 <g filter="url(#rough)"><path className="hut" d="M-44 -18L0 -38L44 -18V20H-44z M-50 -16L0 -39L50 -16" /></g>
                 <path className="symbol" d={symbol(`${s.id}`)} transform="translate(0 2)" />
@@ -118,10 +118,10 @@ export function TacticalMap() {
                 aria-label={`${a.id}, ${a.product_family}. Risk index ${num(r)}.`}>
                 <rect className="hit" x="-36" y="-34" width="72" height="72" />
                 <path className="flag" d="M-28 -28L27 -30L29 4L-27 6Z" fill={b?.fill ?? "#B9AE8B"} />
-                <text className="value" y="-5" textAnchor="middle" style={{ fill: b?.ink ?? "#23231C" }}>{r === undefined ? "?" : Math.round(r)}</text>
+                <text className="value" y="-5" textAnchor="middle" style={{ fill: b?.ink ?? "#23231C" }}>{r === undefined ? "?" : num(r)}</text>
                 <path className="barrier" d="M-27 11H27" />
                 <rect className="label-bg" x="-28" y="16" width="56" height="18" />
-                <text className="name" y="30" textAnchor="middle">{a.id}</text>
+                <text className="name" y="30" textAnchor="middle">{a.name ?? a.id}</text>
               </g>
             );
           })}
@@ -132,11 +132,11 @@ export function TacticalMap() {
         <div className="legend">
           <span><b>Flag: risk index</b></span>
           {BANDS.map((b, i) => (
-            <span key={b.max}><i style={{ background: b.fill }} />{i === BANDS.length - 1 ? "75 and over" : `${i ? BANDS[i - 1].max : 0} to ${b.max - 1}`}</span>
+            <span key={b.max}><i style={{ background: b.fill }} />{i === BANDS.length - 1 ? "6 and over" : `${i ? BANDS[i - 1].max : 0} to under ${b.max}`}</span>
           ))}
-          <span><b>Building: lowest sessions available in the {METHOD_NAME[method]} plan, of those needed.</b> ✓ enough, ✕ too few</span>
+          <span><b>Building: lowest synthetic capacity units available in the {METHOD_NAME[method]} plan, of those needed.</b> ✓ enough, ✕ too few</span>
         </div>
-        <p className="fine">The colour bands are for display only. The team hasn't agreed ratings such as "high". The risk index doesn't predict the chance of an attack.</p>
+        <p className="fine">The 0/2/4/6+ colour bands display the backend's risk index only, not validated severity classes. Capacity units are synthetic, not measured sessions. The risk index does not predict the chance of an attack.</p>
       </Panel>
 
       <Panel seed={8} className="dossier" label="Selected record">
@@ -148,14 +148,14 @@ export function TacticalMap() {
             <h4>Capacity in the {METHOD_NAME[method]} plan</h4>
             {check ? (
               <>
-                <p>It needs <b>{check.required_capacity} sessions</b> at all times. The lowest point is <b>{check.lowest_available}</b>, from {dateTime(check.lowest_at)} UTC.</p>
+                <p>It needs <b>{check.required_capacity} synthetic capacity units</b> at all times. The lowest point is <b>{check.lowest_available}</b>, from {dateTime(check.lowest_at)} UTC.</p>
                 <p>{check.lowest_available >= check.required_capacity ? "The requirement is met all shift." : <b className="mark">The requirement is not met.</b>}</p>
               </>
-            ) : <p>It needs {chosen.required_capacity} sessions. The backend hasn't checked this plan.</p>}
+            ) : <p>It needs {chosen.required_capacity} synthetic capacity units. The backend hasn't checked this plan.</p>}
             <h4>Gateways that support it</h4>
             <ul>
               {inv.dependencies.filter((d) => d.service === chosen.id).map((d) => (
-                <li key={d.gateway}><button className="link-button" onClick={() => set({ gateway: d.gateway, service: null })}>{d.gateway}</button> carries {inv.assets.find((a) => a.id === d.gateway)?.capacity} sessions</li>
+                <li key={d.gateway}><button className="link-button" onClick={() => set({ gateway: d.gateway, service: null })}>{d.gateway}</button> contributes {inv.assets.find((a) => a.id === d.gateway)?.capacity} synthetic capacity units</li>
               ))}
             </ul>
             <p className="fine">Several gateways can still fall short if their combined capacity is below what the service needs.</p>

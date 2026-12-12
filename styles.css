@@ -20,3 +20,10 @@ body:before{background-image:none}
 .bunker-art:after{background:none}
 .map-grid{background:#b5b38e;border:1px solid #68735a;box-shadow:inset 25px 0 #b4b38d,inset -25px 0 #b4b38d}
 .desk{background:#4e3b2a}
+.workspace{margin:22px 2% 40px;min-width:0}
+.workspace-context{margin:0 0 14px;font-size:12px;max-width:1050px}
+.workspace-context a{color:var(--amber);text-underline-offset:3px}
+.workspace-frame{display:block;width:100%;height:1200px;border:2px solid var(--line);background:var(--bg)}
+.missing-evidence{color:#f3c788!important;margin-top:5px}
+@media(max-width:700px){.workspace{margin:16px 0 24px}.workspace-context{padding:0 4%}.workspace-frame{height:1450px;border-left:0;border-right:0}}
+@media print{.workspace{display:none!important}}

@@ -10,7 +10,7 @@ function Flaw({ id, v }: { id: string; v?: Vulnerability }) {
       <th scope="row">{id}</th>
       <td>{v.cvss ? v.cvss.score.toFixed(1) : "Unknown"}</td>
       <td>{v.epss ? pct(v.epss.probability_30d) : "Unknown"}</td>
-      <td className={v.kev.listed ? "mark" : ""}>{v.kev.listed ? "Yes" : "Not listed"}</td>
+      <td className={v.kev.listed ? "mark" : ""}>{v.kev.listed == null ? "Unknown" : v.kev.listed ? "Yes" : "Not listed"}</td>
     </tr>
   );
 }
@@ -27,7 +27,8 @@ export function GatewayCard({ id, inv, res, method }: { id: string; inv: Invento
   return (
     <div className="card">
       <header>
-        <h3>{id}</h3>
+        <h3>{a.name ?? id}</h3>
+        <p>{id}</p>
         <p>{a.product_family}<br />{a.software_version}</p>
         <p className="index"><b>{num(risk?.risk_index)}</b> risk index</p>
       </header>
@@ -52,14 +53,17 @@ export function GatewayCard({ id, inv, res, method }: { id: string; inv: Invento
       <h4>Flaws</h4>
       <div className="scroll">
         <table>
-          <thead><tr><th scope="col">CVE</th><th scope="col">CVSS</th><th scope="col">EPSS</th><th scope="col">Exploited</th></tr></thead>
+          <thead><tr><th scope="col">CVE</th><th scope="col">CVSS</th><th scope="col">EPSS</th><th scope="col">CISA KEV</th></tr></thead>
           <tbody>{(job?.cve_ids ?? a.cve_ids).map((c) => <Flaw key={c} id={c} v={inv.vulnerabilities.find((v) => v.cve_id === c)} />)}</tbody>
         </table>
       </div>
 
       <h4>Services that depend on it</h4>
       <ul>{linked.map((s) => <li key={s}><b>{s}</b> {inv.services.find((x) => x.id === s)?.name}</li>)}</ul>
-      <p className="fine">Carries {a.capacity} sessions. Update takes {a.patch_minutes} minutes. Allowed from {dateTime(a.window.start)} to {dateTime(a.window.end)} UTC.</p>
+      <p className="fine">Contributes {a.capacity} synthetic capacity units. Update takes {a.patch_minutes} minutes. Initially available: {a.initially_available == null ? "not supplied" : a.initially_available ? "yes" : "no"}. Patch available: {a.patch_available == null ? "not supplied" : a.patch_available ? "yes" : "no"}{a.patch_available_at ? `; release ${dateTime(a.patch_available_at)} UTC` : ""}.</p>
+      <h4>Declared maintenance windows</h4>
+      <ul>{(a.windows ?? [a.window]).map((w, i) => <li key={i}>{span(w.start, w.end)} UTC</li>)}</ul>
+      {a.windows?.length === 0 && <p>No maintenance windows supplied.</p>}
     </div>
   );
 }

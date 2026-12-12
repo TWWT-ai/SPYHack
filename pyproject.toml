@@ -19,7 +19,7 @@ nightshift = "nightshift.engine.cli:main"
 include = ["nightshift*"]
 
 [tool.setuptools.package-data]
-nightshift = ["datasets/processed/*", "datasets/raw/*.json", "datasets/synthetic/*", "datasets/expanded/processed/*", "datasets/expanded/raw/*.json", "datasets/expanded/*.json", "datasets/expanded/*.md", "demo/*", "contracts/*.md", "contracts/examples/*", "contracts/examples/phase2/*", "contracts/schemas/*", "results/*", "results/phase2/*", "results/phase2-expanded/*", "docs/*"]
+nightshift = ["datasets/processed/*", "datasets/raw/*.json", "datasets/synthetic/*", "datasets/expanded/processed/*", "datasets/expanded/raw/*.json", "datasets/expanded/*.json", "datasets/expanded/*.md", "demo/*", "research/*.html", "research/*.js", "research/*.css", "web/command/*", "web/platform/*", "web/platform/assets/*", "web/platform/data/*", "web/integration/*", "web/demo/*", "web/research/*", "web/exports/phase2/*", "web/exports/phase2-expanded/*", "contracts/*.md", "contracts/examples/*", "contracts/examples/phase2/*", "contracts/schemas/*", "results/*", "results/phase2/*", "results/phase2-expanded/*", "docs/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["nightshift/engine/tests"]

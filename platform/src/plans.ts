@@ -5,6 +5,13 @@ export const METHOD_NAME: Record<Method, string> = {
   cvss_first: "CVSS-first",
   epss_first: "EPSS-first",
   kev_first: "KEV-first",
+  random: "Seeded random",
+  nominal: "Nominal optimiser",
+  nominal_greedy: "Nominal-risk greedy",
+  risk_per_duration: "Risk per duration",
+  expected: "Expected-risk optimiser",
+  no_clinical: "Without clinical weighting",
+  no_kev: "Without KEV",
 };
 
 export const SCENARIO_NAME: Record<Scenario, string> = {
@@ -15,7 +22,11 @@ export const SCENARIO_NAME: Record<Scenario, string> = {
 
 /** The top-level plan belongs to NIGHTSHIFT; every other method lives in comparisons. */
 export const allPlans = (r: OptimiseResponse): Plan[] => [r, ...r.comparisons.filter((c) => c.method !== r.method)];
-export const planFor = (r: OptimiseResponse, m: Method): Plan => allPlans(r).find((p) => p.method === m) ?? r;
+export const planFor = (r: OptimiseResponse, m: Method): Plan => {
+  const plan = allPlans(r).find((p) => p.method === m);
+  if (!plan) throw new Error(`The engine response contains no ${m} plan.`);
+  return plan;
+};
 
 export interface PlanChange {
   moved: { gateway_id: string; from: string; to: string }[];
@@ -45,4 +56,4 @@ export const dateTime = (iso: string) => `${date(iso)}, ${time(iso)}`;
 /** Keeps the date on both ends when a job crosses midnight. */
 export const span = (a: string, b: string) =>
   date(a) === date(b) ? `${date(a)}, ${time(a)} to ${time(b)}` : `${dateTime(a)} to ${dateTime(b)}`;
-export const num = (n: number | undefined) => (n === undefined ? "Not supplied" : n.toLocaleString("en-GB", { maximumFractionDigits: 1 }));
+export const num = (n: number | undefined) => (n === undefined ? "Not supplied" : n.toLocaleString("en-GB", { maximumFractionDigits: 3 }));

@@ -1,5 +1,7 @@
 # NIGHTSHIFT phase 2: implementation and research handoff
 
+> Subsequent integration is documented in [NIGHTSHIFT_COMPETITION_READINESS.md](NIGHTSHIFT_COMPETITION_READINESS.md). This file retains the phase 2 research snapshot and its original verification counts.
+
 Completed locally on `main-challenge`, 12 December 2026. This supplements [the original handoff](NIGHTSHIFT_IMPLEMENTATION_HANDOFF.md); its original 378-row benchmark remains unchanged.
 
 ## Conclusion for the team and judges

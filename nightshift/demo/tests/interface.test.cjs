@@ -26,7 +26,7 @@ async function until(predicate) {
   }
   throw new Error("DOM update did not complete");
 }
-async function boot() {
+async function boot({ offline = false } = {}) {
   const errors = [],
     calls = [],
     virtualConsole = new VirtualConsole();
@@ -43,6 +43,34 @@ async function boot() {
   window.fetch = async (url, options) => {
     const request = options?.body && JSON.parse(options.body);
     calls.push({ url, request });
+    if (url.includes("/api/") && offline)
+      throw new TypeError("Local engine unavailable");
+    if (url.endsWith("/study.json")) {
+      const study = url.includes("phase2-expanded")
+        ? "phase2-expanded"
+        : "phase2";
+      return {
+        ok: true,
+        json: async () =>
+          JSON.parse(
+            fs.readFileSync(
+              path.join(root, "results", study, "study.json"),
+              "utf8",
+            ),
+          ),
+      };
+    }
+    if (url.endsWith("offline-default.json"))
+      return {
+        ok: true,
+        json: async () =>
+          JSON.parse(
+            fs.readFileSync(
+              path.join(root, "../integration/offline-default.json"),
+              "utf8",
+            ),
+          ),
+      };
     if (url.endsWith("summary"))
       return {
         ok: true,
@@ -139,6 +167,58 @@ test("renders computed metrics, all gateways, evidence and capacity audit", asyn
     assert.equal(calls.at(-1).request.engineers, 2);
     assert.equal(calls.at(-1).request.include_baselines, true);
     assert.equal(calls.at(-1).request.baseline_set, "extended");
+    assert.equal(document.querySelectorAll(".graph-gateway").length, 12);
+    assert.equal(
+      document.querySelectorAll(".graph-edge").length,
+      fixture.inventory.services.reduce(
+        (count, service) => count + service.gateway_ids.length,
+        0,
+      ),
+    );
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("experimental evidence reads actual saved studies and keeps correlated-sample limits visible", async () => {
+  const { dom, document } = await boot();
+  try {
+    await until(() => document.querySelector("#research-results table"));
+    const text = document.querySelector("#research-results").textContent;
+    assert.match(text, /79,488/);
+    assert.match(text, /14\.9283%/);
+    assert.match(text, /0\.1301%/);
+    assert.match(text, /not independent population samples/);
+    assert.match(text, /52 \/ 0 \/ 2/);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("backend-unavailable mode shows genuine saved replay and disables live calculations", async () => {
+  const { dom, document } = await boot({ offline: true });
+  try {
+    assert.match(
+      document.querySelector("#result-source").textContent,
+      /Saved computed replay/,
+    );
+    assert.equal(document.querySelector("#run").disabled, true);
+    assert.equal(document.querySelector("#cf-run").disabled, true);
+    assert.equal(document.querySelector("#research-demo").disabled, true);
+    const saved = JSON.parse(
+      fs.readFileSync(
+        path.join(root, "../integration/offline-default.json"),
+        "utf8",
+      ),
+    );
+    assert.equal(
+      document.querySelector("#jobs").textContent,
+      `${saved.response.result.metrics.completed_jobs} / ${saved.response.result.metrics.deferred_jobs}`,
+    );
+    assert.match(
+      document.querySelector("#run-status").textContent,
+      /Saved computed replay/,
+    );
   } finally {
     dom.window.close();
   }

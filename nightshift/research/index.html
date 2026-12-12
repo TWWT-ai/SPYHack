@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIGHTSHIFT · Research centre</title>
+    <link rel="stylesheet" href="/research-assets/styles.css" />
+    <script defer src="/research-assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogue">Skip to vulnerability catalogue</a>
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Tinker, Tailor, Analyst, Spy</p>
+          <h1>Evidence before action.</h1>
+          <p class="intro">Explore the public vulnerability observations behind a safer conversation about hospital VPN maintenance.</p>
+        </div>
+        <a class="action-link" href="/#/operations" target="_top">Open maintenance planning <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <p id="load-status" class="status" role="status">Loading the saved research catalogue…</p>
+      <button id="retry" class="secondary-button" type="button" hidden>Retry loading</button>
+      <div id="research-content" hidden>
+        <section class="snapshot" aria-label="Complete catalogue snapshot">
+          <div><span id="total-count" class="metric">—</span><span>curated VPN CVEs</span></div>
+          <div><span id="kev-count" class="metric">—</span><span>KEV-listed</span></div>
+          <div><span id="not-listed-count" class="metric">—</span><span>not KEV-listed</span></div>
+          <div><span id="missing-count" class="metric">—</span><span>missing EPSS</span></div>
+        </section>
+        <p id="snapshot-date" class="metadata"></p>
+
+        <aside class="scope-note">
+          <strong>A research catalogue, with a defined scope.</strong>
+          These 25 deliberately selected records are separate from the scheduler’s original 9-CVE and expanded 14-CVE evidence snapshots. Exploring this page does not change scheduling inputs. The sample cannot establish the prevalence of exploitation across VPN vulnerabilities.
+        </aside>
+
+        <section aria-labelledby="findings-title" class="section-block">
+          <div class="section-heading"><p class="eyebrow">What this snapshot shows</p><h2 id="findings-title">Three signals to inspect together</h2></div>
+          <div id="findings" class="findings"></div>
+        </section>
+
+        <section aria-labelledby="catalogue-title" id="catalogue" class="section-block">
+          <div class="section-heading split-heading">
+            <div><p class="eyebrow">Inspect the evidence</p><h2 id="catalogue-title">Vulnerability catalogue</h2></div>
+            <a href="/integration/teammate-research-dataset.json" download="nightshift-research-25-cves.json">Download saved JSON <span aria-hidden="true">↓</span></a>
+          </div>
+          <form id="filters" class="filters" role="search" aria-label="Filter vulnerabilities">
+            <label class="search-field">Search CVE, product or description<input id="search" type="search" placeholder="e.g. GlobalProtect" autocomplete="off" /></label>
+            <label>KEV status<select id="kev-filter"><option value="all">All records</option><option value="yes">KEV-listed</option><option value="no">Not KEV-listed</option></select></label>
+            <label>CVSS base score<select id="cvss-filter"><option value="all">Any score</option><option value="9">Critical: 9.0–10.0</option><option value="7">High or critical: ≥ 7.0</option><option value="missing">Missing score</option></select></label>
+            <label>EPSS estimate<select id="epss-filter"><option value="all">Any estimate</option><option value="low">Below 1%</option><option value="high">50% or higher</option><option value="missing">Missing estimate</option></select></label>
+            <button id="reset" type="reset" class="secondary-button">Clear filters</button>
+          </form>
+          <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+          <figure class="chart-card">
+            <figcaption><strong>Severity and exploitation estimate</strong><span>CVSS base score × EPSS 30-day probability · linear axes</span></figcaption>
+            <div id="scatter"></div>
+            <div class="legend"><span><i class="legend-dot listed"></i>KEV-listed</span><span><i class="legend-dot"></i>Not KEV-listed</span></div>
+            <p id="plot-note" class="metadata"></p>
+          </figure>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Vulnerability table, scroll horizontally if needed">
+            <table>
+              <caption class="sr-only">Filtered vulnerability observations. Expand a CVE for dates, provenance, score alternatives and applicability.</caption>
+              <thead><tr><th scope="col">Vulnerability &amp; evidence</th><th scope="col">Product family</th><th scope="col">CVSS</th><th scope="col">EPSS</th><th scope="col">KEV status</th></tr></thead>
+              <tbody id="records"></tbody>
+            </table>
+          </div>
+          <p id="empty-state" class="empty-state" hidden>No records match these filters. Clear a filter to broaden the catalogue.</p>
+        </section>
+
+        <section class="reading-notes section-block" aria-labelledby="reading-title">
+          <div class="section-heading"><p class="eyebrow">Interpretation &amp; provenance</p><h2 id="reading-title">Read the signals in context</h2></div>
+          <div class="notes-grid">
+            <p><strong>Severity is one signal.</strong> CVSS describes vulnerability severity. EPSS estimates exploitation in the wild over the next 30 days; it is not a probability that this hospital will be attacked. Neither incorporates local clinical dependencies.</p>
+            <p><strong>Absence is not evidence of safety.</strong> “Not KEV-listed” means absent from the saved CISA catalogue, not “never exploited”. Ransomware use marked “Unknown” remains unknown. A low EPSS estimate does not cancel confirmed exploitation evidence.</p>
+            <p><strong>A saved observation, not a live feed.</strong> Dates and source URLs are shown for each record. Applicability depends on the affected product version and enabled features. The builder retains normalised observations; source URLs alone do not prove source bytes have remained unchanged.</p>
+          </div>
+          <p class="reference-links">Primary context: <a href="https://www.first.org/epss/" target="_blank" rel="noopener noreferrer">FIRST EPSS</a> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV</a> <a href="https://nvd.nist.gov/vuln-metrics/cvss" target="_blank" rel="noopener noreferrer">NVD CVSS</a> <a href="https://www.ncsc.gov.uk/collection/problem-book/ai-cyber/ai7-data-driven-methods-improve-national-resilience" target="_blank" rel="noopener noreferrer">NCSC AI7</a></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

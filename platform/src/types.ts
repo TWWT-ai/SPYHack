@@ -1,10 +1,11 @@
 // Shapes the two views consume. Only api.ts knows how the backend spells things.
 
-export type Scenario = "nominal" | "high_risk" | "missing_data";
-export type Method = "nightshift" | "cvss_first" | "epss_first" | "kev_first";
+export type Scenario = string;
+export type Method = "nightshift" | "cvss_first" | "epss_first" | "kev_first" | "random" | "nominal" | "nominal_greedy" | "risk_per_duration" | "expected" | "no_clinical" | "no_kev";
 
 export interface Asset {
   id: string;
+  name?: string;
   product_family: string;
   software_version: string;
   cve_ids: string[];
@@ -13,6 +14,10 @@ export interface Asset {
   patch_minutes: number;
   engineers_required: number;
   window: { start: string; end: string };
+  windows?: { start: string; end: string }[];
+  initially_available?: boolean;
+  patch_available?: boolean;
+  patch_available_at?: string;
 }
 
 export interface Service {
@@ -33,7 +38,7 @@ export interface Vulnerability {
   description: string;
   cvss: { score: number; all_v3_scores: { score: number; scored_by: string }[] } | null;
   epss: { probability_30d: number; score_date: string } | null;
-  kev: { listed: boolean; date_added: string | null; ransomware_use: string | null };
+  kev: { listed: boolean | null; date_added: string | null; ransomware_use: string | null };
   chained_with: string[];
   missing: string[];
 }
@@ -80,7 +85,7 @@ export interface Point {
   risk: number;
 }
 
-export type PlanStatus = "complete" | "partial" | "infeasible";
+export type PlanStatus = "complete" | "partial" | "infeasible" | "unknown";
 
 export interface Plan {
   method: Method;
@@ -92,6 +97,8 @@ export interface Plan {
   residual_risk: Partial<Record<Scenario, number>>;
   /** null means the backend did not check this plan. */
   validation: Validation | null;
+  backend_method?: string;
+  solver_status?: string;
 }
 
 export interface GatewayRisk {
@@ -109,9 +116,15 @@ export interface OptimiseResponse extends Plan {
   gateway_risks: GatewayRisk[];
   assumptions: string[];
   comparisons: Plan[];
+  /** Unmodified actual contract; never send the adapted view shape to the engine. */
+  engine_response?: import("./engine.ts").EngineResponse;
+  evidence?: import("./engine.ts").EngineVulnerability[];
+  connection_mode?: "live" | "saved";
+  scenario_ids?: Record<string, string>;
 }
 
 export interface Inventory {
+  name?: string;
   assets: Asset[];
   services: Service[];
   dependencies: Dependency[];

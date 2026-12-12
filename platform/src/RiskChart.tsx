@@ -12,7 +12,7 @@ export function RiskChart({ plan, other, scenario }: { plan: Plan; other: Plan |
 
   const t0 = Date.parse(main[0].time), t1 = Date.parse(main[main.length - 1].time);
   const peak = Math.max(...main.map((p) => p.risk), ...(second ?? []).map((p) => p.risk), 1);
-  const step = [10, 20, 25, 50, 100, 200, 250, 500, 1000].find((s) => peak / s <= 5) ?? Math.ceil(peak / 5);
+  const step = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((s) => peak / s <= 5) ?? Math.ceil(peak / 5);
   const top = Math.ceil(peak / step) * step;
   const x = (iso: string) => L + ((Date.parse(iso) - t0) / (t1 - t0 || 1)) * (W - L - R);
   const y = (v: number) => T + (1 - v / top) * (H - T - B);
