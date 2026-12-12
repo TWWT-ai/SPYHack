@@ -2,7 +2,8 @@
 import { DEFAULTS } from "./options.ts";
 import type { Inventory, OptimiseResponse, Settings } from "./types.ts";
 
-const API = (import.meta.env?.VITE_API_URL as string | undefined)?.replace(/\/$/, "");
+// Requests stay on this origin. vite.config.ts forwards /api to VITE_API_URL, or the backend can host dist/ itself.
+const LIVE = !!import.meta.env?.VITE_API_URL;
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, init);
@@ -10,7 +11,7 @@ async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   return r.json();
 }
 
-const read = <T,>(name: string) => getJson<T>(API ? `${API}/api/v1/${name}` : `data/${name}.json`);
+const read = <T,>(name: string) => getJson<T>(LIVE ? `/api/v1/${name}` : `data/${name}.json`);
 
 export async function loadInventory(): Promise<Inventory> {
   const [assets, services, dependencies, vulnerabilities] = await Promise.all([
@@ -34,9 +35,9 @@ export type WhatIf = Pick<Settings, "engineers" | "risk_aversion">;
 /** Live engine when VITE_API_URL is set, otherwise the saved run with the same inputs. */
 export async function optimise(input: WhatIf): Promise<OptimiseResponse> {
   const runs = await savedRuns();
-  if (API) {
+  if (LIVE) {
     const settings: Settings = { ...runs[0].settings, ...input };
-    return getJson<OptimiseResponse>(`${API}/api/v1/optimise`, {
+    return getJson<OptimiseResponse>("/api/v1/optimise", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),

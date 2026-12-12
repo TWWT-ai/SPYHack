@@ -6,7 +6,7 @@ import type { Inventory, Method, OptimiseResponse, Scenario } from "./types.ts";
 export interface State {
   inventory: Inventory | null;
   response: OptimiseResponse | null;
-  /** The plan on the board. This is the one handed to the Briefing Office. */
+  /** The plan on the board. The Command Room and Briefing Office show this one. */
   method: Method;
   /** Overlay only. Changing it never changes the selected plan. */
   compare: Method | null;
@@ -25,31 +25,14 @@ let state: State = {
 };
 const listeners = new Set<() => void>();
 
-/**
- * Handoff to Developer A's views. Any page on the same origin can read localStorage
- * "nightshift:selected-plan" and listen for the "nightshift:plan" window event.
- */
-export const HANDOFF_KEY = "nightshift:selected-plan";
-function publish() {
-  if (!state.response || typeof window === "undefined") return;
-  const detail = { response: state.response, method: state.method, scenario: state.scenario };
-  try {
-    localStorage.setItem(HANDOFF_KEY, JSON.stringify(detail));
-  } catch {
-    // Storage can be blocked or full; the event below still delivers the plan.
-  }
-  window.dispatchEvent(new CustomEvent("nightshift:plan", { detail }));
-}
-
 export function set(patch: Partial<State>) {
-  const before = state;
   state = { ...state, ...patch };
-  if (state.response !== before.response || state.method !== before.method || state.scenario !== before.scenario) publish();
   listeners.forEach((l) => l());
 }
 
 export const getState = () => state;
-export const useStore = () => useSyncExternalStore((l) => (listeners.add(l), () => listeners.delete(l)), getState);
+export const subscribe = (l: () => void) => (listeners.add(l), () => void listeners.delete(l));
+export const useStore = () => useSyncExternalStore(subscribe, getState);
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 

@@ -45,7 +45,7 @@ function ChangeReport({ change }: { change: NonNullable<State["change"]> }) {
 }
 
 export function StrategyRoom() {
-  const { inventory: inv, response: res, method, compare, scenario, gateway, running, change } = useStore();
+  const { inventory: inv, response: res, method, compare, scenario, gateway, running, change, error } = useStore();
   const applied = res?.settings;
   const [engineers, setEngineers] = useState(applied?.engineers ?? 2);
   const [aversion, setAversion] = useState(applied?.risk_aversion ?? 0.5);
@@ -64,9 +64,10 @@ export function StrategyRoom() {
   const scenarios = (Object.keys(SCENARIO_NAME) as Scenario[]).filter((s) => plan.trajectory[s]);
 
   return (
+    <>
+    {error && <p className="notice" role="alert">{error}</p>}
     <div className="strategy-view">
       <Panel kind="metal" seed={5} className="controls" label="Plan controls">
-        <h2>Strategy Room</h2>
         <div className="control-row">
           <Plates name="engineers" legend="Engineers on shift" value={engineers} onChange={setEngineers} options={ENGINEERS.map((n) => [n, String(n)])} />
           <Plates name="aversion" legend="Risk aversion (weight on the worst case)" value={aversion} onChange={setAversion} options={RISK_AVERSION.map((n) => [n, String(n)])} />
@@ -103,7 +104,7 @@ export function StrategyRoom() {
             <option value="">Nothing</option>
             {plans.filter((p) => p.method !== method).map((p) => <option key={p.method} value={p.method}>{METHOD_NAME[p.method]}</option>)}
           </select></label>
-          <p className="fine">The plan on the board is the one passed to the Briefing Office. The comparison is not.</p>
+          <p className="fine">The plan on the board is the one in the <a href="#/command">Command Room</a> and <a href="#/briefing">briefing</a>. The comparison is not.</p>
         </div>
 
         {v && !v.passed && <div className="alert" role="alert"><h4>Why the check failed</h4><ul>{v.violations.map((x) => <li key={x}>{x}</li>)}</ul></div>}
@@ -179,5 +180,6 @@ export function StrategyRoom() {
         <p className="fine">Lower is better for exposure and risk left. Both are modelled figures, not the chance of an attack.</p>
       </Panel>
     </div>
+    </>
   );
 }

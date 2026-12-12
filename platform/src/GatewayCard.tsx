@@ -4,10 +4,11 @@ import type { Inventory, OptimiseResponse, Method, Vulnerability } from "./types
 const pct = (n: number) => (n < 0.01 ? "under 1%" : `${Math.round(n * 100)}%`);
 
 function Flaw({ id, v }: { id: string; v?: Vulnerability }) {
-  if (!v) return <tr><th scope="row">{id}</th><td colSpan={3}>No evidence record supplied</td></tr>;
+  const link = <a href={`#/archive/${id}`}>{id}</a>;
+  if (!v) return <tr><th scope="row">{link}</th><td colSpan={3}>No evidence record supplied</td></tr>;
   return (
     <tr>
-      <th scope="row">{id}</th>
+      <th scope="row">{link}</th>
       <td>{v.cvss ? v.cvss.score.toFixed(1) : "Unknown"}</td>
       <td>{v.epss ? pct(v.epss.probability_30d) : "Unknown"}</td>
       <td className={v.kev.listed ? "mark" : ""}>{v.kev.listed ? "Yes" : "Not listed"}</td>

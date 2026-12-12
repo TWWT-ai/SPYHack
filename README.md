@@ -1,34 +1,28 @@
-# NIGHTSHIFT · Developer A front end
+# NIGHTSHIFT
 
-For the requirement-by-requirement status and integration blockers, read [DEV_A_HANDOFF.md](DEV_A_HANDOFF.md). The uploaded assignment spec is copied to [docs/NIGHTSHIFT_Developer_A_SPEC.md](docs/NIGHTSHIFT_Developer_A_SPEC.md).
+Intelligence Evolved, SpyHack 2026. NIGHTSHIFT helps a hospital decide which remote-access VPN gateways to patch first,
+and when, without cutting off clinical services. The hospital is fictional. The CVE evidence is real and public.
 
-Run `node server.cjs` and open [http://127.0.0.1:4173](http://127.0.0.1:4173). The app uses plain HTML, CSS and JavaScript with no package install or online runtime dependency. The sample data in `fixtures.js` is **illustrative**: its hospital, gateway assignments, jobs and recommendations are fictional. It is not a computed risk result or a validated schedule.
-
-## Implemented
-
-- Direct navigation plus five clickable bunker objects, including the routes reserved for Developer B.
-- Command Room with gateway and unique CVE counts, scheduled and deferred work, recommendations and separate completion and availability status.
-- Searchable Intelligence Archive with CVE dossiers, associated gateway IDs, public source links, dates and explicit missing evidence.
-- Briefing Office assembled from the selected plan. Use **Print / Save PDF** and select PDF in the browser print dialog.
-
-The Tactical Map and Strategy Room routes are reserved for Developer B's implementation. The current views make that handoff visible.
-
-## Backend and Developer B handoff
-
-At startup the app requests `GET /api/v1/summary`, `/api/v1/assets` and `/api/v1/vulnerabilities`. All three must return JSON and nonempty asset and vulnerability arrays. Arrays may be direct or under `items` or `data`. If the API is unavailable, the app uses the illustrative fixture and displays that state throughout. A backend response without `summary.selectedPlan` or `summary.plan` displays **no selected plan**; it never inserts the fixture plan into a connected result.
-
-For the initial integration, return the shapes in `fixtures.js` with actual backend values. Fields left `null` remain unknown. A plan needs `jobs`, `deferred`, `recommendations`, `completion`, `validation`, `riskMeasure`, `assumptions` and `uncertainty`; time fields should be ISO 8601. Gateway IDs and CVE IDs must match the asset and vulnerability records. The backend should provide the name, units and definition of any aggregate `riskMeasure`. This front end does not calculate one. Service availability status must come from an independent validation result, not schedule completion.
-
-After an optimiser request, Developer B should publish the *whole* selected plan response using:
-
-```js
-window.NIGHTSHIFT.selectPlan(optimiserResult);
+```
+cd platform
+npm install
+npm run dev        # http://localhost:5173
+npm test
 ```
 
-Alternatively dispatch `window.dispatchEvent(new CustomEvent('nightshift:select-plan', { detail: { plan: optimiserResult } }))`. The selected result is stored in `localStorage` under `nightshift.selectedPlan.v1`, broadcast as `nightshift:plan-selected`, and immediately used by both the Command Room and Briefing Office. `window.NIGHTSHIFT.getSelectedPlan()` and `getData()` return copies. B's routes are `#/map` and `#/strategy`.
+One app, six views:
 
-The app also requests `GET /api/v1/services` and `/api/v1/dependencies` when the base API is available. It uses `gatewayId`/`assetId` and `serviceId`/`targetServiceId` edges to name affected services in the briefing. Developer B owns the interactive graph. The final API field names still need confirmation with the backend owner.
+| Route | View | Owner |
+|---|---|---|
+| `#/bunker` | Bunker entrance | Developer A |
+| `#/command` | Command Room | Developer A |
+| `#/archive` | Intelligence Archive | Developer A |
+| `#/map` | Tactical Map | Developer B |
+| `#/strategy` | Strategy Room | Developer B |
+| `#/briefing` | Briefing Office (print or save as PDF) | Developer A |
 
-## Evidence handling
+**The schedules and risk figures are samples** until the engine is connected. The app says so on every data view.
 
-CVSS is technical severity. EPSS is a global exploitation signal. Neither is a probability of an attack on the fictional hospital. Missing EPSS, no KEV match and unknown ransomware involvement display as distinct states. Public CVE links in the fixture are reference links; retrieval timestamps remain unknown until a data pipeline supplies them.
+- [platform/README.md](platform/README.md): how the parts fit together and how to connect the engine
+- [docs/DEV_A_HANDOFF.md](docs/DEV_A_HANDOFF.md): integration rules, with the results of its checklist
+- [datasets/README.md](datasets/README.md): where the CVE evidence comes from

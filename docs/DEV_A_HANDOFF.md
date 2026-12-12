@@ -1,5 +1,12 @@
 # NIGHTSHIFT · Developer A handoff and remaining work
 
+> **Integrated on `side1`, 12 December 2026.** The app now lives in `platform/`. `app.js` and `styles.css` became
+> `platform/src/app.js` and `platform/src/shell.css`. `fixtures.js`, `server.cjs` and the root `package.json` were replaced by
+> the shared data and dev server. The audit below is kept as written. Results are in the checklist.
+>
+> Conflicts 1, 3, 4, 5, 6 and 8 are resolved (see [platform/README.md](../platform/README.md)). Conflicts 2 and 7 still need the
+> main developer's `contracts/examples/`. The overall hospital risk is still undefined, so it is left blank.
+
 This is an audit of the uploaded [Developer A spec](docs/NIGHTSHIFT_Developer_A_SPEC.md) against the current front end. It describes what is implemented, what is incomplete, and where the present code will conflict with the draft backend/Developer B integration. **Developer A is not complete yet.** The current data and plan are explicitly illustrative, not an optimiser result.
 
 ## Requirement-by-requirement audit
@@ -37,12 +44,12 @@ This is an audit of the uploaded [Developer A spec](docs/NIGHTSHIFT_Developer_A_
 
 ## Shared acceptance checklist before calling Dev A complete
 
-- [ ] Click all five bunker objects and all five direct navigation links in a browser; B's two views are real views, not placeholders.
-- [ ] Compare Command Room gateway count, unique-CVE count, KEV count, recommendations, scheduled jobs and deferred reasons against a real supplied plan.
-- [ ] Test a partial plan that **passes** availability and an infeasible or failed plan; completion and validation stay distinct.
-- [ ] Follow a recommendation to a dossier; search the same gateway/CVE; check original links, dates, missing EPSS, no KEV match and unknown ransomware.
-- [ ] Change staffing/risk scenario in B's Strategy Room, select a method, then confirm Command Room, Briefing Office and printed PDF show the same plan, method, scenario, deferrals and validation.
-- [ ] Run the combined workflow without internet APIs or paid models using cached public intelligence and synthetic infrastructure. Confirm printed synthetic labels and readable text at desktop/mobile sizes.
+- [x] Click all five bunker objects and all five direct navigation links in a browser; B's two views are real views, not placeholders. **Result:** Done in a browser.
+- [ ] Compare Command Room gateway count, unique-CVE count, KEV count, recommendations, scheduled jobs and deferred reasons against a real supplied plan. **Result:** Matches the sample plan. Waiting for a real engine plan.
+- [x] Test a partial plan that **passes** availability and an infeasible or failed plan; completion and validation stay distinct. **Result:** Partial and passed in the browser. Failed, unchecked and infeasible in `test/workflow.test.js`, using constructed results.
+- [ ] Follow a recommendation to a dossier; search the same gateway/CVE; check original links, dates, missing EPSS, no KEV match and unknown ransomware. **Result:** Recommendation to dossier, search, dates, no KEV match and unknown ransomware checked. Original links not opened, and no record lacks EPSS.
+- [x] Change staffing/risk scenario in B's Strategy Room, select a method, then confirm Command Room, Briefing Office and printed PDF show the same plan, method, scenario, deferrals and validation. **Result:** Command Room and briefing checked after changing staffing, method and scenario. PDF checked with the default plan.
+- [x] Run the combined workflow without internet APIs or paid models using cached public intelligence and synthetic infrastructure. Confirm printed synthetic labels and readable text at desktop/mobile sizes. **Result:** No outside requests. Desktop and phone widths and the PDF checked. Not tried with the network off.
 
 ## Before pushing
 

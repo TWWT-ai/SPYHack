@@ -59,8 +59,6 @@ export function TacticalMap() {
   return (
     <div className="map-view">
       <Panel seed={3} className="sheet" label="Hospital map">
-        <h2>Tactical Map</h2>
-        <p className="lead">Choose a gateway to see which services depend on it, or a service to see its gateways.</p>
         <div className="scroll">
         <svg className="map" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of the fictional hospital with its gateways and services">
           <defs>

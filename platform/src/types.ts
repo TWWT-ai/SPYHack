@@ -31,11 +31,18 @@ export interface Vulnerability {
   cve_id: string;
   product_family: string;
   description: string;
-  cvss: { score: number; all_v3_scores: { score: number; scored_by: string }[] } | null;
-  epss: { probability_30d: number; score_date: string } | null;
+  published: string | null;
+  cvss: { score: number; version: string; all_v3_scores: { score: number; scored_by: string }[] } | null;
+  epss: { probability_30d: number; percentile: number; score_date: string } | null;
   kev: { listed: boolean; date_added: string | null; ransomware_use: string | null };
   chained_with: string[];
   missing: string[];
+  sources?: {
+    nvd?: { url: string; retrieved: string };
+    epss?: { url: string; retrieved: string };
+    kev?: { url: string; retrieved: string };
+    vendor_advisories?: string[];
+  };
 }
 
 export interface Settings {
@@ -107,6 +114,8 @@ export interface OptimiseResponse extends Plan {
   generated_at: string;
   settings: Settings;
   gateway_risks: GatewayRisk[];
+  /** Overall hospital risk. The team has not agreed a definition, so it is optional. */
+  risk_measure?: { value: number; label: string; definition: string } | null;
   assumptions: string[];
   comparisons: Plan[];
 }
