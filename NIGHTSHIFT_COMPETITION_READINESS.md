@@ -1,5 +1,7 @@
 # NIGHTSHIFT final integration and competition readiness
 
+**Frontend update:** The active UI now uses the later `side1` frontend at `ebe0a52`, with Map and Strategy mounted directly. The iframe-based shell architecture described below records the earlier integration. See [the current frontend handoff](NIGHTSHIFT_FRONTEND_UPDATE.md) for the replacement and checks.
+
 12 December 2026. Branch: `main-challenge`. Research engine, datasets and saved phase 1/2 experiments are preserved. The work in this stage connects the existing engine to teammate components, adds the missing research interface and prepares a reproducible competition demonstration.
 
 ## What was found and merged

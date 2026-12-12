@@ -1,6 +1,6 @@
 # NIGHTSHIFT: Tactical Map and Strategy Room
 
-Developer B's existing React views now consume the actual main-challenge FastAPI contract through `src/engine.ts`. Their visual style is retained and isolated in an iframe within Developer A's shared application. The estate is synthetic; public vulnerability observations are cached real records.
+The updated side1 frontend at `ebe0a52` supplies the active shell, bunker and textured design. Tactical Map and Strategy Room mount directly through `src/stations.tsx`. Our existing `src/engine.ts` and API/store integration continue to consume the actual main-challenge FastAPI contract. The estate is synthetic; public vulnerability observations are cached real records.
 
 ```powershell
 npm.cmd ci
@@ -9,7 +9,7 @@ npm.cmd test
 npm.cmd run build
 ```
 
-Standalone development: `http://localhost:5173/#/tactical-map` and `#/strategy-room`. Live requests use the current origin by default. For a separate API host, set `VITE_API_URL=http://127.0.0.1:8000` before starting/building Vite; the backend must allow that origin. The integrated parent serves the built application with the local backend and provides navigation, so the iframe hides its duplicate header.
+Development: open `http://localhost:5173/platform/`. The dev server forwards API and companion-workspace requests to `http://127.0.0.1:8000`; set `VITE_API_URL` to use another backend. Production assets use `/platform/` URLs so the same shell works at both `/` and `/platform/`. Legacy `#/tactical-map` and `#/strategy-room` links resolve to Map and Strategy.
 
 ## Actual engine adapter
 
@@ -30,9 +30,9 @@ Adapted responses retain:
 
 ## Shared selection bridge
 
-At startup, a same-origin iframe first reads `window.parent.NIGHTSHIFT.getSelection()`. The canonical shape is `{response, vulnerabilities, method, scenario, source}`, using raw response and backend IDs. Otherwise it loads the default case.
+When embedded by another same-origin application, startup first reads `window.parent.NIGHTSHIFT.getSelection()`. The canonical shape is `{response, vulnerabilities, method, scenario, source}`, using raw response and backend IDs. Otherwise it loads the default case.
 
-When the selected engine response, method or scenario changes, the iframe posts:
+The shell reads the store directly through `getSelection()` and formats Command/Archive/Briefing through the shared raw-evidence adapter. Operations imports a whole validated selection through `selectEngineSelection()`. Embedded instances can still post selection changes:
 
 ```javascript
 window.parent.postMessage({
@@ -60,3 +60,5 @@ npm.cmd run capture -- http://127.0.0.1:8000
 This saves sixteen actual responses covering engineers 1/2/3/4 and lambda 0/0.5/1/2. Omitting the URL fails. It writes only `engine-runs.json` and `engine-vulnerabilities.json`; legacy illustrative `runs.json`, inventory sample files and `mock/` remain solely for their existing tests and are never production runtime sources. Rebuild after capturing to include these files in `dist/`.
 
 Tests cover the retained illustrative planner separately and the actual adapter/API/selection behavior against genuine core fixtures. A passing DOM or unit test is not rendered browser verification; rehearse the built parent/iframe navigation, map, timeline and failure/replay modes in a real browser.
+
+See [the frontend replacement handoff](../NIGHTSHIFT_FRONTEND_UPDATE.md) for current architecture and verification.

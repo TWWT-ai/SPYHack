@@ -1,0 +1,69 @@
+/* The worn look: grey camouflage behind everything, chipped metal for controls, old paper for things to read.
+   It sits on top of shell.css and styles.css, and applies to screens only so the printed briefing stays plain. */
+@media screen {
+html body {
+  --ink:#22180b; --cream:#f2e3ba; --rust:#8a1f10; --navy:#0f4372; --soft:#4a3a1e;
+  background:#171c10 url(./textures/camo.webp) center/cover fixed; color:var(--cream);
+  & .shell{background:none;box-shadow:none}
+  /* steel plate across the top */
+  & .masthead{background:none;border:0;height:84px;&::after{display:none}}
+  & .primary-nav{background:none;border:0;gap:8px;padding-bottom:10px;& a,& a:first-child{border:10px solid transparent;border-image:url(./textures/metal.webp) 60 fill/14px;padding:5px 12px;font-size:15px;color:var(--cream)}
+    & a[aria-current=page]{border-image-source:url(./textures/paper.webp);color:var(--ink);box-shadow:none;background:none}}
+  & .classification{border-color:var(--cream);color:var(--cream)}
+  & .site-footer{background:#12160c;border-color:#59633b;color:#d6cda4}
+  & .page-heading{background:none;border:0;padding:26px 4% 8px;& h1{font-size:4.4rem;color:var(--cream);text-shadow:3px 3px 0 #0d1108;margin:4px 0}& p{color:#e4d9af;font-size:15px;max-width:none}& .eyebrow{color:#e5b04e}}
+  & .page-heading.compact{padding:20px 4% 4px;& h1{font-size:3.3rem}}
+  & .header-stamp{color:#d9c98f;border-color:#d9c98f}
+  & .notice{background:url(./textures/paper.webp) center/cover;color:var(--ink);border:0;border-left:8px solid var(--rust);font-size:13px;margin-top:16px}
+  /* metal: things you operate or read at a glance */
+  & .metric{background:none;border:22px solid transparent;border-image:url(./textures/metal.webp) 80 fill/26px;box-shadow:none;padding:4px 12px;min-height:150px;filter:drop-shadow(0 5px 3px #000a);
+    &::before{display:none}& strong{color:#fbeec6}& > span{color:#eac467}& small{color:#ece1b8}}
+  & .metrics{gap:14px}
+  & .interpretation{color:#e4d9af;font-size:14px}
+  /* paper: evidence, plans and records */
+  & main > .two-col > .panel, & main > .panel, & .dossier-side .panel, & .archive-row, & .paper-panel{
+    background:url(./textures/paper-tile.webp) center top/920px auto;border:30px solid transparent;border-image:url(./textures/paper-edge.webp) 110/64px round;box-shadow:none;color:var(--ink);padding:6px 10px;filter:drop-shadow(0 7px 4px #000b);
+    & h2,& h3,& strong,& .big-reading{color:var(--ink)}& p,& small,& dd,& li{color:#33270f}& dt,& .mini-label{color:var(--soft)}& .eyebrow,& .status-pair span:first-child{color:var(--rust);font-weight:700}
+    & .text-link,& .arrow-link{color:var(--navy)}& .panel-head{border-color:var(--ink)}& .ledger-row,& .recommendation{border-color:#7c612f}&::before{display:none}& .rank{color:var(--rust)}}
+  & .archive-list .archive-row{background:url(./textures/paper-tile.webp) center top/920px auto;border-width:20px;border-image-width:44px;margin-bottom:12px}& .archive-list{border:0}
+  & .badge{background:none;color:var(--ink);border:2px solid var(--ink);font-size:13px;&.good{color:#2d4414;border-color:#2d4414}&.warn{color:var(--rust);border-color:var(--rust);background:none}}
+  & .archive-tools label,& .archive-tools span{color:#e9ce82}
+  & .archive-tools input{background:url(./textures/paper.webp) center/cover;border:3px solid #0d1108;font:16px var(--mono)}
+  & .button{background:none;border:14px solid transparent;border-image:url(./textures/paper.webp) 70 fill/20px;box-shadow:none;padding:2px 8px;color:var(--ink);filter:drop-shadow(0 4px 2px #000a);&.secondary{border-image-source:url(./textures/metal.webp);color:var(--cream)}}
+  & .brief-paper{background:url(./textures/paper-tile.webp) center top/920px auto;border:46px solid transparent;border-image:url(./textures/paper-edge.webp) 110/74px round;padding:10px 30px;box-shadow:none;filter:drop-shadow(0 8px 6px #000c);&::before{display:none}& p{color:#2d220e}& a{color:var(--navy)}}
+  & .red-stamp{color:var(--rust);border-color:var(--rust)}
+  & main small,& .ledger-row small,& .status-pair p,& .recommendation p,& .archive-row p,& .cve-line{font-size:14px}
+  & .archive-row h2{font-size:32px}& .status-pair{grid-template-columns:1fr}
+  /* bunker */
+  & .bunker-page{background:none}& .bunker-intro{background:none;border:0;&::after{display:none}& p{color:#efe4bd;font-size:15px}}
+  & .bunker-art{background:none;border:40px solid transparent;border-image:url(./textures/camo-plate.webp) 90 fill/54px;box-shadow:none;&::before{display:none}}
+  & .object-map{border:12px solid #3a2813;background:url(./textures/paper.webp) center/100% 100%;box-shadow:5px 6px #0d1108;& .map-grid{background:none;border:1px dashed #6b4f22;box-shadow:none}& .map-cross{color:var(--rust);text-shadow:none}}
+  & .object-board,& .object-cabinet,& .object-console::before{background:#3f4a24 url(./textures/metal.webp) center/100% 100%;border-color:#141a0c;box-shadow:inset 0 0 0 2px #7d8068}
+  & .cabinet-drawer{background:url(./textures/metal.webp) center/160%;border-color:#6f7a3c;color:var(--cream)}
+  & .board-lines,& .console-meter{color:#f0dfae}
+  & .object-tag{background:url(./textures/paper.webp) center/cover;color:var(--ink);font-size:13px;border:1px solid #22180b}
+  & .object-typewriter{background:#191e10 url(./textures/metal.webp) center/cover;& .paper{background:url(./textures/paper.webp) center/100% 100%;color:var(--rust)}}
+  & .desk{background:#33291f;border-top-color:#7d6a4c}
+  & .station .map .dim{opacity:.5}
+  & .page-heading p,& .interpretation,& .bunker-intro p,& .brief-actions{text-shadow:0 1px 3px #000,0 0 8px #000}
+  & .wall-sign,& .floor-caption{opacity:1;color:#f2e3ba;text-shadow:0 2px 4px #000,0 0 10px #000}
+  /* map and planning board */
+  & .station{--ink:#22180b;--paper:#cdb58c;--paper-dark:#9d8a66;--strip:#e6d9b8;--faded:#4a3a1e;--red:#8a1f10;--blue:#0f4372;background:none;padding-top:18px;
+    & .paper{background:url(./textures/paper-tile.webp) center top/920px auto;border:30px solid transparent;border-image:url(./textures/paper-edge.webp) 110/64px round;padding:8px}& .metal{background:url(./textures/metal.webp) center/100% 100%;border:0;box-shadow:none;padding:30px 40px}
+    & .crack{display:none}& .label-bg,& .absent{fill:#cdb58c;background:#cdb58c}& .terrain path,& .terrain rect{stroke:#7b5c2a}& .terrain .road{stroke:#b59d74}& .terrain .block{fill:#b59d74;stroke:var(--ink)}& .terrain .cross{fill:var(--red);stroke:none}
+    & .plates span{background:#1a200f;border-color:#7d8068}& .plates input:checked + span{background:#d8c49c;color:var(--ink)}& .stamp.wait{color:#5b3a00}& .stamp.good{color:#2d4414}}
+}
+/* narrow screens: keep the worn edges, give the space back to the text */
+@media (max-width: 700px) {
+  html body {
+    & .primary-nav a,& .primary-nav a:first-child{border-width:8px}
+    & .metric{border-width:14px;padding:2px}
+    & main > .two-col > .panel,& main > .panel,& .dossier-side .panel,& .paper-panel,& .station .paper{border-width:18px;border-image-width:34px;padding:4px}
+    & .archive-list .archive-row{border-width:14px;border-image-width:26px}
+    & .brief-paper{border-width:20px;border-image-width:40px;padding:6px}
+    & .bunker-art{border-width:12px;border-image-width:24px}
+    & .station .metal{padding:22px 20px}
+    & .page-heading h1,& .page-heading.compact h1{font-size:2.5rem}
+  }
+}
+}

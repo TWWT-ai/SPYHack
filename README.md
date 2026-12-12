@@ -17,7 +17,7 @@ python -m venv .venv
 
 Open **http://127.0.0.1:8000** for the integrated application and **http://127.0.0.1:8000/docs** for the integration API. No network connection or API keys are needed after dependency installation. On macOS/Linux replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
 
-The root now opens the integrated NIGHTSHIFT application: bunker, Command Room, Intelligence Archive, Tactical Map, Strategy Room, Research Centre, Operations and Briefing Office. **http://127.0.0.1:8000/operations** opens the standalone Operations Centre directly. Built frontend assets are included; Node is needed only to edit/rebuild them. For a backend-free saved replay, run `node server.cjs` and open **http://127.0.0.1:4173**. Replay mode is explicitly labelled and cannot calculate arbitrary alternatives.
+The root now uses the updated `side1` frontend (`ebe0a52`), including its camouflage, metal and paper artwork, with our real engine integration: bunker, Command Room, Intelligence Archive, Tactical Map, Strategy Room, Research Centre, Operations and Briefing Office. **http://127.0.0.1:8000/operations** opens the standalone Operations Centre directly. Built frontend assets are included; Node is needed only to edit/rebuild them. For a backend-free saved replay, run `node server.cjs` and open **http://127.0.0.1:4173**. Replay mode is explicitly labelled and cannot calculate arbitrary alternatives.
 
 For a fresh dependency resolution instead of the verified lock: `python -m pip install -e ".[test]"`.
 
@@ -28,7 +28,7 @@ For a fresh dependency resolution instead of the verified lock: `python -m pip i
 3. Inspect actual maintenance intervals, remaining risk and independently checked service capacity.
 4. Change engineers, risk aversion or operating conditions and calculate again. Missing-intelligence cases expose the uncertainty assumptions.
 5. Select a gateway for its evidence, missing fields and deferral reason. Export the complete run as JSON.
-6. Choose the separate 14-CVE evidence snapshot to inspect a broader score distribution. The original nine-CVE snapshot remains the default.
+6. Choose the separate 14-CVE evidence snapshot to inspect a broader score distribution. The integrated default is the expanded 14-CVE snapshot; the original nine-CVE snapshot remains available.
 7. Click **Load disclosed research case** for a frozen example where nominal and robust decisions differ. Use the counterfactual panel to force a gateway, change staffing/windows, or change risk aversion and inspect the recomputed consequences.
 
 Risk is an **uncalibrated model index**, not a hospital attack probability. An optimal result can be partial; deferred work never permits a service-capacity violation. Existing service deficits produce an explicit infeasible result.
@@ -42,7 +42,9 @@ Risk is an **uncalibrated model index**, not a hospital attack probability. An o
 - [Synthetic inventory](nightshift/datasets/synthetic/demo.json); topology and CVE applicability are fictional assumptions.
 - [Benchmark CSV](nightshift/results/benchmark.csv), [JSON](nightshift/results/benchmark.json), and full schedules in `nightshift/results/benchmark-schedules.json.gz` (gzip-compressed JSON).
 
-The main-track work lives in `nightshift/engine`, `contracts`, `datasets`, `results`, and `docs`. `nightshift/demo` is the standalone Operations view. The teammate React components live in `platform/`, the shell in root frontend files, and the new catalogue investigation in `nightshift/research/`. CORS allows common local frontend origins; set `NIGHTSHIFT_CORS_ORIGINS` to a comma-separated allowlist for others.
+The main-track work lives in `nightshift/engine`, `contracts`, `datasets`, `results`, and `docs`. `nightshift/demo` is the standalone Operations view. The teammate React components live in `platform/`, the active shell in `platform/src/app.js` (root frontend files are retained for compatibility), and the new catalogue investigation in `nightshift/research/`. CORS allows common local frontend origins; set `NIGHTSHIFT_CORS_ORIGINS` to a comma-separated allowlist for others.
+
+**Updated frontend:** Read [the side1 UI replacement and verification](NIGHTSHIFT_FRONTEND_UPDATE.md). Map and Strategy now mount directly in the teammate shell; Operations and Research remain linked companion workspaces.
 
 **Final integration:** Developer A (`origin/codex/dev-a`) and Developer B (`origin/side1`) are merged locally with engine adapters and a shared selected-plan bridge. The Research Centre analyses the teammate's separate 25-CVE catalogue; it does not replace the scheduler's 9/14-CVE snapshots. Read [final integration and running instructions](NIGHTSHIFT_COMPETITION_READINESS.md), [main submission](nightshift/docs/MAIN_CHALLENGE_SUBMISSION.md), [side-challenge drafts](nightshift/docs/SIDE_CHALLENGE_SUBMISSIONS.md), and [three-minute demo](nightshift/docs/THREE_MINUTE_DEMO.md).
 

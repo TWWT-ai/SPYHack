@@ -16,6 +16,13 @@ def test_integrated_public_assets_and_no_repository_exposure():
     for path in ("/", "/operations", "/research-centre", "/app.js", "/command-adapter.js", "/platform/", "/research-assets/app.js", "/integration/offline-default.json"):
         assert client.get(path).status_code == 200, path
     assert "Research Centre" in client.get("/").text
+    assert client.get("/").text == client.get("/platform/").text
+    assert "/platform/assets/" in client.get("/").text
+    for path in ("/demo/teammate-theme.css", "/platform/theme/paper-tile.webp", "/platform/theme/metal.webp", "/platform/theme/courier.woff2", "/platform/theme/stencil.woff2"):
+        assert client.get(path).status_code == 200, path
+    for image in (ROOT / "web/platform/assets").glob("*.webp"):
+        result = client.get(f"/platform/assets/{image.name}")
+        assert result.status_code == 200 and result.headers["content-type"] == "image/webp"
     assert "Operations Centre" in client.get("/operations").text
     for path in ("/.git/config", "/.env", "/engine/api/app.py", "/integration/../../.git/config"):
         assert client.get(path).status_code == 404, path

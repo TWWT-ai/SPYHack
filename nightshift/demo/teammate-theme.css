@@ -1,0 +1,25 @@
+/* Companion workspaces use the same local paper, metal and typography as side1. */
+@font-face{font-family:"Courier Prime";src:url("/platform/theme/courier.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Stardos Stencil";src:url("/platform/theme/stencil.woff2") format("woff2");font-weight:700;font-display:swap}
+@media screen {
+  :root{--ink:#22180b;--muted:#55482c;--navy:#33412b;--deep:#1a2113;--paper:#ded3b0;--line:#ad9668;--blue:#0f4372;--teal:#6b3d15;--amber:#765409;--red:#8a1f10;--white:#f2e3ba;font-family:"Courier Prime",Consolas,monospace;color:var(--ink);background:#ded3b0}
+  body{background:#ded3b0 url("/platform/theme/paper-tile.webp") center top/920px auto}
+  h1,h2,h3,.brand strong{font-family:"Stardos Stencil",Impact,sans-serif;letter-spacing:.025em}
+  h1,h2{text-transform:uppercase}
+  a{color:#0f4372}
+  .masthead{background:#263120 url("/platform/theme/metal.webp") center/cover;border-color:#65704d}
+  .masthead a,.masthead strong{color:#f2e3ba}
+  .masthead .mark,.brand-description,.simulation,.docs-link{color:#e1d2a5}
+  .rail{background:#c7b891 url("/platform/theme/paper-tile.webp") center top/920px auto}
+  .rail-icon,.subtitle,.snapshot .metric{color:#4a3a1e}
+  .panel,.filters,.record-detail,.chart-panel,.metrics{background:#efe2bc url("/platform/theme/paper-tile.webp") center top/920px auto;border-color:#9d8459;border-radius:0;box-shadow:3px 4px 0 #58472c26}
+  .metrics>div:first-child,.scope-note,.panel-footer,.method-note{background:#e5d5aa}
+  .scope-note{border-color:#7e4222}
+  .snapshot,.finding{border-color:#9d8459}
+  button,input,select{font-family:inherit}
+  input,select,.rail input,.rail select,.counterfactual-form input,.counterfactual-form select{background:#f5eace;color:#22180b;border-color:#9d8459;border-radius:0}
+  button.primary,.rail button,.action-link,.secondary{background:#eee0b7;color:#22180b;border:2px solid #76633e;border-radius:0}
+  .section-nav a,.eyebrow,.finding-number{color:#6b3d15}
+  .section-nav a{background:#e5d5aa}
+  :focus-visible{outline:3px solid #0f4372;outline-offset:3px}
+}

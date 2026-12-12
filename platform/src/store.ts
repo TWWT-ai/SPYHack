@@ -15,6 +15,10 @@ let state: State = {
   gateway: null, service: null, running: false, error: null, change: null,
 };
 const listeners = new Set<() => void>();
+export function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
 export const HANDOFF_KEY = "nightshift:selected-plan"; // Retired: never load stale adapted plans.
 
 export function parentSelection(): EngineSelection | null {
@@ -45,18 +49,47 @@ export function set(patch: Partial<State>) {
   listeners.forEach((l) => l());
 }
 export const getState = () => state;
+export function getSelection(): EngineSelection | null {
+  const r = state.response;
+  return r?.engine_response ? {
+    response: r.engine_response, vulnerabilities: r.evidence ?? [],
+    method: methodToEngine(state.method), scenario: r.scenario_ids?.[state.scenario] ?? state.scenario,
+    source: r.connection_mode ?? "live",
+  } : null;
+}
+
+/** Import a whole engine selection; reject absent policies/scenarios before changing state. */
+export function selectEngineSelection(selection: EngineSelection) {
+  if (!isEngineResponse(selection?.response) || !Array.isArray(selection.vulnerabilities) ||
+      !["live", "saved"].includes(selection.source)) throw new Error("Invalid engine selection.");
+  const response = adaptResponse(selection.response, selection.vulnerabilities, selection.source);
+  const method = METHOD_FROM_ENGINE[selection.method];
+  if (!method) throw new Error(`Unknown selected method: ${selection.method}`);
+  planFor(response, method);
+  if (!selection.response.request.scenarios.some(s => s.id === selection.scenario))
+    throw new Error(`Unknown selected scenario: ${selection.scenario}`);
+  const inventory = inventoryFromResponse(response);
+  latest++;
+  selectionRevision++;
+  set({ response, inventory, method, scenario: scenarioFromEngine(selection.scenario),
+    running: false, error: null, gateway: null, service: null, change: null,
+    compare: state.compare && allPlans(response).some(p => p.method === state.compare && p.method !== method) ? state.compare : null });
+}
 export const useStore = () => useSyncExternalStore((l) => (listeners.add(l), () => listeners.delete(l)), getState);
 const message = (e: unknown) => e instanceof Error ? e.message : String(e);
 
 let starting: Promise<void> | undefined;
+let selectionRevision = 0;
 export function start(): Promise<void> {
   if (starting) return starting;
   starting = (async () => {
+    const revision = selectionRevision;
     set({ error: null, running: true });
     try {
       try { localStorage.removeItem(HANDOFF_KEY); } catch { /* Storage is optional. */ }
       const selected = parentSelection();
       const response = selected ? adaptResponse(selected.response, selected.vulnerabilities, selected.source) : await loadDefault();
+      if (revision !== selectionRevision) return;
       const plans = allPlans(response);
       const selectedMethod = selected && METHOD_FROM_ENGINE[selected.method];
       const method = selectedMethod && plans.some((p) => p.method === selectedMethod) ? selectedMethod : response.method;
@@ -65,7 +98,9 @@ export function start(): Promise<void> {
       set({ inventory: inventoryFromResponse(response), response, method, scenario,
         compare: plans.some((p) => p.method === "cvss_first" && p.method !== method) ? "cvss_first" : plans.find((p) => p.method !== method)?.method ?? null,
         running: false });
-    } catch (e) { set({ running: false, error: `The plan could not be loaded. ${message(e)}` }); }
+    } catch (e) {
+      if (revision === selectionRevision) set({ running: false, error: `The plan could not be loaded. ${message(e)}` });
+    }
   })().finally(() => { starting = undefined; });
   return starting;
 }

@@ -1,5 +1,5 @@
 // Build the teammate interface and package only public application assets.
-import { cpSync, mkdirSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -27,17 +27,34 @@ for (const name of [
 ]) {
   cpSync(path.join(root, name), path.join(output, "command", name));
 }
-cpSync(path.join(root, "platform", "dist"), path.join(output, "platform"), {
+const platformOutput = path.resolve(output, "platform");
+if (platformOutput !== path.join(root, "nightshift", "web", "platform")) {
+  throw new Error("Refusing to replace an unexpected generated platform directory.");
+}
+rmSync(platformOutput, { recursive: true, force: true });
+cpSync(path.join(root, "platform", "dist"), platformOutput, {
   recursive: true,
   filter: (source) =>
     path.basename(path.dirname(source)) !== "data" ||
     path.basename(source).startsWith("engine-"),
 });
+// Stable companion-workspace URLs share the teammate's original local artwork.
+const theme = path.join(output, "platform", "theme");
+mkdirSync(theme, { recursive: true });
+for (const name of ["paper-tile.webp", "metal.webp"]) {
+  cpSync(path.join(root, "platform", "src", "textures", name), path.join(theme, name));
+}
+for (const [family, name, destination] of [
+  ["courier-prime", "courier-prime-latin-400-normal.woff2", "courier.woff2"],
+  ["stardos-stencil", "stardos-stencil-latin-700-normal.woff2", "stencil.woff2"],
+]) {
+  cpSync(path.join(root, "platform", "node_modules", "@fontsource", family, "files", name), path.join(theme, destination));
+}
 cpSync(path.join(root, "integration"), path.join(output, "integration"), {
   recursive: true,
 });
 mkdirSync(path.join(output, "demo"), { recursive: true });
-for (const name of ["index.html", "app.js", "styles.css"]) {
+for (const name of ["index.html", "app.js", "styles.css", "teammate-theme.css"]) {
   cpSync(
     path.join(root, "nightshift", "demo", name),
     path.join(output, "demo", name),
@@ -69,5 +86,5 @@ for (const study of ["phase2", "phase2-expanded"]) {
   }
 }
 console.log(
-  "Packaged Command, Tactical Map, Strategy Room and genuine offline replay assets.",
+  "Packaged the side1 frontend, companion workspaces and genuine engine replay assets.",
 );
