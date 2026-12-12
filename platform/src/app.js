@@ -4,6 +4,7 @@ import '@fontsource/special-elite/400.css';
 import '@fontsource/stardos-stencil/700.css';
 import './shell.css';
 import './styles.css';
+import './texture.css';
 import { toBriefing } from './briefing.ts';
 import { mount } from './stations.tsx';
 import { getState, set, start, subscribe } from './store.ts';
