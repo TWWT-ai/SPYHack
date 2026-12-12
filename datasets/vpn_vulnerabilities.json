@@ -1,0 +1,1375 @@
+{
+  "generated": "2026-12-12T12:34:42+00:00",
+  "kev_catalog_version": "2026.12.11",
+  "count": 25,
+  "vulnerabilities": [
+    {
+      "cve_id": "CVE-2026-104935",
+      "product_family": "Ivanti Connect Secure",
+      "inclusion_reason": "Connect Secure is a VPN gateway product",
+      "description": "Authentication bypass by spoofing in ICS before version 25.1.3.0 allows a remote unauthenticated attacker to execute arbitrary commands. This does not impact ICS version 22.7R2.14 or prior.",
+      "published": "2026-10-13",
+      "cvss": {
+        "score": 8.6,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 8.6,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.93096,
+        "percentile": 0.99851,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-10-13",
+        "due_date": "2026-10-16",
+        "ransomware_use": "Unknown",
+        "summary": "Ivanti Connect Secure contains an authentication bypass by spoofing vulnerability that allows a remote unauthenticated attacker to execute arbitrary commands."
+      },
+      "chained_with": [
+        "CVE-2026-111357",
+        "CVE-2026-118527"
+      ],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
+          "retrieved": "2026-12-12T12:31:49+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-104935",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-111357",
+      "product_family": "Ivanti Connect Secure",
+      "inclusion_reason": "Connect Secure is a VPN gateway product",
+      "description": "Ivanti Connect Secure 22.8R2.4 mishandles the manner in which the dsinvoked broker trusts DSCache configuration data, leading to privilege escalation to root, as exploited in the wild in October 2026.",
+      "published": "2026-10-15",
+      "cvss": {
+        "score": 7.0,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 7.0,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.00997,
+        "percentile": 0.64308,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-10-30",
+        "due_date": "2026-11-02",
+        "ransomware_use": "Unknown",
+        "summary": "Ivanti Connect Secure contains a missing authentication for critical function vulnerability that could allow a local authenticated attacker to escalate their privileges. This vulnerability can be chained with CVE-2026-104935 and CVE-2026-118527."
+      },
+      "chained_with": [
+        "CVE-2026-104935",
+        "CVE-2026-118527"
+      ],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111357",
+          "retrieved": "2026-12-12T12:31:56+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-111357",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-118527",
+      "product_family": "Ivanti Connect Secure",
+      "inclusion_reason": "Connect Secure is a VPN gateway product",
+      "description": "Use of predictable filenames in Ivanti Connect Secure before versions 25.1.1.3 and 22.8R2.6 allows a remote authenticated attacker to upload files with attacker-controlled content to a known location on disk.",
+      "published": "2026-11-03",
+      "cvss": {
+        "score": 4.3,
+        "severity": "MEDIUM",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 4.3,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.07772,
+        "percentile": 0.94936,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-10-30",
+        "due_date": "2026-11-13",
+        "ransomware_use": "Unknown",
+        "summary": "Ivanti Connect Secure contains a generation of predictable numbers or identifiers vulnerability that allows a remote authenticated attacker to upload files with attacker-controlled content to a known location on disk. This vulnerability can be chained with CVE-2026-104935 and CVE-2026-111357."
+      },
+      "chained_with": [
+        "CVE-2026-111357",
+        "CVE-2026-104935"
+      ],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118527",
+          "retrieved": "2026-12-12T12:32:03+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-118527",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935?language=en_US"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-0282",
+      "product_family": "Ivanti Connect Secure",
+      "inclusion_reason": "Connect Secure is a VPN gateway product",
+      "description": "A stack-based buffer overflow in Ivanti Connect Secure before version 22.7R2.5, Ivanti Policy Secure before version 22.7R1.2, and Ivanti Neurons for ZTA gateways before version 22.7R2.3 allows a remote unauthenticated attacker to achieve remote code execution.",
+      "published": "2025-01-08",
+      "cvss": {
+        "score": 9.0,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.0,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 9.0,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.9998,
+        "percentile": 0.99983,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2025-01-08",
+        "due_date": "2025-01-15",
+        "ransomware_use": "Known",
+        "summary": "Ivanti Connect Secure, Policy Secure, and ZTA Gateways contain a stack-based buffer overflow which can lead to unauthenticated remote code execution."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0282",
+          "retrieved": "2026-12-12T12:32:10+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-0282",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-Policy-Secure-ZTA-Gateways-CVE-2025-0282-CVE-2025-0283"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2023-4966",
+      "product_family": "Citrix NetScaler Gateway",
+      "inclusion_reason": "Affects NetScaler configured as a Gateway (VPN virtual server)",
+      "description": "Sensitive information disclosure in NetScaler ADC and NetScaler Gateway when configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server.",
+      "published": "2023-10-10",
+      "cvss": {
+        "score": 7.5,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.4,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 7.5,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.99999,
+        "percentile": 0.99995,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2023-10-18",
+        "due_date": "2023-11-08",
+        "ransomware_use": "Known",
+        "summary": "Citrix NetScaler ADC and NetScaler Gateway contain a buffer overflow vulnerability that allows for sensitive information disclosure when configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4966",
+          "retrieved": "2026-12-12T12:32:17+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2023-4966",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://support.citrix.com/article/CTX579459"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-5777",
+      "product_family": "Citrix NetScaler Gateway",
+      "inclusion_reason": "Affects NetScaler configured as a Gateway (VPN virtual server)",
+      "description": "Insufficient input validation leading to memory overread when the NetScaler is configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) OR AAA virtual server",
+      "published": "2025-06-17",
+      "cvss": {
+        "score": 7.5,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 7.5,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.9983,
+        "percentile": 0.99966,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2025-07-10",
+        "due_date": "2025-07-11",
+        "ransomware_use": "Known",
+        "summary": "Citrix NetScaler ADC and Gateway contain an out-of-bounds read vulnerability due to insufficient input validation. This vulnerability can lead to memory overread when the NetScaler is configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) OR AAA virtual server."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-5777",
+          "retrieved": "2026-12-12T12:32:23+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-5777",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX693420"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-8452",
+      "product_family": "Citrix NetScaler Gateway",
+      "inclusion_reason": "Affects NetScaler configured as a Gateway (SSL VPN)",
+      "description": "Memory overflow vulnerability NetScaler ADC and NetScaler Gateway leading to unpredictable or erroneous behavior and Denial of Service if the appliance is configured as a Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server",
+      "published": "2026-06-30",
+      "cvss": {
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.03579,
+        "percentile": 0.89975,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-08-26",
+        "due_date": "2026-08-29",
+        "ransomware_use": "Unknown",
+        "summary": "Citrix NetScaler ADC and NetScaler Gateway contain an improper restriction of operations within the bounds of a memory buffer vulnerability which could lead to denial of service."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8452",
+          "retrieved": "2026-12-12T12:32:30+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-8452",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2023-20269",
+      "product_family": "Cisco ASA/FTD",
+      "inclusion_reason": "Flaw in the remote access VPN feature",
+      "description": "A vulnerability in the remote access VPN feature of Cisco Adaptive Security Appliance (ASA) Software and Cisco Firepower Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to conduct a brute force attack in an attempt to identify valid username and password combinations or an authenticated, remote attacker to establish a clientless SSL VPN session with an unauthorized user. This vulnerability is due to improper separation of authentication, authorization, and accounting (AAA) between the remote access VPN feature and the HTTPS management and site-to-site VPN features. An attacker could exploit this vulnerability by specifying a default connection profile/tunnel group while conducting a brute force attack or while establishing a clientless SSL VPN session using valid credentials. A successful exploit could allow the attacker to achieve one or both of the following: Identify valid credentials that could then be used to establish an unauthorized remote access VPN session. Establish a clientless SSL VPN session (only when running Cisco ASA Software Release 9.16 or earlier). Notes: Establishing a client-based remote access VPN tunnel is not possible as these default connection profiles/tunnel groups do not and cannot have an IP address pool configured. This vulnerability does not allow an attacker to bypass authentication. To successfully establish a remote access VPN session, valid credentials are required, including a valid second factor if multi-factor authentication (MFA) is configured. Cisco will release software updates that address this vulnerability. There are workarounds that address this vulnerability.",
+      "published": "2023-09-06",
+      "cvss": {
+        "score": 9.1,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 5.0,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 9.1,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.22246,
+        "percentile": 0.97814,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2023-09-13",
+        "due_date": "2023-10-04",
+        "ransomware_use": "Known",
+        "summary": "Cisco Adaptive Security Appliance and Firepower Threat Defense contain an unauthorized access vulnerability that could allow an unauthenticated, remote attacker to conduct a brute force attack in an attempt to identify valid username and password combinations or establish a clientless SSL VPN session with an unauthorized user."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-20269",
+          "retrieved": "2026-12-12T12:32:37+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2023-20269",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-ravpn-auth-8LyfCkeC"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-20333",
+      "product_family": "Cisco ASA/FTD",
+      "inclusion_reason": "Flaw in the VPN web server",
+      "description": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an authenticated, remote attacker to execute arbitrary code on an affected device. This vulnerability is due to improper validation of user-supplied input in HTTP(S) requests. An attacker with valid VPN user credentials could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.",
+      "published": "2025-09-25",
+      "cvss": {
+        "score": 9.9,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 9.9,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.69266,
+        "percentile": 0.99405,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2025-09-25",
+        "due_date": "2025-09-26",
+        "ransomware_use": "Unknown",
+        "summary": "Cisco Secure Firewall Adaptive Security (ASA) Appliance and Secure Firewall Threat Defense (FTD) Software VPN Web Server contain a buffer overflow vulnerability that allows for remote code execution. This vulnerability could be chained with CVE-2025-20362."
+      },
+      "chained_with": [
+        "CVE-2025-20362"
+      ],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20333",
+          "retrieved": "2026-12-12T12:32:44+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-20333",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-webvpn-z5xP8EUB",
+          "https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-20362",
+      "product_family": "Cisco ASA/FTD",
+      "inclusion_reason": "Flaw in the VPN web server",
+      "description": "Update: On November 5, 2025, Cisco became aware of a new attack variant against devices running Cisco Secure ASA Software or Cisco Secure FTD Software releases that are affected by CVE-2025-20333 and CVE-2025-20362. This attack can cause unpatched devices to unexpectedly reload, leading to denial of service (DoS) conditions. Cisco strongly recommends that all customers upgrade to the fixed software releases that are listed in the Fixed Software [\"#fs\"] section of this advisory. A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to access restricted URL endpoints that are related to remote access VPN that should otherwise be inaccessible without authentication. This vulnerability is due to improper validation of user-supplied input in HTTP(S) requests. An attacker could exploit this vulnerability by sending crafted HTTP requests to a targeted web server on a device. A successful exploit could allow the attacker to access a restricted URL without authentication.",
+      "published": "2025-09-25",
+      "cvss": {
+        "score": 8.6,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 6.5,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 8.6,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.85713,
+        "percentile": 0.99747,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2025-09-25",
+        "due_date": "2025-09-26",
+        "ransomware_use": "Unknown",
+        "summary": "Cisco Secure Firewall Adaptive Security (ASA) Appliance and Secure Firewall Threat Defense (FTD) Software VPN Web Server contain a missing authorization vulnerability. This vulnerability could be chained with CVE-2025-20333."
+      },
+      "chained_with": [
+        "CVE-2025-20333"
+      ],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20362",
+          "retrieved": "2026-12-12T12:32:51+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-20362",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-webvpn-YROOTUW",
+          "https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-76418",
+      "product_family": "Cisco ASA/FTD",
+      "inclusion_reason": "Flaw in the Remote Access SSL VPN service",
+      "description": "A vulnerability in the Remote Access SSL VPN service of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to cause the device to reload unexpectedly, resulting in a denial of service (DoS) condition. This vulnerability is due to logic errors when secondary authentication is configured on a tunnel group. An attacker could exploit this vulnerability by sending a crafted request when connecting to the SSL remote access VPN. A successful exploit could allow the attacker to cause the affected device to reload, resulting in a DoS condition.",
+      "published": "2026-10-28",
+      "cvss": {
+        "score": 8.6,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 8.6,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.08981,
+        "percentile": 0.95518,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-10-29",
+        "due_date": "2026-11-01",
+        "ransomware_use": "Unknown",
+        "summary": "Cisco Secure Firewall ASA Software and Cisco Secure FTD Software contains an unchecked return value to NULL pointer dereference vulnerability that could allow an unauthenticated, remote attacker to cause the device to reload unexpectedly, resulting in a denial of service (DoS) condition."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76418",
+          "retrieved": "2026-12-12T12:32:58+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-76418",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-tunnel-dos-s6mgkb75"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-3400",
+      "product_family": "Palo Alto GlobalProtect",
+      "inclusion_reason": "Flaw in the GlobalProtect feature",
+      "description": "A command injection as a result of arbitrary file creation vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall. Cloud NGFW, Panorama appliances, and Prisma Access are not impacted by this vulnerability.",
+      "published": "2024-04-12",
+      "cvss": {
+        "score": 10.0,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 10.0,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 10.0,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.99999,
+        "percentile": 0.99999,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2024-04-12",
+        "due_date": "2024-04-19",
+        "ransomware_use": "Known",
+        "summary": "Palo Alto Networks PAN-OS GlobalProtect feature contains a command injection vulnerability that allows an unauthenticated attacker to execute commands with root privileges on the firewall."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+          "retrieved": "2026-12-12T12:33:05+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-3400",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://security.paloaltonetworks.com/CVE-2024-3400",
+          "https://unit42.paloaltonetworks.com/cve-2024-3400/",
+          "https://www.paloaltonetworks.com/blog/2024/04/more-on-the-pan-os-cve/"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-0257",
+      "product_family": "Palo Alto GlobalProtect",
+      "inclusion_reason": "Flaw in the GlobalProtect portal and gateway",
+      "description": "Authentication bypass vulnerabilities in the GlobalProtect portal and gateway of Palo Alto Networks PAN-OS® software allows the attacker to bypass security restrictions and establish an unauthorized VPN connection. Panorama and Cloud NGFW are not impacted by these issues.",
+      "published": "2026-05-13",
+      "cvss": {
+        "score": 9.1,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.1,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.95003,
+        "percentile": 0.99873,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-05-29",
+        "due_date": "2026-06-01",
+        "ransomware_use": "Known",
+        "summary": "Palo Alto Networks PAN-OS contains an authentication bypass vulnerability that allows attackers to bypass security restrictions and establish an unauthorized VPN connection."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0257",
+          "retrieved": "2026-12-12T12:33:12+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-0257",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://security.paloaltonetworks.com/CVE-2026-0257"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2022-42475",
+      "product_family": "Fortinet FortiOS SSL-VPN",
+      "inclusion_reason": "Flaw in FortiOS SSL-VPN",
+      "description": "A heap-based buffer overflow vulnerability [CWE-122] in FortiOS SSL-VPN 7.2.0 through 7.2.2, 7.0.0 through 7.0.8, 6.4.0 through 6.4.10, 6.2.0 through 6.2.11, 6.0.15 and earlier and FortiProxy SSL-VPN 7.2.0 through 7.2.1, 7.0.7 and earlier may allow a remote unauthenticated attacker to execute arbitrary code or commands via specifically crafted requests.",
+      "published": "2023-01-02",
+      "cvss": {
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.9754,
+        "percentile": 0.99911,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2022-12-13",
+        "due_date": "2023-01-03",
+        "ransomware_use": "Known",
+        "summary": "Multiple versions of Fortinet FortiOS SSL-VPN contain a heap-based buffer overflow vulnerability which can allow an unauthenticated, remote attacker to execute arbitrary code or commands via specifically crafted requests."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-42475",
+          "retrieved": "2026-12-12T12:33:19+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2022-42475",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://fortiguard.com/psirt/FG-IR-22-398"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2023-27997",
+      "product_family": "Fortinet FortiOS SSL-VPN",
+      "inclusion_reason": "Flaw in FortiOS SSL-VPN",
+      "description": "A heap-based buffer overflow vulnerability [CWE-122] in FortiOS version 7.2.4 and below, version 7.0.11 and below, version 6.4.12 and below, version 6.0.16 and below and FortiProxy version 7.2.3 and below, version 7.0.9 and below, version 2.0.12 and below, version 1.2 all versions, version 1.1 all versions SSL-VPN may allow a remote attacker to execute arbitrary code or commands via specifically crafted requests.",
+      "published": "2023-06-13",
+      "cvss": {
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.83143,
+        "percentile": 0.997,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2023-06-13",
+        "due_date": "2023-07-04",
+        "ransomware_use": "Known",
+        "summary": "Fortinet FortiOS and FortiProxy SSL-VPN contain a heap-based buffer overflow vulnerability which can allow an unauthenticated, remote attacker to execute code or commands via specifically crafted requests."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-27997",
+          "retrieved": "2026-12-12T12:33:26+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2023-27997",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://fortiguard.com/psirt/FG-IR-23-097"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-53704",
+      "product_family": "SonicWall SonicOS SSLVPN",
+      "inclusion_reason": "Flaw in SSLVPN authentication",
+      "description": "An Improper Authentication vulnerability in the SSLVPN authentication mechanism allows a remote attacker to bypass authentication.",
+      "published": "2025-01-09",
+      "cvss": {
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "NVD"
+          },
+          {
+            "score": 8.2,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.95314,
+        "percentile": 0.99877,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2025-02-18",
+        "due_date": "2025-03-11",
+        "ransomware_use": "Known",
+        "summary": "SonicWall SonicOS contains an improper authentication vulnerability in the SSLVPN authentication mechanism that allows a remote attacker to bypass authentication."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53704",
+          "retrieved": "2026-12-12T12:33:33+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-53704",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2025-0003"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-19868",
+      "product_family": "SonicWall SonicOS SSLVPN",
+      "inclusion_reason": "Flaw in the SonicOS SSLVPN service",
+      "description": "An authentication enforcement vulnerability in SonicOS SSLVPN service may allow a user with valid credentials for an alternate authentication method to bypass SAML authentication controls. Successful exploitation may also bypass SAML-enforced multi-factor authentication (MFA).",
+      "published": "2026-11-06",
+      "cvss": {
+        "score": 7.5,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:L/A:N",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 7.5,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.0804,
+        "percentile": 0.95058,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-11-06",
+        "due_date": "2026-11-20",
+        "ransomware_use": "Unknown",
+        "summary": "SonicWall SonicOS SSLVPN contains a use of single-factor authentication vulnerability that may allow a user with valid credentials for an alternate authentication method to bypass SAML authentication controls. Successful exploitation may also bypass SAML-enforced multi-factor authentication (MFA)."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868",
+          "retrieved": "2026-12-12T12:33:40+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-19868",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-24919",
+      "product_family": "Check Point Security Gateway",
+      "inclusion_reason": "Affects gateways with Remote Access VPN or Mobile Access enabled",
+      "description": "Potentially allowing an attacker to read certain information on Check Point Security Gateways once connected to the internet and enabled with remote Access VPN or Mobile Access Software Blades. A Security fix that mitigates this vulnerability is available.",
+      "published": "2024-05-28",
+      "cvss": {
+        "score": 8.6,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 8.6,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 8.6,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.99698,
+        "percentile": 0.99958,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2024-05-30",
+        "due_date": "2024-06-20",
+        "ransomware_use": "Known",
+        "summary": "Check Point Quantum Security Gateways contain an unspecified information disclosure vulnerability. The vulnerability potentially allows an attacker to access information on Gateways connected to the internet, with IPSec VPN, Remote Access VPN or Mobile Access enabled. This issue affects several product lines from Check Point, including CloudGuard Network, Quantum Scalable Chassis, Quantum Security Gateways, and Quantum Spark Appliances."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24919",
+          "retrieved": "2026-12-12T12:33:47+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-24919",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://support.checkpoint.com/results/sk/sk182336"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-50751",
+      "product_family": "Check Point Security Gateway",
+      "inclusion_reason": "Flaw in Remote Access certificate validation",
+      "description": "A logic flow weakness in Remote Access and Mobile Access certificate validation in deprecated IKEv1 key exchange allows an unauthenticated remote attacker to bypass user authentication and establish a remote access VPN connection without a valid user password.",
+      "published": "2026-06-08",
+      "cvss": {
+        "score": 9.3,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 9.3,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.85348,
+        "percentile": 0.99739,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": true,
+        "date_added": "2026-06-08",
+        "due_date": "2026-06-11",
+        "ransomware_use": "Known",
+        "summary": "Check Point Security Gateway contains an improper authentication vulnerability in IKEv1 key exchange that could allow an unauthenticated remote attacker to bypass user authentication and establish a remote access VPN connection without a valid user password."
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-50751",
+          "retrieved": "2026-12-12T12:33:54+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-50751",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://blog.checkpoint.com/security/check-point-releases-important-hotfix-for-vulnerabilities-in-deprecated-ikev1-vpn-protocol/",
+          "https://support.checkpoint.com/results/sk/sk185033"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-22467",
+      "product_family": "Ivanti Connect Secure",
+      "inclusion_reason": "Connect Secure is a VPN gateway product",
+      "description": "A stack-based buffer overflow in Ivanti Connect Secure before version 22.7R2.6 allows a remote authenticated attacker to achieve remote code execution.",
+      "published": "2025-02-11",
+      "cvss": {
+        "score": 8.8,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.9,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          },
+          {
+            "score": 8.8,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.03904,
+        "percentile": 0.908,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": false,
+        "date_added": null,
+        "due_date": null,
+        "ransomware_use": null,
+        "summary": null
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22467",
+          "retrieved": "2026-12-12T12:34:01+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-22467",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://forums.ivanti.com/s/article/February-Security-Advisory-Ivanti-Connect-Secure-ICS-Ivanti-Policy-Secure-IPS-and-Ivanti-Secure-Access-Client-ISAC-Multiple-CVEs"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-7776",
+      "product_family": "Citrix NetScaler Gateway",
+      "inclusion_reason": "Affects NetScaler configured as a Gateway (VPN virtual server)",
+      "description": "Memory overflow vulnerability leading to unpredictable or erroneous behavior and Denial of Service in NetScaler ADC and NetScaler Gateway when NetScaler is configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) with PCoIP Profile bounded to it",
+      "published": "2025-08-26",
+      "cvss": {
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.1199,
+        "percentile": 0.96356,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": false,
+        "date_added": null,
+        "due_date": null,
+        "ransomware_use": null,
+        "summary": null
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-7776",
+          "retrieved": "2026-12-12T12:34:08+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-7776",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX694938"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-20103",
+      "product_family": "Cisco ASA/FTD",
+      "inclusion_reason": "Flaw in the Remote Access SSL VPN function",
+      "description": "A vulnerability in the Remote Access SSL VPN functionality of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to exhaust device memory resulting in a denial of service (DoS) condition to new Remote Access SSL VPN connections. This does not affect the management interface, though it may become temporarily unresponsive. This vulnerability is due to trusting user input without validation. An attacker could exploit this vulnerability by sending crafted packets to the Remote Access SSL VPN server. A successful exploit could allow the attacker to cause the device web interface to stop responding, resulting in a DoS condition.",
+      "published": "2026-03-04",
+      "cvss": {
+        "score": 8.6,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 8.6,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.00408,
+        "percentile": 0.37134,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": false,
+        "date_added": null,
+        "due_date": null,
+        "ransomware_use": null,
+        "summary": null
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20103",
+          "retrieved": "2026-12-12T12:34:15+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-20103",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-m9sx6MbC"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-2550",
+      "product_family": "Palo Alto GlobalProtect",
+      "inclusion_reason": "Flaw in the GlobalProtect gateway",
+      "description": "A null pointer dereference vulnerability in the GlobalProtect gateway in Palo Alto Networks PAN-OS software enables an unauthenticated attacker to stop the GlobalProtect service on the firewall by sending a specially crafted packet that causes a denial of service (DoS) condition. Repeated attempts to trigger this condition result in the firewall entering maintenance mode.",
+      "published": "2024-11-14",
+      "cvss": {
+        "score": 7.5,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "scored_by": "NVD",
+        "all_v3_scores": [
+          {
+            "score": 7.5,
+            "version": "3.1",
+            "scored_by": "NVD"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.00507,
+        "percentile": 0.44967,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": false,
+        "date_added": null,
+        "due_date": null,
+        "ransomware_use": null,
+        "summary": null
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-2550",
+          "retrieved": "2026-12-12T12:34:22+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-2550",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://security.paloaltonetworks.com/CVE-2024-2550"
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2026-121528",
+      "product_family": "Fortinet FortiOS SSL-VPN",
+      "inclusion_reason": "Flaw in certificate checks on an SSL-VPN channel",
+      "description": "A improper certificate validation vulnerability in Fortinet FortiOS 7.6.0 through 7.6.4, FortiOS 7.4.0 through 7.4.9, FortiOS 7.2.0 through 7.2.13, FortiOS 7.0 all versions, FortiOS 6.4 all versions may allow a remote and unauthenticated attacker to perform a Man-in-the-Middle attack on the communication channel between the SSLVPN web portal and the backend destination website.",
+      "published": "2026-11-11",
+      "cvss": {
+        "score": 8.1,
+        "severity": "HIGH",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 8.1,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.00233,
+        "percentile": 0.14922,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": false,
+        "date_added": null,
+        "due_date": null,
+        "ransomware_use": null,
+        "summary": null
+      },
+      "chained_with": [],
+      "missing": [
+        "vendor_advisory"
+      ],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121528",
+          "retrieved": "2026-12-12T12:34:28+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-121528",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": []
+      }
+    },
+    {
+      "cve_id": "CVE-2025-40600",
+      "product_family": "SonicWall SonicOS SSLVPN",
+      "inclusion_reason": "Flaw in the SonicOS SSL VPN interface",
+      "description": "Use of Externally-Controlled Format String vulnerability in the SonicOS SSL VPN interface allows a remote unauthenticated attacker to cause service disruption.",
+      "published": "2025-07-29",
+      "cvss": {
+        "score": 9.8,
+        "severity": "CRITICAL",
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "scored_by": "vendor or other CVE source",
+        "all_v3_scores": [
+          {
+            "score": 9.8,
+            "version": "3.1",
+            "scored_by": "vendor or other CVE source"
+          }
+        ]
+      },
+      "epss": {
+        "probability_30d": 0.00981,
+        "percentile": 0.63884,
+        "score_date": "2026-12-11"
+      },
+      "kev": {
+        "listed": false,
+        "date_added": null,
+        "due_date": null,
+        "ransomware_use": null,
+        "summary": null
+      },
+      "chained_with": [],
+      "missing": [],
+      "sources": {
+        "nvd": {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-40600",
+          "retrieved": "2026-12-12T12:34:35+00:00"
+        },
+        "epss": {
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-40600",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "kev": {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "retrieved": "2026-12-12T12:31:48+00:00"
+        },
+        "vendor_advisories": [
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2025-0013"
+        ]
+      }
+    }
+  ]
+}
